@@ -1,13 +1,11 @@
 <!doctype html><meta charset="utf-8"><style>
-html,body{margin:0;overflow:hidden}body{position:relative;color:#0c1c46;font-family:'PingFang SC',sans-serif}
-.d{width:1600px;height:800px;background:url(desktop.png)}.m{width:800px;height:800px;background:url(mobile.png) 0 100%}
-b,span{position:absolute;white-space:nowrap}
-.d b{left:84px;top:66px;font:600 116px/1 'PingFang SC';letter-spacing:-2px}.d span{left:90px;top:212px;font-size:50px;font-weight:500}
-.m b{left:46px;top:44px;font:600 118px/1 'PingFang SC';letter-spacing:-3px}.m span{left:52px;top:186px;font-size:46px;line-height:1.3;font-weight:500}
-.d i,.m .w{display:none}i{font-style:normal}
-.en b{font-family:'Avenir Next';letter-spacing:-3px}.en span{font-family:'Avenir Next'}.m.en b{font-size:80px}.m.en span{top:160px}
-</style><body><b></b><span></span>
-<script>const [v,l]=location.hash.slice(1).split('-');document.body.className=v+(l?' en':'');
-const b=document.querySelector('b'),s=document.querySelector('span');
-b.textContent=l?'From # to gorgeous':'从 # 改到好看';
-s.innerHTML=l?(v=='m'?'Your README, rewritten<br>and scored by Claude Code':'Your README, rewritten and scored'):(v=='m'?'让 Claude Code<br>一版版改你的 README':'让 Claude Code 一版版改你的 README')</script>
+body{margin:0;overflow:hidden;color:#fff;font-family:'PingFang SC'}
+.d{position:relative;width:1600px;height:800px;background:url(d.png) 0/cover}.m{position:relative;width:800px;height:900px;background:url(m.png) 0/cover}
+b,p{position:absolute;margin:0;white-space:nowrap}b{letter-spacing:-2px}p{color:#dbe4ff}
+.d b{left:80px;top:70px;font:600 118px/1.2 'PingFang SC'}.d p{left:86px;bottom:78px;font:500 46px/1.45 'PingFang SC'}
+.m b{left:50px;top:34px;font:600 108px/1.18 'PingFang SC'}.m p{left:440px;top:196px;font:500 38px/1.4 'PingFang SC'}
+.d.en b{font:700 104px/1.08 'Avenir Next'}.m.en b{font:700 82px/1.08 'Avenir Next'}.m.en p{display:none}
+</style><body><script>
+const [k,en]=(location.hash.slice(1)||'d').split('-');
+document.body.innerHTML=`<div class="${k} ${en||''}"><b>${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 README<br>改好看'}</b><p>${en?'A Claude Code skill<br>that scores every draft':'Claude Code 技能<br>改一版，打一次分'}</p></div>`
+</script>
