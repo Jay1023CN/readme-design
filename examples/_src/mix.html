@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:1600px;height:560px;overflow:hidden}body{position:relative}canvas,svg{position:absolute;left:0;top:0}text{white-space:pre}b,p{position:absolute;margin:0;white-space:nowrap}</style><body><canvas id=c width=1600 height=560></canvas><script>
+const x=c.getContext('2d'),R=(s=>()=>(s=s*16807%2147483647)/2147483647)(8);x.fillStyle='#ffe3c2';x.fillRect(0,0,1600,560);
+const P=(cx,cy,r,bg,fn)=>{x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.fillStyle=bg;x.fillRect(cx-r,cy-r,2*r,2*r);fn(cx,cy,r);x.restore()};
+const sea=col=>(a,b,r)=>{x.strokeStyle=col;for(let k=0;k<44;k++){x.lineWidth=Math.max(1,6-k*.13);x.beginPath();for(let u=-r;u<=r;u+=4)x.lineTo(a+u,b-r*.5+k*9*(.65+.35*Math.sin(u/70+1))+40*Math.sin(u/76));x.stroke()}};
+const rain=col=>(a,b,r)=>{x.strokeStyle=col;x.lineCap='round';for(let k=0;k<190;k++){const u=a-r+R()*r*2.4,v=b-r-30+R()*r*2,l=20+R()*60;x.lineWidth=1.5+R()*4;x.beginPath();x.moveTo(u,v);x.lineTo(u-l*.28,v+l);x.stroke()}};
+P(240,280,190,'#0b2f6b',sea('#7cc7ee'));P(735,280,190,'#3d5a80',rain('#d9ecf7'));P(1310,280,235,'#0b2f6b',(a,b,r)=>{sea('#7cc7ee')(a,b,r);rain('#ffffff')(a,b,r)});
+x.fillStyle='#0b2f6b';x.font="300 130px 'Avenir Next'";x.textBaseline='middle';x.textAlign='center';x.fillText('+',488,272);x.fillText('=',1000,272)</script></body>

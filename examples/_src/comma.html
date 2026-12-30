@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:1600px;height:800px;overflow:hidden}body{position:relative}canvas,svg{position:absolute;left:0;top:0}b,p,i{position:absolute;margin:0;font-style:normal;white-space:nowrap}</style>
+<body style="background:#fff"><canvas id=c width=1600 height=800></canvas><script>
+const x=c.getContext('2d'),R=(s=>()=>(s=s*16807%2147483647)/2147483647)(9);
+const m=document.createElement('canvas');m.width=1600;m.height=800;const y=m.getContext('2d');y.font="700 2050px 'Helvetica Neue'";y.fillText(',',985,395);const d=y.getImageData(0,0,1600,800).data;
+const names=['shanghai','kyoto','oslo','lima','cairo','porto','busan','quito'];x.textBaseline='top';const fs=15,lh=19;
+for(let r=0;r<44;r++){let s='';while(s.length<190)s+=(1e5+R()*9e5|0)+','+names[R()*8|0]+','+(R()*900).toFixed(2)+',2026-'+String(1+R()*12|0).padStart(2,'0')+'-'+String(1+R()*28|0).padStart(2,'0')+',';
+for(let i=0;i<178;i++){x.globalAlpha=1;const px=i*9.03,py=r*lh-6,on=d[(Math.min(799,Math.max(0,py+8|0))*1600+Math.min(1599,px+4|0))*4+3]>99;x.font=(on?'800 ':'400 ')+fs+"px Menlo";if(!on&&py>440)x.globalAlpha=Math.max(0,Math.min(1,(px-770)/240));if(on){x.fillStyle='#ee1c0c';x.fillRect(px-.3,py-2,9.7,lh+.6);x.fillStyle='#fff'}else x.fillStyle=s[i]==','?'#ee1c0c':'#b9bcc4';x.fillText(s[i],px,py)}}</script>
+<b style="left:0;top:476px;font:700 196px/1 'Helvetica Neue';letter-spacing:-11px;padding:22px 40px 6px 62px">Comma</b><p style="left:0;top:712px;font:500 50px/1 'PingFang SC';padding:0 0 0 74px">一千万行 CSV，打开不用等</p></body>

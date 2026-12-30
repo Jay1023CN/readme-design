@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden}body{position:relative;color:#0c1c46;font-family:'PingFang SC',sans-serif}
+.d{width:1600px;height:800px;background:url(desktop.png)}.m{width:800px;height:800px;background:url(mobile.png) 0 100%}
+b,span{position:absolute;white-space:nowrap}
+.d b{left:84px;top:66px;font:600 116px/1 'PingFang SC';letter-spacing:-2px}.d span{left:90px;top:212px;font-size:50px;font-weight:500}
+.m b{left:46px;top:44px;font:600 118px/1 'PingFang SC';letter-spacing:-3px}.m span{left:52px;top:186px;font-size:46px;line-height:1.3;font-weight:500}
+.d i,.m .w{display:none}i{font-style:normal}
+.en b{font-family:'Avenir Next';letter-spacing:-3px}.en span{font-family:'Avenir Next'}.m.en b{font-size:88px}.m.en span{top:160px}
+</style><body><b></b><span></span>
+<script>const [v,l]=location.hash.slice(1).split('-');document.body.className=v+(l?' en':'');
+const b=document.querySelector('b'),s=document.querySelector('span');
+b.textContent=l?'From # to gorgeous':'从 # 改到好看';
+s.innerHTML=l?(v=='m'?'Your README, rewritten<br>and scored by Claude Code':'Your README, rewritten and scored'):(v=='m'?'让 Claude Code<br>一版版改你的 README':'让 Claude Code 一版版改你的 README')</script>
