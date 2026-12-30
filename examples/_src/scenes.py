@@ -98,7 +98,7 @@ if MODE=='plants':
             l.data.materials.append(ye)
             for k,p in enumerate(l.data.polygons): p.material_index=1 if k%12 in(0,11) else 0
     if on('can'):
-        k=1.15 if V=='today' else 0; can=mat('#ffd23e',.25,.8); lathe([(0,0),(.42,0),(.45,.03),(.4,.85),(.34,.9),(.3,.86)],can,(.95+k,-1.1,0)); tube([(1.3+k,-1.1,.25),(1.75+k,-1.12,.55),(2.0+k,-1.15,1.12)],.06,can); tube([(.6+k,-1.1,.2),(.05+k,-1.1,.5),(.6+k,-1.1,.86)],.045,can)
+        k=1.3 if V=='today' else 0; j=.9 if V=='today' else 0; can=mat('#ffd23e',.25,.8); lathe([(0,0),(.42,0),(.45,.03),(.4,.85),(.34,.9),(.3,.86)],can,(.95+k,-1.1-j,0)); tube([(1.3+k,-1.1-j,.25),(1.75+k,-1.12-j,.55),(2.0+k,-1.15-j,1.12)],.06,can); tube([(.6+k,-1.1-j,.2),(.05+k,-1.1-j,.5),(.6+k,-1.1-j,.86)],.045,can)
     light('SUN',(-7,-9,8.5),(4,2,1.5),6.5,'#ffe2b8',angle=.012); world('#ffc6b8',.42); light('AREA',(9,-9,4),(7.7,0,1.8),260,'#fff0d8',3)
     bk=mat('#000000',1); o=Vector((-7,-9,8.5)); d=(Vector((4,2,1.5))-o).normalized(); rt=d.cross(Vector((0,0,1))).normalized(); up=rt.cross(d); c=Vector((3.4,3,3.1))-d*13
     def slab(u0,u1,v0,v1): 
@@ -200,7 +200,7 @@ elif MODE=='truss':
     for x in(X(0),X(N)): box((x,0,.39),(.9,3.1,.78),wh,.05)
     lathe([(0,0),(.52,0),(.56,.04),(.56,.62),(.52,.68),(.2,.72),(.12,.8),(.12,.95),(.24,1.02),(.24,1.12),(.18,1.18),(0,1.2)],br,(X(5),0,b0+.13))
     light('AREA',(-9,-8,13),(0,0,1),2600,'#fff1dc',2.2); light('AREA',(12,-4,7),(0,0,1),500,'#8fb4ff',6); world('#5b86ff',.45)
-    camera((11.5,-23,9.2),(.5,0,2.2),41,shift=(-.055,.068)) if not V else camera((4.6,-12,7.4),(.7,-1,3.75),50)
+    camera((11.5,-23,9.2),(.5,0,2.2),39,shift=(-.075,.06)) if not V else camera((4.6,-12,7.4),(.7,-1,3.75),50)
 S.render.engine='CYCLES'; S.cycles.samples=SPP; S.cycles.use_denoising=True; S.cycles.max_bounces=8
 P=bpy.context.preferences.addons['cycles'].preferences; P.compute_device_type='METAL'; P.get_devices(); [setattr(d,'use',True) for d in P.devices]; S.cycles.device='GPU'
 S.view_settings.view_transform='Standard' if MODE=='console' else 'AgX'; S.view_settings.look='None' if MODE=='console' else 'AgX - Medium High Contrast'; S.view_settings.exposure=-.1 if MODE=='console' else .25

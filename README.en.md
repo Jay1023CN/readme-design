@@ -19,16 +19,7 @@
 
 Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses. Techniques are in the [style catalogue](references/styles.md).
 
-## Before and after
-
-One made-up tool, two READMEs. The first has every heading you expect and nothing you remember. The second makes it clear this tool will insult you.
-
-<p align="center">
-<a href="examples/grumble/before.md"><img src="assets/page-before.jpg" width="49%" alt="Before: a template README"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="After: the red-pen README"></a>
-</p>
-
-Read the sources: [before](examples/grumble/before.md), [after](examples/grumble/README.md).
+To see the difference, compare one project [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
 
 ## Install and use
 

@@ -2,10 +2,11 @@
 body{margin:0;overflow:hidden;color:#fff;font-family:'PingFang SC'}
 .d{position:relative;width:1600px;height:800px;background:url(d.png) 0/cover}.m{position:relative;width:800px;height:900px;background:url(m.png) 0/cover}
 b,p{position:absolute;margin:0;white-space:nowrap}b{letter-spacing:-2px}p{color:#dbe4ff}
-.d b{left:80px;top:70px;font:600 118px/1.2 'PingFang SC'}.d p{left:86px;bottom:78px;font:500 46px/1.45 'PingFang SC'}
-.m b{left:50px;top:34px;font:600 108px/1.18 'PingFang SC'}.m p{left:440px;top:196px;font:500 38px/1.4 'PingFang SC'}
-.d.en b{font:700 104px/1.08 'Avenir Next'}.m.en b{font:700 82px/1.08 'Avenir Next'}.m.en p{display:none}
+b{letter-spacing:0;font-family:'Avenir Next','Hiragino Sans GB'}b i{font:inherit;font-weight:700;font-size:.96em;letter-spacing:-.01em}
+.d b{top:74px;font-size:116px;line-height:1.24;font-weight:600}.d p{bottom:80px;font:500 46px/1.5 'Avenir Next','PingFang SC'}
+.m b{top:34px;font-size:102px;line-height:1.2;font-weight:600}.m p{top:172px;font:500 37px/1.45 'Avenir Next','PingFang SC'}
+.d.en b{font:700 106px/1.1 'Avenir Next';letter-spacing:-.02em}.m.en b{font:700 80px/1.1 'Avenir Next';letter-spacing:-.02em}.m.en p{top:204px;font-size:36px}
 </style><body><script>
 const [k,en]=(location.hash.slice(1)||'d').split('-');
-document.body.innerHTML=`<div class="${k} ${en||''}"><b>${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 README<br>改好看'}</b><p>${en?'A Claude Code skill<br>that scores every draft':'Claude Code 技能<br>改一版，打一次分'}</p></div>`
-</script>
+document.body.innerHTML=`<div class="${k} ${en||''}"><b data-x="${k=='d'?84:52}">${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 <i>README</i><br>改好看'}</b><p data-x="${k=='d'?84:en?52:452}">${en?(k=='d'?'A Claude Code skill<br>that scores every draft':'A Claude Code skill that scores every draft'):'Claude Code 技能<br>改一版，打一次分'}</p></div>`
+document.head.append(Object.assign(document.createElement("script"),{src:"type.js"}))</script>

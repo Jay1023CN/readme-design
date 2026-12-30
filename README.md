@@ -19,16 +19,7 @@
 
 点开任意一张，从头读到尾。项目是虚构的，头图、配图、文字、语气是一整套。每种风格的做法写在[风格目录](references/styles.md)里。
 
-## 改之前，改之后
-
-同一个虚构的小工具。左边该有的标题一个不少，看完却记不住；右边一眼就知道它会骂人。
-
-<p align="center">
-<a href="examples/grumble/before.md"><img src="assets/page-before.jpg" width="49%" alt="改之前：一份套模板的 README"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="改之后：红笔批改风格的 README"></a>
-</p>
-
-看原文：[改之前](examples/grumble/before.md)，[改之后](examples/grumble/README.md)。
+想看差距，对照同一个项目的[改之前](examples/jiaojiao/before.md)和[改之后](examples/jiaojiao/README.md)。
 
 ## 装上就用
 
