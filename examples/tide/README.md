@@ -1,4 +1,4 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="潮汐：线条画成的海浪，上面一轮橙色的月亮"></p>
+<p align="center"><img src="hero.jpg" width="100%" alt="潮汐：线条画成的海面，被菜单栏上的图标吸起一座浪尖"></p>
 
 # 潮汐
 
@@ -7,6 +7,8 @@
 <p align="center"><img src="bar.jpg" width="100%" alt="菜单栏图标：点一下开始，再点停下，拖动调音量"></p>
 
 点一下，海就来了。再点一下，安静。
+
+下载 `Tide.dmg`，拖进“应用程序”。需要 macOS 14 以上。
 
 ## 四种声音
 

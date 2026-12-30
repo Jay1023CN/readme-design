@@ -9,33 +9,39 @@
 Install it by telling Claude Code:
 
 ```text
-Install github.com/Jay1023CN/readme-design as a skill
+Install this skill:
+github.com/Jay1023CN/readme-design
 ```
 
 Then open your project and say:
 
 ```text
-Polish this repo's README. Score and iterate for 5 rounds.
+Polish this repo's README.
+Score and iterate for 5 rounds.
 ```
 
 ## Six styles, six complete READMEs
 
 <p align="center">
 <a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="Sunlit still life"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="Voxel world"></a>
+<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="Handheld world"></a>
 <a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Red-pen markup"></a>
 <a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="Line engraving"></a>
 <a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Data as poster"></a>
 <a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Physical model"></a>
 </p>
 
-Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses.
+Sunlit still life, handheld world, red-pen markup, line engraving, data poster, physical model.
+
+Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses. Techniques are in the [style catalogue](references/styles.md).
 
 ## Before and after
 
-One made-up tool, two READMEs. The first lists everything and tells you nothing. The second makes it clear this tool will insult you.
+One made-up tool, two READMEs. The first has every heading you expect and nothing you remember. The second makes it clear this tool will insult you.
 
-<a href="examples/grumble/README.md"><img src="assets/before-after.jpg" width="100%" alt="The Grumble README before and after"></a>
+<a href="examples/grumble/README.md"><img src="assets/before-after.en.jpg" width="100%" alt="The Grumble README before and after"></a>
+
+Read the sources: [before](examples/grumble/before.md), [after](examples/grumble/README.md).
 
 ## How it works
 
@@ -45,20 +51,33 @@ One made-up tool, two READMEs. The first lists everything and tells you nothing.
 4. **Let someone else score it.** A reviewer who didn't write it marks it out of 100. Worse versions are rolled back.
 5. **You decide.** If you think it's ugly, it gets redone, whatever the score.
 
+| Clarity | First screen | Structure | Install | Craft | Language | Facts |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 20 | 20 | 15 | 15 | 10 | 10 | 10 |
+
+The reviewer prompt and the full loop are in [scoring and iteration](references/iterate.md) (Chinese).
+
 ## Manual install
 
 ```bash
 git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-design
 ```
 
-Start a new session and type `/readme-design`. If it shows up, you're set.
+Start a new session and type `/readme-design`. If it shows up, you're set. To update, run `git pull` in that folder.
 
 ## Good to know
 
-- It edits your README, adds images and keeps every version in `iterations/`. Say "don't commit" if you want to review first.
+- It edits your README, adds images and keeps every version in `iterations/`. It won't commit unless you ask.
 - More rounds use more of your quota. For a quick fix, say "text only, no scoring".
 - Three of the styles are 3D and need Blender. The other three only need a browser.
 - Scores help pick a version. They don't promise stars.
+
+Two scripts also work on their own. `check.py` finds broken links, missing images, missing alt text and oversized files. `render.py` takes desktop, phone, light and dark screenshots in one go; it needs a logged-in `gh` plus Chrome or Edge.
+
+```bash
+python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
+python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
+```
 
 ---
 

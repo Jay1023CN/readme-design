@@ -9,7 +9,8 @@
 对 Claude Code 说这句话就能装上：
 
 ```text
-帮我把 github.com/Jay1023CN/readme-design 装成技能
+安装这个技能：
+github.com/Jay1023CN/readme-design
 ```
 
 然后打开你的项目，说：
@@ -22,18 +23,20 @@
 
 <p align="center">
 <a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="浇浇：阳光静物"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="口袋矿工：体素世界"></a>
+<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="口袋矿工：掌机世界"></a>
 <a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Grumble：红笔批改"></a>
 <a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="潮汐：线刻版画"></a>
 <a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Comma：数据排成的海报"></a>
 <a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Beamline：实体模型"></a>
 </p>
 
+阳光静物、掌机世界、红笔批改、线刻版画、数据海报、实体模型。
+
 点开任意一张，从头读到尾。项目是虚构的；头图、配图、文字、语气是一整套。做法写在[风格目录](references/styles.md)里。
 
 ## 改之前，改之后
 
-同一个虚构的小工具。左边什么都写了，就是记不住；右边一眼就知道它会骂人。
+同一个虚构的小工具。左边该有的标题一个不少，看完却记不住；右边一眼就知道它会骂人。
 
 <a href="examples/grumble/README.md"><img src="assets/before-after.jpg" width="100%" alt="Grumble 的 README 改之前与改之后"></a>
 
@@ -63,15 +66,16 @@ git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-des
 
 ## 用之前知道一下
 
-- 它会改 README、加图片，并把每一版存进 `iterations/`。不想让它提交，就说“不要提交”。
+- 它会改 README、加图片，并把每一版存进 `iterations/`。它默认不提交，你说了才提交。
 - 多轮迭代会多用一些额度。只想改几句话，就说“只改文字，不打分”。
 - 其中三种三维风格要装 Blender，另外三种只要有浏览器。
 - 分数只用来在几版里挑一版，不保证涨 star。
 
-顺手的小工具：检查 README 里的坏链接、缺图、缺 alt 和图片体积，只用 Python 标准库。
+两个能单独用的脚本。`check.py` 查坏链接、缺图、缺 alt 和图片体积；`render.py` 一次截出电脑、手机、浅色、深色四张图，需要登录过的 `gh` 和 Chrome 或 Edge。
 
 ```bash
 python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
+python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
 ```
 
 ---

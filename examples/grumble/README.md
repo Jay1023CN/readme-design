@@ -9,7 +9,7 @@ $ git commit -m "update"
 
   啥？
   改了 3 个文件，都在 src/login/。
-  试试：修复登录页在 Safari 下白屏
+  说说：login 里修了什么？
 ```
 
 ## 请它进门
@@ -27,7 +27,8 @@ $ git commit -m "update"
 写进仓库里的 `.grumble.toml`：
 
 ```toml
-mood = "grumpy"               # 或 polite、silent
+# grumpy、polite 或 silent
+mood = "grumpy"
 min_length = 8
 ignore = ["Merge*", "Revert*"]
 ```
@@ -39,6 +40,8 @@ ignore = ["Merge*", "Revert*"]
 <p align="center"><img src="pass.jpg" width="100%" alt="写清楚的提交信息得了 98 分，批语：像话"></p>
 
 检查全在本机做，提交内容不会发到任何地方。
+
+用 Go 写成，只依赖 git。MIT 许可证。
 
 ---
 

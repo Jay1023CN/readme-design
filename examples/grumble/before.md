@@ -1,36 +1,36 @@
 # grumble
 
-git commit message linter
+git 提交信息检查工具
 
-## Introduction
+## 简介
 
-Grumble is a powerful, flexible and easy-to-use tool for linting commit messages. It is written in Go.
+Grumble 是一款功能强大、灵活易用的 git 提交信息检查工具，使用 Go 语言编写。
 
-## Features
+## 功能特性
 
-- Lint commit messages
-- Configurable
-- Fast
-- Easy to use
-- Supports git hooks
+- 检查提交信息
+- 支持自定义配置
+- 速度快
+- 简单易用
+- 支持 git hooks
 
-## Requirements
+## 环境要求
 
 - git
 
-## Configuration
+## 配置说明
 
-mood, min_length, ignore. See source code.
+支持 mood、min_length、ignore，在 .grumble.toml 中配置，详见源码。
 
-## Installation
+## 安装方法
 
-run `./grumble install`
+运行 `./grumble install`
 
 ## TODO
 
-- [ ] docs
-- [ ] tests
+- [ ] 完善文档
+- [ ] 补充测试
 
-## License
+## 许可证
 
 MIT

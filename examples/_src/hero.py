@@ -1,4 +1,4 @@
-"""一排 #，从毛坯到成品。blender -b -P hash.py -- out.png 宽 高 采样 [desktop|mobile]"""
+"""一排 #，从毛坯到成品。blender -b -P hero.py -- out.png 宽 高 采样 desktop|mobile"""
 import bpy, math, random, sys
 from mathutils import Vector
 out, RW, RH, SPP = sys.argv[sys.argv.index('--')+1:][:4]
@@ -75,28 +75,7 @@ satin=mat('satin','#ff8f6b',.45,sss=.1)
 lac=[mat('l%d'%i,c,.25,coat=1) for i,c in enumerate(('#ff5a3c','#ff5a3c','#ffb31f','#ffb31f'))]
 glass=[mat('g%d'%i,c,.02,coat=.6,trans=.86,ior=1.42) for i,c in enumerate(('#ff3b2f','#ff4f8b','#ffa51f','#ff7a1a'))]
 
-def ball(c,r,m,e=None,sz=1):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=48,radius=r,location=c); o=bpy.context.object; o.scale.z=sz
-    for p in o.data.polygons: p.use_smooth=True
-    o.data.materials.append(m); return o
-if MODE=='dango':
-    pk,wh,gr,wd=mat('pk','#ff8fb3',.42,coat=.35,sss=.15),mat('wh','#fff6ea',.42,coat=.35,sss=.15),mat('gr','#86c96a',.42,coat=.35,sss=.15),mat('wd','#d9a566',.7)
-    R=random.Random(3)
-    for i,x in enumerate((1.15,2.9,4.65,6.4)):
-        y=-.25*i; e=bpy.data.objects.new('e',None); S.collection.objects.link(e)
-        sweep([(0,0,-.55),(0,0,1.5),(0,0,4.35)],.065,wd,e,24)
-        for k,m in enumerate((gr,wh,pk)):
-            if i==0 and k==2: continue
-            o=ball((0,0,.75+k*1.22),.7,m,sz=.93); o.parent=e
-        e.location=(x,y,.62); e.rotation_euler=(0,R.uniform(-.05,.12),0)
-    o=ball((-.75,-1.3,.66),.7,pk,sz=.93)
-elif MODE=='glass':
-    R=random.Random(11)
-    for i,(x,y,r,c) in enumerate(((3.2,.2,1.75,'#8fe9ff'),(5.75,-.5,1.1,'#ffb3d9'),(.95,-.9,.82,'#c9b3ff'),(6.9,1.2,1.5,'#9fffe0'),(4.6,-2.1,.55,'#ffd9a0'),(-.4,.6,.5,'#8fe9ff'),(2.3,-2.4,.32,'#ffb3d9'),(-1.4,-.6,.28,'#9fffe0'))):
-        ball((x,y,r*.98),r,mat('b%d'%i,c,.0,coat=.3,trans=1,ior=1.33))
-    for i in range(9):
-        r=R.uniform(.06,.2); ball((R.uniform(-.5,7),R.uniform(-2,1),R.uniform(2.6,5.4)),r,mat('s%d'%i,'#e8fbff',0,trans=1,ior=1.2))
-elif MODE=='mobile':
+if MODE=='mobile':
     blocks((-2.75,.5),.5,clay,jitter=1,bev=0,yaw=.2); blocks((-1.35,.2),.6,plaster,yaw=.12)
     woven((.35,0),.74,lac,yaw=.1); woven((2.75,-.5),1.12,glass,yaw=-.22)
 else:

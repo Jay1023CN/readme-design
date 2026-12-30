@@ -7,13 +7,18 @@
 ```python
 from beamline import Truss
 
-t = Truss.arch(span=40, panels=10, rise=7.2)   # m
-t.load("B5", fy=-120)                          # kN
+t = Truss.arch(
+    span=40, rise=7.2,   # m
+    panels=10,
+)
+t.load("B5", fy=-120)    # kN
 r = t.solve()
 
-r.worst          # T4–T5，受压 167.1 kN
+r.worst      # T4–T5，受压 167.1 kN
 r.draw("bridge.svg")
 ```
+
+把 `beamline.py` 放进项目就能用，不依赖别的库。
 
 ## 一眼看懂受力
 
@@ -44,4 +49,4 @@ r.draw("bridge.svg")
 
 ---
 
-<sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令和数字只作演示。</sub>
+<sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令只作演示；内力数字是按图上的结构真算出来的。</sub>

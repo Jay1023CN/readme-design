@@ -16,6 +16,17 @@ from urllib.parse import unquote
 LIMIT = 5 * 1024 * 1024
 
 
+def root(path):
+    for p in path.resolve().parents:
+        if (p / ".git").exists():
+            return p
+    return path.resolve().parent
+
+
+def quotes(text):  # 单引号属性统一成双引号
+    return re.sub(r"<[a-z][^>]*>", lambda m: re.sub(r"=\s*'([^'\"]*)'", r'="\1"', m[0]), text, flags=re.I)
+
+
 def strip_code(text):
     text = re.sub(r"^(```|~~~).*?^\1[^\n]*$", "", text, flags=re.S | re.M)
     return re.sub(r"`[^`\n]*`", "", text)
@@ -55,7 +66,7 @@ def online(url):
 
 
 def check(path, use_net):
-    text = strip_code(path.read_text(encoding="utf-8"))
+    text = quotes(strip_code(path.read_text(encoding="utf-8")))
     errors, images, urls = [], set(), set()
     for tag in re.findall(r"<img\b[^>]*>", text):
         if not re.search(r'\balt="[^"]+"', tag):
@@ -72,7 +83,8 @@ def check(path, use_net):
         if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I):
             continue
         name, _, frag = target.partition("#")
-        dest = path.parent / unquote(name.split("?")[0]) if name else path
+        name = unquote(name.split("?")[0])
+        dest = path if not name else root(path) / name.lstrip("/") if name.startswith("/") else path.parent / name
         if not dest.exists():
             errors.append(f"文件不存在：{target}")
             continue
