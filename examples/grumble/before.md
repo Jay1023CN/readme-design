@@ -34,3 +34,7 @@ Grumble 是一款功能强大、灵活易用的 git 提交信息检查工具，�
 ## 许可证
 
 MIT
+
+---
+
+<sub>readme-design 的“改之前”示范。项目是虚构的。[看改之后](README.md)</sub>

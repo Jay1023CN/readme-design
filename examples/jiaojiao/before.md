@@ -41,3 +41,7 @@
 ## 许可证
 
 MIT
+
+---
+
+<sub>readme-design 的“改之前”示范。项目是虚构的。[看改之后](README.md)</sub>
