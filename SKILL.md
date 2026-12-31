@@ -1,6 +1,6 @@
 ---
 name: readme-design
-description: 把 GitHub README 做得好看、好懂：自带十四种头图风格，填一份配置就能给任何项目出图；改稿时独立评分，逐版累计。用户说“写个 README”“美化 README”“打磨/迭代/打分 README”“做个头图/横幅”“照这个风格做一张”“首页太花/太素”“手机上看着不对”时使用。
+description: 把 GitHub README 做得好看、好懂：自带十六种头图风格，填一份配置就能给任何项目出图；改稿时独立评分，逐版累计。用户说“写个 README”“美化 README”“打磨/迭代/打分 README”“做个头图/横幅”“照这个风格做一张”“首页太花/太素”“手机上看着不对”时使用。
 ---
 
 # README 设计
@@ -70,13 +70,15 @@ description: 把 GitHub README 做得好看、好懂：自带十四种头图风�
 | `glass` | 夜色里的磨砂卡片，发光表盘 | 桌面小组件、监控、仪表盘 | 一到四个真实读数 |
 | `transit` | 地铁线路图 | 流水线、流程、任务编排 | 步骤和它们的先后 |
 | `stamps` | 一版邮票 | 通知、邮件、收藏 | 最多六件事，每件选一幅画 |
+| `record` | 转着的黑胶唱片 | 音乐、播客、有长短先后的东西 | 每段的长短 |
+| `stars` | 夜空里连成的星座 | 笔记、知识库、关系图 | 几样东西，和谁连着谁 |
 | `riso` | 三种油墨叠印的几何形 | 设计、配色、创意工具 | 三个颜色 |
 | `contour` | 一层层剪纸，像水底或山谷 | 地图、户外、深浅高低 | 不用，可加一条路线 |
 | `knit` | 名字是织出来的毛衣 | 拼接、合并、温暖的小工具 | 不用，可换花纹 |
 | `shelf` | 一排书，书脊就是目录 | 教程、文档、资料合集 | 各章的标题 |
 | `type` | 一盘铅字里嵌着黄铜名字 | 字体、排版、写作 | 一段真实的文字 |
 
-`lines`、`data`、`glass`、`transit`、`stamps`、`riso` 只要浏览器，其余要 Blender。没装 Blender 时先问用户愿不愿意装，不擅自下载。
+`lines`、`data`、`glass`、`transit`、`stamps`、`record`、`stars`、`riso` 只要浏览器，其余要 Blender。没装 Blender 时先问用户愿不愿意装，不擅自下载。
 
 用户指着某张样例说“照这个做”，就打开那份样例的 `hero.json`，留下风格，换掉名字、颜色和内容。
 
@@ -90,13 +92,13 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft # 看小样
 python3 <技能目录>/scripts/hero.py hero.json hero.jpg         # 出正式图
 ```
 
-`lines`、`transit`、章节条和按钮还能存成 `.svg`：
+`lines`、`transit`、`record`、`stars`、章节条和按钮还能存成 `.svg`：
 
 ```bash
 python3 <技能目录>/scripts/hero.py hero.json hero.svg
 ```
 
-字会转成轮廓，换台电脑也不变样，放大不糊。潮水会起伏，列车会沿着线走；读者关了动画就静止。要先装 `pip install fonttools`，没装时问用户，或者改存 `.jpg`。
+字会转成轮廓，换台电脑也不变样，放大不糊。潮水起伏，列车开动，唱片转，星星闪；读者关了动画就静止。要先装 `pip install fonttools`，没装时问用户，或者改存 `.jpg`。
 
 先改 `name`、颜色和素材这三样，再看小样。`hero.json` 和图一起放进仓库，以后改名、换截图，重跑一次就行。
 

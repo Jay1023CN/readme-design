@@ -3,12 +3,12 @@
 
   python3 hero.py --new device > hero.json    先要一份可以改的配置
   python3 hero.py hero.json hero.jpg          出图
-  python3 hero.py hero.json hero.svg          lines、transit、章节条和按钮能存成 SVG，字转成轮廓
+  python3 hero.py hero.json hero.svg          lines、transit、record、stars、章节条和按钮能存成 SVG，字转成轮廓
   python3 hero.py hero.json hero.jpg --draft  先看小样，快几倍
 
 只要 Chrome、Edge 或 Chromium：
   lines 线刻版画  data 数据海报  stamps 邮票  transit 线路图
-  glass 夜色玻璃  riso 套色印刷
+  glass 夜色玻璃  riso 套色印刷  record 唱片  stars 星图
 还要 Blender 4.2 以上：
   still 阳光静物  device 掌机  paper 红笔批改  model 实体模型
   contour 剪纸地形  knit 毛线  shelf 书架  type 活字
@@ -69,6 +69,11 @@ STYLES = {
                     title=dict(x=92, y=84, size=132, weight=600, font=HELV, color="#1c2126", spacing=-.02, max=760)),
     "glass": dict(name="名字", background="#0b1230", glow=["#1f5fa8", "#5a35b8"], dials=[dict(label="项目一", value=38, note="说明", color="#6cc3ff"), dict(label="项目二", value=64, note="说明", color="#ffa06a"), dict(label="项目三", value=82, note="说明", color="#c39bff")],
                   title=dict(x=92, y=72, size=132, weight=600, font=SANS, color="#ffffff", spacing=-.02, max=1400)),
+    "record": dict(name="名字", disc=[1040, 400, 330], tracks=[4, 3, 6, 5, 2, 4], side="A 面", arm=True, background="#d9aaa0", ink="#3b1f27", label="#d9572f", label2="#efd9b8", seed=7,
+                   title=dict(x=92, y=84, size=160, weight=600, font=HELV, color="#3b1f27", spacing=-.01, max=560)),
+    "stars": dict(name="名字", sky="#231a30", star="#f6ead6", grid="#8d7fa6", accent="#e8a48c", pole=[1180, -120], dust=1500, view=[800, 400, 1], labelSize=40, seed=5,
+                  stars=[dict(at=[720, 560], size=8), dict(at=[900, 380], size=13, label="甲"), dict(at=[1130, 300], size=8), dict(at=[1290, 470], size=11, label="乙"), dict(at=[1080, 600], size=10, label="丙")], links=[[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]],
+                  title=dict(x=92, y=84, size=140, weight=300, font=HELV, color="#f6ead6", spacing=.02, max=620)),
     "riso": dict(name="名字", seed=1, paper="#f3efe6", inks=["#e8574a", "#f2b63c", "#2f5fa5"], title=dict(x=92, y=84, size=148, weight=700, font=HELV, color="#24437a", spacing=-.02, max=640)),
 }
 # 章节条和按钮的配色，跟着各自的头图
@@ -80,6 +85,7 @@ KITS = {
     "shelf": dict(background="#2c4a42", ink="#e6d5a8", accent="#c9b48c", font=SONG), "type": dict(background="#d5d8dc", ink="#1d2024", accent="#c08a3c", button="#1d2024", font=SONG),
     "stamps": dict(background="#8c2f2a", ink="#f6f2e8", accent="#f6f2e8", font=SONG), "transit": dict(background="#f7f7f4", ink="#1c2126", accent="#b5442f", motif="line", button="#1c2126", radius=0),
     "glass": {"background": "#0b1230", "from": "#173b78", "to": "#3a2582", "button": "#2f7fe0", "button2": "#5a45d8", "ink": "#ffffff", "accent": "#6cc3ff", "motif": "ring"},
+    "record": dict(background="#d9aaa0", ink="#3b1f27", accent="#d9572f", button="#3b1f27"), "stars": dict(background="#231a30", ink="#f6ead6", accent="#e8a48c", button="#4a3763"),
     "riso": dict(background="#f3efe6", ink="#24437a", accent="#f2b63c", accent2="#e8574a", button="#2f5fa5", motif="discs"),
 }
 THREE_D = {"still", "device", "paper", "model", "contour", "knit", "shelf", "type"}
@@ -115,7 +121,7 @@ def load(path):
         if not user.get("text"):
             fail("章节条和按钮要写 text")
         kit = {**KITS[style], **user.get("kit", {})}
-        if user["shot"] == "button" and kit.get("button") and style in ("paper", "still", "data", "contour", "type", "transit", "riso", "model"):
+        if user["shot"] == "button" and kit.get("button") and style in ("paper", "still", "data", "contour", "type", "transit", "riso", "model", "record"):
             kit = {**kit, "ink": "#ffffff"}
         return {"style": "kit", "shot": user["shot"], "text": user["text"], "note": user.get("note", ""), "step": user.get("step", [0, 0]), "kit": kit, "title": None,
                 "size": user.get("size", [1600, 180] if user["shot"] == "section" else [640, 180])}
@@ -230,8 +236,8 @@ def main():
         fail("输出文件要以 .jpg、.png 或 .svg 结尾")
     c, exe = load(src), browser()
     vector = out.suffix.lower() == ".svg"
-    if vector and (c["style"] not in ("lines", "transit", "kit") or c.get("image")):
-        fail("能存成 SVG 的只有 lines、transit、章节条和按钮，放了自己图片的 lines 也不行。改存 .jpg")
+    if vector and (c["style"] not in ("lines", "transit", "record", "stars", "kit") or c.get("image")):
+        fail("能存成 SVG 的只有 lines、transit、record、stars、章节条和按钮，放了自己图片的 lines 也不行。改存 .jpg")
     if vector:
         try:
             import fontTools  # noqa: F401

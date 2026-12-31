@@ -17,14 +17,15 @@ github.com/Jay1023CN/readme-design
 
 同一个项目，[改之前](examples/jiaojiao/before.md)和[改之后](examples/jiaojiao/README.md)。
 
-## 十四种风格，十四份完整的 README
+## 十六种风格，十六份完整的 README
 
-**有浏览器就能做。** 潮汐和换乘是会动的 SVG，点开看看。
+**有浏览器就能做。** 前四张是会动的 SVG。
 
 <p align="center">
-<a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="49%" alt="夜航：夜色玻璃"></a> <a href="examples/tide/README.md"><img src="examples/tide/hero.svg" width="49%" alt="潮汐：线刻版画"></a>
-<a href="examples/yizhan/README.md"><img src="examples/yizhan/hero.jpg" width="49%" alt="驿站：邮票"></a> <a href="examples/dieyin/README.md"><img src="examples/dieyin/hero.jpg" width="49%" alt="叠印：套色印刷"></a>
-<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="49%" alt="Comma：数据海报"></a> <a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.svg" width="49%" alt="换乘：地铁线路图"></a>
+<a href="examples/tide/README.md"><img src="examples/tide/hero.svg" width="49%" alt="潮汐：线刻版画"></a> <a href="examples/manzhuan/README.md"><img src="examples/manzhuan/hero.svg" width="49%" alt="慢转：唱片"></a>
+<a href="examples/lianxing/README.md"><img src="examples/lianxing/hero.svg" width="49%" alt="连星：星图"></a> <a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.svg" width="49%" alt="换乘：地铁线路图"></a>
+<a href="examples/yizhan/README.md"><img src="examples/yizhan/hero.jpg" width="49%" alt="驿站：邮票"></a> <a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="49%" alt="夜航：夜色玻璃"></a>
+<a href="examples/dieyin/README.md"><img src="examples/dieyin/hero.jpg" width="49%" alt="叠印：套色印刷"></a> <a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="49%" alt="Comma：数据海报"></a>
 </p>
 
 **还要装 [Blender](https://www.blender.org/download/)，免费。**

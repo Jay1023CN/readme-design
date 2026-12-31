@@ -1,6 +1,6 @@
 # 风格目录
 
-十四种头图，每种都能换成你的项目。画面由 `hero.py` 按一份配置生成，点图能看到完整的样例。
+十六种头图，每种都能换成你的项目。画面由 `hero.py` 按一份配置生成，点图能看到完整的样例。
 
 ```bash
 python3 <技能目录>/scripts/hero.py --new still > hero.json
@@ -197,6 +197,45 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | `postmark`、`postRing` | 邮戳中间的字和外圈的字，外圈用英文 |
 
 **正文配图**：`"shot": "row"` 只排一行小票，拿来讲几个选项。配置见 [quiet.json](../examples/yizhan/quiet.json)。
+
+## 唱片 `record`
+
+<a href="../examples/manzhuan/README.md"><img src="../examples/manzhuan/hero.svg" width="100%" alt="唱片样例：慢转"></a>
+
+一张慢慢转着的黑胶。每首歌占的圈宽，就是它的长短。
+
+**适合**音乐、播客、录音，或任何有先后、有长短的东西。只要浏览器，存成 `.svg` 会转。样例的配置：[manzhuan/hero.json](../examples/manzhuan/hero.json)
+
+| 字段 | 作用 |
+|:--|:--|
+| `tracks` | 从外圈到里圈，每段的长短，单位随意。三到八段最好看 |
+| `side` | 盘心下半的小字 |
+| `background`、`ink` | 底色和字的颜色 |
+| `label`、`label2` | 盘心上下两半的颜色 |
+| `disc` | `[圆心横, 圆心竖, 半径]` |
+| `arm` | `false` 不画唱臂 |
+
+**正文配图**：把 `disc` 的半径放大到 900、圆心移到画面下面，就是近景。配置见 [end.json](../examples/manzhuan/end.json)。
+
+## 星图 `stars`
+
+<a href="../examples/lianxing/README.md"><img src="../examples/lianxing/hero.svg" width="100%" alt="星图样例：连星"></a>
+
+夜空里的几颗星连成你的星座。
+
+**适合**笔记、知识库、关系图、插件生态。只要浏览器，存成 `.svg` 会闪。样例的配置：[lianxing/hero.json](../examples/lianxing/hero.json)
+
+| 字段 | 作用 |
+|:--|:--|
+| `stars` | 每颗星：`at` 位置，按 1600 × 800 算；`size` 大小，超过 9 就是四角星；`label` 名字；`side` 名字放 `up`、`down`、`left`、`right` |
+| `links` | 哪两颗连线，写星的编号，从 0 开始 |
+| `sky`、`star`、`accent`、`grid` | 天空、星、连线、经纬线的颜色 |
+| `dust` | 背景星点的数量 |
+| `view` | `[看哪里横, 看哪里竖, 放大几倍]` |
+
+六到十颗最好看，名字只写最重要的四五颗。连线要真有关系，线别从名字上穿过。左上角留给名字。
+
+**正文配图**：用 `view` 放大一块。配置见 [close.json](../examples/lianxing/close.json)。
 
 ## 套色印刷 `riso`
 
