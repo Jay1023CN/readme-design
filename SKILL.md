@@ -14,7 +14,7 @@ description: 把 GitHub README 做得好看、好懂：自带十六种头图风�
 | 用户要的 | 怎么做 |
 |:--|:--|
 | 只改文字 | 第 1、2、6 步，不动图，不打分 |
-| 只要一张头图 | 第 1、3、4、6 步 |
+| 只要一张头图 | 第 1、3、5、6 步 |
 | 从头写，或整页重做 | 第 1 到 6 步 |
 | 反复打磨、打分 | 先走完第 1 到 6 步得到 V0，再按[打分迭代](references/iterate.md)走 |
 
@@ -92,7 +92,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft # 看小样
 python3 <技能目录>/scripts/hero.py hero.json hero.jpg         # 出正式图
 ```
 
-`lines`、`transit`、`record`、`stars`、章节条和按钮还能存成 `.svg`：
+`lines`、`transit`、`record`、`stars`、章节条和按钮还能存成 `.svg`（`lines` 放了自己的图时只能存 `.jpg`）：
 
 ```bash
 python3 <技能目录>/scripts/hero.py hero.json hero.svg
@@ -107,7 +107,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.svg
 ### 什么算好看
 
 - **一个主角。** 一张图只有一个抢眼的东西，其余都安静。
-- **图里只写名字。** 用途写在图下面的正文里：能搜到，手机上也看得清。
+- **图里只写名字。** 除非字就是画面的一部分，比如站名、书脊、邮票和红笔批注。用途写在图下面的正文里：能搜到，手机上也看得清。
 - **颜色收着用。** 背景用带灰的颜色，整张图只有一处鲜艳，而且那一处有意思：出错的行、断掉的杆、红笔。
 - **精致来自材质和细节。** 磨砂、划痕、叶脉、细线和真实的影子。光滑的塑料感、渐变球、发光边框都显得廉价。
 - **留白。** 单独的主角至少离边缘 5%，铺满画面的风格除外，名字和主角之间至少空一个字宽。
@@ -153,6 +153,7 @@ python3 <技能目录>/scripts/recolor.py flow-light.svg flow-light.svg colors.j
 ```
 
 - 一张图不超过六七个方块，横着最多三列，手机上才读得清。
+- 方块里只写名字，不写 `sublabel`，字会大一些。四周空白用 `recolor.py` 的第四个参数裁掉。
 - `meta` 里写 `"locale": "zh-CN"` 和 `"legend": {"mode": "hidden"}`，去掉用不上的图例。
 - 只画代码里真有的连接，看不准就去读代码。
 - 三步以内的事用编号列表，不画图。
@@ -163,7 +164,7 @@ python3 <技能目录>/scripts/recolor.py flow-light.svg flow-light.svg colors.j
 
 - `style`、`class` 和内联 `<svg>` 会被删掉；`align`、`width`、`valign` 会保留。
 - 两张并排用 `<img width="49%">`，三张用 `32%`。`<table>` 会画出格子线。
-- 正文内容宽度：电脑约 830px，手机约 358px。图里必须读的字，在手机上不小于 12px。算法：图里字号 × 358 ÷ 图宽，1600 宽的图就是至少 54px。真实截图做不到时，把关键内容写在图下。
+- 正文内容宽度：电脑约 830px，手机约 358px。图里必须读的字，在手机上不小于 12px。算法：图里字号 × 358 ÷ 图宽，1600 宽的图就是至少 54px。线路图站名、邮票小字这类陪衬可以小到 40px，但意思要在正文里再写一遍。真实截图做不到时，把关键内容写在图下。
 - 手机要另一种构图时，用 `<picture>` 加 `media="(max-width: 600px)"` 换一张。
 - 动画只有放在独立的 `.svg` 文件里、用 `<img>` 引用才会动，用 CSS `@keyframes`，第一帧就要完整，并加 `prefers-reduced-motion`。
 - 图放进仓库，不用第三方横幅服务。总量不超过 5 MB。

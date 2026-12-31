@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 437 440" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="standard" data-node-ui="" xmlns="http://www.w3.org/2000/svg" width="437" height="440" data-theme="light" data-archify-bake="static">
+<svg width="424" height="378" viewBox="8 40 424 378" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="standard" data-node-ui="" xmlns="http://www.w3.org/2000/svg" data-theme="light" data-archify-bake="static">
         <title id="archify-diagram-title">一封信怎么到手机</title>
         <desc id="archify-diagram-description">由 Archify 生成的工作流图。</desc>
         <style><![CDATA[
@@ -444,79 +444,71 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
 
         <!-- Edge paths -->
         <path data-edge-from="check" data-edge-to="stamp" data-edge-key="0" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="140,243;172,243" d="M 140 243 L 172 243" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="script" data-edge-to="check" data-edge-label="寄信" data-edge-key="1" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="48,119;20,119;20,243;48,243" d="M 48 119 L 32 119 Q 20 119 20 131 L 20 235 Q 20 243 28 243 L 48 243" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="script" data-edge-to="check" data-edge-key="1" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="48,119;32,119;32,243;48,243" d="M 48 119 L 39.68 119 Q 32 119 32 126.68 L 32 239 Q 32 243 36 243 L 48 243" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="stamp" data-edge-to="ring" data-edge-label="马上送" data-edge-key="2" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="218,269;218,341" d="M 218 269 L 218 341" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="stamp" data-edge-to="wait" data-edge-label="夜里不响" data-edge-key="3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="264,243;320.4,243" d="M 264 243 L 320.4 243" class="a-dashed" data-animate="edge" style="--step:7" stroke-width="1.4" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
         <path data-edge-from="wait" data-edge-to="ring" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="366.4,269;366.4,367;264,367" d="M 366.4 269 L 366.4 355 Q 366.4 367 354.4 367 L 264 367" class="a-dashed" data-animate="edge" style="--step:8" stroke-width="1.4" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Nodes -->
-        <g id="node-script" data-node-id="script" data-node-label="脚本" tabindex="0" role="button" aria-label="聚焦脚本，办完一件事, 你的电脑" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="办完一件事" data-node-context="你的电脑" data-node-card="">
-          <title>脚本 · 办完一件事 · 你的电脑</title>
+        <g id="node-script" data-node-id="script" data-node-label="脚本" tabindex="0" role="button" aria-label="聚焦脚本，你的电脑" aria-pressed="false" data-node-kind="frontend" data-node-context="你的电脑" data-node-card="">
+          <title>脚本 · 你的电脑</title>
           <rect x="48" y="93" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="48" y="93" width="92" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(57 113) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(60 111) scale(1)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="77" y="114.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="57">脚本</text>
-          <text data-detail="context" x="77" y="131" class="t-muted" font-size="8" text-anchor="start" data-card-width="57">办完一件事</text>
+          <text data-node-label="" x="86" y="123" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="48">脚本</text>
         </g>
 
-        <g id="node-check" data-node-id="check" data-node-label="对口令" tabindex="0" role="button" aria-label="聚焦对口令，不对就退回, 驿站" aria-pressed="false" data-node-kind="security" data-node-sublabel="不对就退回" data-node-context="驿站" data-node-card="">
-          <title>对口令 · 不对就退回 · 驿站</title>
+        <g id="node-check" data-node-id="check" data-node-label="对口令" tabindex="0" role="button" aria-label="聚焦对口令，驿站" aria-pressed="false" data-node-kind="security" data-node-context="驿站" data-node-card="">
+          <title>对口令 · 驿站</title>
           <rect x="48" y="217" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="48" y="217" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(57 237) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(60 235) scale(1)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="77" y="238.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="57">对口令</text>
-          <text data-detail="context" x="77" y="255" class="t-muted" font-size="8" text-anchor="start" data-card-width="57">不对就退回</text>
+          <text data-node-label="" x="86" y="247" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="48">对口令</text>
         </g>
 
-        <g id="node-stamp" data-node-id="stamp" data-node-label="看邮票" tabindex="0" role="button" aria-label="聚焦看邮票，决定怎么响, 驿站" aria-pressed="false" data-node-kind="backend" data-node-sublabel="决定怎么响" data-node-context="驿站" data-node-card="">
-          <title>看邮票 · 决定怎么响 · 驿站</title>
+        <g id="node-stamp" data-node-id="stamp" data-node-label="看邮票" tabindex="0" role="button" aria-label="聚焦看邮票，驿站" aria-pressed="false" data-node-kind="backend" data-node-context="驿站" data-node-card="">
+          <title>看邮票 · 驿站</title>
           <rect x="172" y="217" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="172" y="217" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(181 237) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(184 235) scale(1)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="201" y="238.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="57">看邮票</text>
-          <text data-detail="context" x="201" y="255" class="t-muted" font-size="8" text-anchor="start" data-card-width="57">决定怎么响</text>
+          <text data-node-label="" x="210" y="247" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="48">看邮票</text>
         </g>
 
-        <g id="node-wait" data-node-id="wait" data-node-label="留到早上" tabindex="0" role="button" aria-label="聚焦留到早上，8 点再送, 驿站" aria-pressed="false" data-node-kind="database" data-node-sublabel="8 点再送" data-node-context="驿站" data-node-card="">
-          <title>留到早上 · 8 点再送 · 驿站</title>
+        <g id="node-wait" data-node-id="wait" data-node-label="留到早上" tabindex="0" role="button" aria-label="聚焦留到早上，驿站" aria-pressed="false" data-node-kind="database" data-node-context="驿站" data-node-card="">
+          <title>留到早上 · 驿站</title>
           <rect x="320.4" y="217" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="320.4" y="217" width="92" height="52" rx="8" class="c-database" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(329.4 237) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(332.4 235) scale(1)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="349.4" y="238.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="57">留到早上</text>
-          <text data-detail="context" x="349.4" y="255" class="t-muted" font-size="8" text-anchor="start" data-card-width="57">8 点再送</text>
+          <text data-node-label="" x="358.4" y="247" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="48">留到早上</text>
         </g>
 
-        <g id="node-ring" data-node-id="ring" data-node-label="响一下" tabindex="0" role="button" aria-label="聚焦响一下，信到了, 你的手机" aria-pressed="false" data-node-kind="external" data-node-sublabel="信到了" data-node-context="你的手机" data-node-card="">
-          <title>响一下 · 信到了 · 你的手机</title>
+        <g id="node-ring" data-node-id="ring" data-node-label="收到信" tabindex="0" role="button" aria-label="聚焦收到信，你的手机" aria-pressed="false" data-node-kind="external" data-node-context="你的手机" data-node-card="">
+          <title>收到信 · 你的手机</title>
           <rect x="172" y="341" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="172" y="341" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(181 361) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(184 359) scale(1)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="201" y="362.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="57">响一下</text>
-          <text data-detail="context" x="201" y="379" class="t-muted" font-size="8" text-anchor="start" data-card-width="57">信到了</text>
+          <text data-node-label="" x="210" y="371" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="48">收到信</text>
         </g>
 
         <!-- Edge labels -->
 
-        <g data-detail="context" data-edge-from="script" data-edge-to="check" data-edge-label="寄信" data-edge-key="1">
-          <rect x="19" y="99" width="30" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
-          <text x="34" y="109" class="t-edge-emphasis" font-size="8" text-anchor="middle">寄信</text>
-        </g>
+
         <g data-detail="context" data-edge-from="stamp" data-edge-to="ring" data-edge-label="马上送" data-edge-key="2">
           <rect x="198.6" y="295" width="38.8" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
           <text x="218" y="305" class="t-edge-emphasis" font-size="8" text-anchor="middle">马上送</text>

@@ -131,7 +131,7 @@ function transit(){ // 地铁图：每条线是一串格点，只走横、竖和
     if(s.big||s.span){x.lineWidth=r*2+10;x.beginPath();x.moveTo(a,b);x.lineTo(e[0]+.01,e[1]);x.stroke();x.strokeStyle=C.paper;x.lineWidth=r*2-6;x.stroke()}else{x.beginPath();x.arc(a,b,C.width*.27,0,7);x.fill()}
     if(s.stop){x.fillStyle=s.stop;x.beginPath();x.arc(a,b,r*2.1,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=r*.5;const q=r*.75;x.beginPath();x.moveTo(a-q,b-q);x.lineTo(a+q,b+q);x.moveTo(a+q,b-q);x.lineTo(a-q,b+q);x.stroke()}
     if(s.note){x.fillStyle=s.stop||C.ink;x.font=`600 ${C.labelSize}px ${HEI}`;x.textAlign='center';x.textBaseline='middle';x.fillText(s.note,a,b-r*2.1-C.labelSize*.95)}
-    if(s.label){x.fillStyle=C.ink;x.font=`${s.big||s.span?600:500} ${C.labelSize}px ${HEI}`;x.textBaseline='middle';const d=C.width*.5+(s.stop?r*1.6:s.big||s.span?24:16),p={right:[e[0]+d,b,'left'],left:[a-d,b,'right'],up:[(a+e[0])/2,b-d-C.labelSize*.5,'center'],down:[(a+e[0])/2,Math.max(b,e[1])+d+C.labelSize*.5,'center'],ne:[a+d,b-d-4,'left'],nw:[a-d,b-d-4,'right'],se:[a+d,b+d+4,'left'],sw:[a-d,b+d+4,'right']}[s.side||'down'];x.textAlign=p[2];x.fillText(s.label,p[0],p[1])}}
+    if(s.label){x.fillStyle=C.ink;x.font=`${s.big||s.span?600:500} ${C.labelSize}px ${HEI}`;x.textBaseline='middle';const d=C.width*.5+(C.stops.some(q=>q.stop)?r*1.6:s.big||s.span?24:16),p={right:[e[0]+d,b,'left'],left:[a-d,b,'right'],up:[(a+e[0])/2,b-d-C.labelSize*.5,'center'],down:[(a+e[0])/2,Math.max(b,e[1])+d+C.labelSize*.5,'center'],ne:[a+d,b-d-4,'left'],nw:[a-d,b-d-4,'right'],se:[a+d,b+d+4,'left'],sw:[a-d,b+d+4,'right']}[s.side||'down'];x.textAlign=p[2];x.fillText(s.label,p[0],p[1])}}
 }
 
 function glass(){ // 深色背景上的磨砂卡片。dials 是真实读数，value 0 到 100
@@ -140,10 +140,10 @@ function glass(){ // 深色背景上的磨砂卡片。dials 是真实读数，va
   const m=C.shot=='panel'?70:92,cy=C.shot=='panel'?60:252,ch=H-cy-(C.shot=='panel'?60:64),cw=W-2*m;x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=60;x.shadowOffsetY=26;x.fillStyle=K;x.beginPath();x.roundRect(m,cy,cw,ch,64);x.fill();x.restore();
   x.save();x.beginPath();x.roundRect(m,cy,cw,ch,64);x.clip();x.fillStyle=K;x.fillRect(0,0,W,H);glow(W*.1,H*1.05,W*.6,C.glow[0],.9);glow(W*.98,H*.35,W*.55,C.glow[1],.9);D.forEach((d,i)=>glow(m+cw*(i+.5)/n,cy+ch*.45,300,d.color,.2));x.fillStyle='rgba(255,255,255,.075)';x.fillRect(0,0,W,H);x.restore();
   const e=x.createLinearGradient(0,cy,0,cy+ch);e.addColorStop(0,'rgba(255,255,255,.5)');e.addColorStop(.4,'rgba(255,255,255,.1)');e.addColorStop(1,'rgba(255,255,255,.2)');x.strokeStyle=e;x.lineWidth=2;x.beginPath();x.roundRect(m+1,cy+1,cw-2,ch-2,63);x.stroke();
-  const foot=D.some(d=>d.note)?178:120,rad=Math.min((ch-foot-34)/2,cw/n*.36),cY=cy+34+rad;x.textAlign='center';x.textBaseline='middle';x.lineCap='round';
+  const foot=D.some(d=>d.note)?168:104,rad=Math.min((ch-foot-92)/2,cw/n*.36),cY=cy+(ch-2*rad-foot)/2+rad;x.textAlign='center';x.textBaseline='middle';x.lineCap='round';
   D.forEach((d,i)=>{const X=m+cw*(i+.5)/n;for(let k=0;k<72;k++){const a=-Math.PI/2+k/72*2*Math.PI,on=k/72*100<d.value;x.strokeStyle=on?d.color:'rgba(255,255,255,.17)';x.shadowColor=d.color;x.shadowBlur=on?16:0;x.lineWidth=5;x.beginPath();x.moveTo(X+rad*.84*Math.cos(a),cY+rad*.84*Math.sin(a));x.lineTo(X+rad*Math.cos(a),cY+rad*Math.sin(a));x.stroke()}x.shadowBlur=0;
     x.fillStyle='#fff';const z=rad*.56;x.font=`500 ${z}px ${ROUNDED}`;const v=String(d.show??d.value),u=d.unit??'%',w=x.measureText(v).width;x.font=`500 ${z*.46}px ${ROUNDED}`;const q=u?x.measureText(u).width+6:0;x.textAlign='left';x.fillStyle='rgba(255,255,255,.75)';if(u)x.fillText(u,X+(w-q)/2+6,cY+z*.16);x.font=`500 ${z}px ${ROUNDED}`;x.fillStyle='#fff';x.fillText(v,X-(w+q)/2,cY+3);x.textAlign='center';
-    x.font=`600 50px ${HEI}`;x.fillText(d.label,X,cy+ch-(d.note?124:72));if(d.note){x.fillStyle='rgba(255,255,255,.68)';x.font=`400 42px ${HEI}`;x.fillText(d.note,X,cy+ch-58)}});
+    x.font=`600 50px ${HEI}`;x.fillText(d.label,X,cY+rad+66);if(d.note){x.fillStyle='rgba(255,255,255,.68)';x.font=`400 42px ${HEI}`;x.fillText(d.note,X,cY+rad+130)}});
 }
 function riso(){ // 套色印刷：三种油墨叠在一起，带颗粒和一点没对准
   const x=canvas(),R=(s=>()=>(s=s*16807%2147483647)/2147483647)(C.seed*77+5);x.fillStyle=C.paper;x.fillRect(0,0,W,H);const s=H/800;

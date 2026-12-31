@@ -4,15 +4,15 @@
 
 **挑三种油墨，马上看到它们叠在一起的七种颜色。**
 
-给做海报、贴纸和小册子的人。直接在浏览器里用，不用注册。
+给做海报、贴纸和小册子的人。下载 `dieyin.html`，双击就能用，不用注册，也不用联网。
 
 <p><img src="section-1.svg" width="100%" alt="挑三种油墨"></p>
 
 <p align="center"><img src="morning.jpg" width="32%" alt="清晨：珊瑚、浅黄、湖蓝">
-<img src="garden.jpg" width="32%" alt="花园：玫红、草绿、墨蓝">
+<img src="garden.jpg" width="32%" alt="花园：玫红、明黄、湖蓝">
 <img src="night.jpg" width="32%" alt="夜场：洋红、青绿、靛蓝"></p>
 
-<p align="center"><img src="seven.jpg" width="100%" alt="黄、红、蓝三种墨，加上叠出来的四种，一共七个色块"></p>
+<p align="center"><img src="seven.jpg" width="100%" alt="红、黄、蓝三种墨，加上叠出来的四种，一共七个色块"></p>
 
 三种墨单独印、两两叠、三种一起叠，正好七种。换掉一种，七种跟着变。
 

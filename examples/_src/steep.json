@@ -4,14 +4,9 @@
   "image": "cup.svg",
   "ink": "#2b2622",
   "paper": "#f0e6d2",
-  "mid": "#c9a97c",
-  "deep": "#6b5138",
   "bar": false,
   "size": [
     1600,
     640
-  ],
-  "title": {
-    "y": 92
-  }
+  ]
 }

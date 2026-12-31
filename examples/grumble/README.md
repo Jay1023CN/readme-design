@@ -14,6 +14,8 @@ $ git commit -m "update"
 
 ## 请它进门
 
+从 Releases 下载 `grumble`，放进你的仓库，运行一次：
+
 ```bash
 ./grumble install
 ```

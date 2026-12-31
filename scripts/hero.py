@@ -67,7 +67,7 @@ STYLES = {
     "transit": dict(name="名字", paper="#f7f7f4", ink="#1c2126", width=30, unit=100, origin=[100, 100], labelSize=34, trains=130, lines=[dict(color="#b5442f", path=[[0, 5], [4, 5], [6, 3], [14, 3]])],
                     stops=[dict(at=[2, 5], label="起点"), dict(at=[8, 3], label="换乘", big=True), dict(at=[12, 3], label="终点")],
                     title=dict(x=92, y=84, size=132, weight=600, font=HELV, color="#1c2126", spacing=-.02, max=760)),
-    "glass": dict(name="名字", background="#0b1230", glow=["#1f5fa8", "#5a35b8"], dials=[dict(label="项目一", value=38, note="说明", color="#6cc3ff"), dict(label="项目二", value=64, note="说明", color="#ffa06a"), dict(label="项目三", value=82, note="说明", color="#c39bff")],
+    "glass": dict(name="名字", background="#0b1230", glow=["#1f6fa8", "#3b45a8"], dials=[dict(label="项目一", value=38, note="说明", color="#6cc3ff"), dict(label="项目二", value=64, note="说明", color="#ffa06a"), dict(label="项目三", value=82, note="说明", color="#c39bff")],
                   title=dict(x=92, y=72, size=132, weight=600, font=SANS, color="#ffffff", spacing=-.02, max=1400)),
     "record": dict(name="名字", disc=[1040, 400, 330], tracks=[4, 3, 6, 5, 2, 4], side="A 面", arm=True, background="#d9aaa0", ink="#3b1f27", label="#d9572f", label2="#efd9b8", seed=7,
                    title=dict(x=92, y=84, size=160, weight=600, font=HELV, color="#3b1f27", spacing=-.01, max=560)),
@@ -84,7 +84,7 @@ KITS = {
     "contour": dict(background="#dfe6e2", ink="#24434f", accent="#3b6877", button="#264f63"), "knit": dict(background="#27405a", ink="#ece4d6", accent="#c4573f"),
     "shelf": dict(background="#2c4a42", ink="#e6d5a8", accent="#c9b48c", font=SONG), "type": dict(background="#d5d8dc", ink="#1d2024", accent="#c08a3c", button="#1d2024", font=SONG),
     "stamps": dict(background="#8c2f2a", ink="#f6f2e8", accent="#f6f2e8", font=SONG), "transit": dict(background="#f7f7f4", ink="#1c2126", accent="#b5442f", motif="line", button="#1c2126", radius=0),
-    "glass": {"background": "#0b1230", "from": "#173b78", "to": "#3a2582", "button": "#2f7fe0", "button2": "#5a45d8", "ink": "#ffffff", "accent": "#6cc3ff", "motif": "ring"},
+    "glass": {"background": "#0b1230", "from": "#173b78", "to": "#2a3180", "button": "#2f7fe0", "button2": "#4457cf", "ink": "#ffffff", "accent": "#6cc3ff", "motif": "ring"},
     "record": dict(background="#d9aaa0", ink="#3b1f27", accent="#d9572f", button="#3b1f27"), "stars": dict(background="#231a30", ink="#f6ead6", accent="#e8a48c", button="#4a3763"),
     "riso": dict(background="#f3efe6", ink="#24437a", accent="#f2b63c", accent2="#e8574a", button="#2f5fa5", motif="discs"),
 }
@@ -159,6 +159,9 @@ def load(path):
         if bad:
             fail(f"things 里只认 can、pilea、fig、snake，或者 {{\"glb\": \"文件\"}}：{bad}")
         c["things"] = [{**t, "glb": local(t["glb"])} if isinstance(t, dict) and "glb" in t else t for t in c["things"]]
+    if style == "lines" and not {"mid", "deep"} & set(user) and (c["ink"], c["paper"]) != (STYLES["lines"]["ink"], STYLES["lines"]["paper"]):  # 换了底色，中间色跟着换
+        blend = lambda t: "#" + "".join(f"{round(int(c['paper'][k:k + 2], 16) * t + int(c['ink'][k:k + 2], 16) * (1 - t)):02x}" for k in (1, 3, 5))
+        c["mid"], c["deep"] = blend(.62), blend(.3)
     if style == "lines" and c["image"]:
         file = Path(local(c["image"]))
         kind = {".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml"}.get(file.suffix.lower()) or fail("image 只认 png、jpg、webp、svg")

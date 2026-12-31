@@ -27,7 +27,8 @@
 | 用户输入的、接口返回的 | 找不到，用 `--also` 补上 |
 
 ```bash
-./huozi site/ --font Serif.otf --also 常用字.txt
+./huozi site/ --font Serif.otf \
+  --also 常用字.txt
 ```
 
 漏掉的字会用系统字体显示，不会变成方框。

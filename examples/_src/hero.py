@@ -46,7 +46,7 @@ def sheet(name,x,y,rz,curl):
     for q in o.data.loops: l.data[q.index].uv=uv[q.vertex_index]
     o.modifiers.new('s','SOLIDIFY').thickness=.014; o.location=(x,y,0); o.rotation_euler=(0,0,math.radians(rz))
 mesh([(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[(0,1,2,3)],mat('#46525d',.85,bump=.12,scale=50),False)
-COLS=[['stitch','yehang','huozi','comma'],['dieyin','jiaojiao','yizhan','pocket-mine'],['sql-nights','depths','tide','beamline'],['grumble','huancheng','yehang','stitch']]
+COLS=[['stitch','manzhuan','huozi','comma'],['dieyin','jiaojiao','yizhan','pocket-mine'],['sql-nights','depths','tide','beamline'],['grumble','huancheng','lianxing','yehang']]
 A=math.radians(-13)
 for c,col in enumerate(COLS):
     for r,n in enumerate(col):

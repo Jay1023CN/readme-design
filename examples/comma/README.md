@@ -8,7 +8,7 @@
 ./comma orders.csv
 ```
 
-只有一个文件，下载下来就能跑。
+只有一个文件。从 Releases 下载 `comma`，不用安装就能跑。
 
 <p align="center"><img src="table.jpg" width="100%" alt="按 total 从大到小排好的表格，缺数的一行标成红色"></p>
 

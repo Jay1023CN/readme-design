@@ -52,7 +52,8 @@ Every hero image comes from a small config. Here is a tea timer, using the engra
   "image": "cup.svg",
   "ink": "#2b2622",
   "paper": "#f0e6d2",
-  "bar": false
+  "bar": false,
+  "size": [1600, 640]
 }
 ```
 
@@ -101,9 +102,10 @@ The reviewer prompt and the full loop are in [scoring and iteration](references/
 Three scripts also work on their own. `hero.py` turns a config into a hero image, section bar or button. `check.py` finds broken links, missing images, missing alt text and oversized files. `render.py` takes desktop, phone, light and dark screenshots in one go; it needs a logged-in `gh` plus Chrome or Edge.
 
 ```bash
-python3 ~/.claude/skills/readme-design/scripts/hero.py hero.json hero.jpg
-python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
-python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
+S=~/.claude/skills/readme-design/scripts
+python3 $S/hero.py hero.json hero.jpg
+python3 $S/check.py README.md --online
+python3 $S/render.py README.md shots
 ```
 
 ---

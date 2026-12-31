@@ -8,7 +8,7 @@
 curl -d "备份完成" https://你的地址/home
 ```
 
-手机响一下，就这样。脚本、路由器、智能插座，能发网页请求的都能寄。
+手机震一下，就这样。脚本、路由器、智能插座，能发网页请求的都能寄。
 
 ## 开一间自己的
 
@@ -20,7 +20,7 @@ curl -d "备份完成" https://你的地址/home
 
 ## 信怎么走
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="flow-dark.svg"><img src="flow-light.svg" width="560" alt="脚本寄信到驿站，先对口令，再看邮票：平时马上送到手机，贴了夜里不响的留到早上 8 点"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="flow-dark.svg"><img src="flow-light.svg" width="620" alt="脚本寄信到驿站，先对口令，再看邮票：平时马上送到手机，贴了夜里不响的留到早上 8 点"></picture></p>
 
 信只经过你自己的机器。手机收到以后，服务器上的那份就删掉。
 
@@ -35,7 +35,7 @@ curl -H "Stamp: 马上看" \
 
 | 邮票 | 手机会怎样 |
 |:--|:--|
-| 普通 | 安静地出现在通知里 |
+| 普通 | 震一下 |
 | 留意 | 响一声 |
 | 马上看 | 一直响，直到你点开 |
 | 夜里不响 | 等到早上 8 点再送 |

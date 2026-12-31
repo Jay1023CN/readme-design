@@ -52,7 +52,8 @@ github.com/Jay1023CN/readme-design
   "image": "cup.svg",
   "ink": "#2b2622",
   "paper": "#f0e6d2",
-  "bar": false
+  "bar": false,
+  "size": [1600, 640]
 }
 ```
 
@@ -100,9 +101,10 @@ git clone https://github.com/Jay1023CN/readme-design
 三个能单独用的脚本。`hero.py` 按配置出头图、配图、章节条和按钮；`check.py` 查坏链接、缺图、缺 alt 和图片体积；`render.py` 一次截出电脑、手机、浅色、深色四张图，需要登录过的 `gh` 和 Chrome 或 Edge。
 
 ```bash
-python3 ~/.claude/skills/readme-design/scripts/hero.py hero.json hero.jpg
-python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
-python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
+S=~/.claude/skills/readme-design/scripts
+python3 $S/hero.py hero.json hero.jpg
+python3 $S/check.py README.md --online
+python3 $S/render.py README.md shots
 ```
 
 ---
