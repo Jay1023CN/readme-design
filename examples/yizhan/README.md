@@ -18,6 +18,10 @@ curl -d "备份完成" https://你的地址/home
 
 打开它给的网页，用手机扫码，这台手机就能收信了。
 
+## 信怎么走
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="flow-dark.svg"><img src="flow-light.svg" width="560" alt="脚本寄信到驿站，先对口令，再看邮票：平时马上送到手机，贴了夜里不响的留到早上 8 点"></picture></p>
+
 信只经过你自己的机器。手机收到以后，服务器上的那份就删掉。
 
 ## 贴哪张邮票
@@ -44,4 +48,4 @@ curl -H "Stamp: 马上看" \
 
 ---
 
-<sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令和数字只作演示。</sub>
+<sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令和数字只作演示。流程图用 [Archify](https://github.com/tt-a1i/archify) 画，再换成邮票的颜色。</sub>

@@ -6,7 +6,12 @@
 
 [简体中文](README.md) · English
 
-One sentence to [install](#install-and-use).
+Tell Claude Code:
+
+```text
+Install this skill:
+github.com/Jay1023CN/readme-design
+```
 
 <p align="center"><img src="assets/before-after.en.jpg" width="100%" alt="The same project twice. Left: the old README, all text and parameter tables. Right: the new one, with a hero image and one clear sentence"></p>
 
@@ -14,21 +19,21 @@ The same project, [before](examples/jiaojiao/before.md) and [after](examples/jia
 
 ## Fourteen styles, fourteen complete READMEs
 
+**All you need is a browser.** 潮汐 (Tide) and 换乘 (Transfer) are animated SVGs.
+
 <p align="center">
-<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="49%" alt="Sunlit still life"></a>
-<a href="examples/huozi/README.md"><img src="examples/huozi/hero.jpg" width="49%" alt="Brass movable type"></a>
-<a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="49%" alt="Night glass"></a>
-<a href="examples/depths/README.md"><img src="examples/depths/hero.jpg" width="49%" alt="Paper-cut terrain"></a>
-<a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="49%" alt="Handheld console"></a>
-<a href="examples/stitch/README.md"><img src="examples/stitch/hero.jpg" width="49%" alt="Knitted yarn"></a>
-<a href="examples/sql-nights/README.md"><img src="examples/sql-nights/hero.jpg" width="49%" alt="Bookshelf"></a>
-<a href="examples/tide/README.md"><img src="examples/tide/hero.jpg" width="49%" alt="Line engraving"></a>
-<a href="examples/yizhan/README.md"><img src="examples/yizhan/hero.jpg" width="49%" alt="Postage stamps"></a>
-<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="49%" alt="Physical model"></a>
-<a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="49%" alt="Red-pen markup"></a>
-<a href="examples/dieyin/README.md"><img src="examples/dieyin/hero.jpg" width="49%" alt="Risograph print"></a>
-<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="49%" alt="Data as poster"></a>
-<a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.jpg" width="49%" alt="Transit map"></a>
+<a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="49%" alt="Night glass"></a> <a href="examples/tide/README.md"><img src="examples/tide/hero.svg" width="49%" alt="Line engraving"></a>
+<a href="examples/yizhan/README.md"><img src="examples/yizhan/hero.jpg" width="49%" alt="Postage stamps"></a> <a href="examples/dieyin/README.md"><img src="examples/dieyin/hero.jpg" width="49%" alt="Risograph print"></a>
+<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="49%" alt="Data as poster"></a> <a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.svg" width="49%" alt="Transit map"></a>
+</p>
+
+**These also need [Blender](https://www.blender.org/download/), which is free.**
+
+<p align="center">
+<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="49%" alt="Sunlit still life"></a> <a href="examples/huozi/README.md"><img src="examples/huozi/hero.jpg" width="49%" alt="Brass movable type"></a>
+<a href="examples/depths/README.md"><img src="examples/depths/hero.jpg" width="49%" alt="Paper-cut terrain"></a> <a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="49%" alt="Handheld console"></a>
+<a href="examples/stitch/README.md"><img src="examples/stitch/hero.jpg" width="49%" alt="Knitted yarn"></a> <a href="examples/sql-nights/README.md"><img src="examples/sql-nights/hero.jpg" width="49%" alt="Bookshelf"></a>
+<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="49%" alt="Physical model"></a> <a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="49%" alt="Red-pen markup"></a>
 </p>
 
 Each one opens a full README, with art, layout and voice designed as one set. The projects are made up. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses.
@@ -37,12 +42,12 @@ Each one opens a full README, with art, layout and voice designed as one set. Th
 
 Every hero image comes from a small config. Here is a tea timer, using the engraving style and a silhouette of a cup:
 
-<p align="center"><img src="assets/reuse.jpg" width="100%" alt="A steaming teacup engraved in rows of cream lines on dark brown, with the name kettle"></p>
+<p align="center"><img src="assets/reuse.jpg" width="100%" alt="A steaming teacup engraved in rows of cream lines on dark brown, with the name steep"></p>
 
 ```json
 {
   "style": "lines",
-  "name": "kettle",
+  "name": "steep",
   "image": "cup.svg",
   "ink": "#2b2622",
   "paper": "#f0e6d2",
@@ -52,18 +57,11 @@ Every hero image comes from a small config. Here is a tea timer, using the engra
 
 You don't have to write it. Tell Claude Code "make my project a hero like the stamps one" and it fills in the config, renders it and shows you. Every option is in the [style catalogue](references/styles.md) (Chinese).
 
-Six styles only need a browser. The eight 3D ones also need Blender.
+Flow diagrams can match too. The one in [驿站](examples/yizhan/README.md) is drawn with [Archify](https://github.com/tt-a1i/archify), then recoloured to go with the stamps.
 
 ## Install and use
 
-Tell Claude Code:
-
-```text
-Install this skill:
-github.com/Jay1023CN/readme-design
-```
-
-Then open your project and say:
+Once it is installed, open your project and say:
 
 ```text
 Polish this repo's README.
@@ -87,9 +85,7 @@ Start a new session and type `/readme-design`. If it shows up, you're set. To up
 4. **Let someone else score it.** A reviewer who didn't write it marks it out of 100. Worse versions are rolled back.
 5. **You decide.** If you think it's ugly, it gets redone, whatever the score.
 
-| Clarity | First screen | Structure | Install | Craft | Language | Facts |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 20 | 20 | 15 | 15 | 10 | 10 | 10 |
+Clarity 20, first screen 20, order 15, install 15, looks 10, plain language 10, honesty 10.
 
 The reviewer prompt and the full loop are in [scoring and iteration](references/iterate.md) (Chinese).
 

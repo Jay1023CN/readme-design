@@ -51,6 +51,15 @@ def capture(exe, page, png, width, height, clear=False):
     return png.exists()
 
 
+def dump(exe, page):
+    """打开网页，拿回画完以后的 HTML"""
+    tmp = tempfile.mkdtemp()
+    try:
+        return subprocess.run([exe, "--headless", "--disable-gpu", "--allow-file-access-from-files", f"--user-data-dir={tmp}", "--virtual-time-budget=8000", "--dump-dom", page.as_uri()], capture_output=True, timeout=90).stdout.decode("utf-8", "replace")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -81,7 +90,9 @@ def main():
         tmp = tempfile.mkdtemp()
         try:
             page = Path(tmp) / "page.html"
-            page.write_text(f'<!doctype html><html class="{theme}"><meta charset="utf-8"><base href="{src.parent.as_uri()}/"><style>{CSS}</style><main>{body}</main>', encoding="utf-8")
+            # 无头浏览器总当自己是浅色，picture 里的深浅两张图要手动选
+            text = re.sub(r"\(prefers-color-scheme:\s*(\w+)\)", lambda m: "all" if m[1] == theme else "not all", body)
+            page.write_text(f'<!doctype html><html class="{theme}"><meta charset="utf-8"><base href="{src.parent.as_uri()}/"><style>{CSS}</style><main>{text}</main>', encoding="utf-8")
             width, height = 894, tall
             if kind == "mobile":  # 浏览器窗口有最小宽度，用 iframe 得到真正的 390
                 inner, page = page, Path(tmp) / "mobile.html"

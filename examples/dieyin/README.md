@@ -6,7 +6,7 @@
 
 给做海报、贴纸和小册子的人。直接在浏览器里用，不用注册。
 
-<p><img src="section-1.png" width="100%" alt="挑三种油墨"></p>
+<p><img src="section-1.svg" width="100%" alt="挑三种油墨"></p>
 
 <p align="center"><img src="morning.jpg" width="32%" alt="清晨：珊瑚、浅黄、湖蓝">
 <img src="garden.jpg" width="32%" alt="花园：玫红、草绿、墨蓝">
@@ -16,7 +16,7 @@
 
 三种墨单独印、两两叠、三种一起叠，正好七种。换掉一种，七种跟着变。
 
-<p><img src="section-2.png" width="100%" alt="印之前先看"></p>
+<p><img src="section-2.svg" width="100%" alt="印之前先看"></p>
 
 - **没对准**：拖一下滑块，看看套歪一毫米是什么样。
 - **纸**：换成牛皮纸或色纸，颜色会跟着变深。

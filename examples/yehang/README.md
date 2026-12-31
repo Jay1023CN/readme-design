@@ -1,6 +1,6 @@
 <p align="center"><img src="hero.jpg" width="100%" alt="夜航：深蓝色夜空前一张磨砂玻璃卡片，三台服务器各有一个发光的表盘"></p>
 
-<p align="center"><a href="#install"><img src="button-mac.png" width="270" alt="下载 macOS 版"></a> <a href="#install"><img src="button-win.png" width="270" alt="下载 Windows 版"></a></p>
+<p align="center"><a href="#install"><img src="button-mac.svg" width="270" alt="下载 macOS 版"></a> <a href="#install"><img src="button-win.svg" width="270" alt="下载 Windows 版"></a></p>
 
 # 夜航
 
@@ -10,7 +10,7 @@
 
 <a name="install"></a>
 
-<p><img src="section-1.png" width="100%" alt="1 装上它"></p>
+<p><img src="section-1.svg" width="100%" alt="1 装上它"></p>
 
 | 系统 | 下载 | 要求 |
 |:--|:--|:--|
@@ -19,7 +19,7 @@
 
 打开后填服务器地址。它用你电脑上现成的 SSH 登录，不用在服务器上装东西。
 
-<p><img src="section-2.png" width="100%" alt="2 看懂表盘"></p>
+<p><img src="section-2.svg" width="100%" alt="2 看懂表盘"></p>
 
 <p align="center"><img src="panel.jpg" width="100%" alt="点开一台：处理器 38%，内存 76%，硬盘 91% 变红，本月流量 24%"></p>
 
@@ -27,7 +27,7 @@
 
 超过 90%，那一圈变红。
 
-<p><img src="section-3.png" width="100%" alt="3 什么时候叫你"></p>
+<p><img src="section-3.svg" width="100%" alt="3 什么时候叫你"></p>
 
 | 发生了什么 | 它会 |
 |:--|:--|

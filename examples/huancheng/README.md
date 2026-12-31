@@ -1,10 +1,10 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="换乘：一张地铁图，拉代码、测试、打包、发布是站名"></p>
+<p align="center"><img src="hero.svg" width="100%" alt="换乘：一张地铁图，拉代码、测试、打包、发布是站名"></p>
 
 # 换乘
 
 **把一串脚本画成一条线。哪一站断了，就从哪一站接着跑。**
 
-<p><img src="section-1.png" width="100%" alt="第一站：画一条线"></p>
+<p><img src="section-1.svg" width="100%" alt="第一站：画一条线"></p>
 
 ```yaml
 # line.yml
@@ -22,9 +22,9 @@
 
 一站一条命令，从上往下开。
 
-<p><img src="section-2.png" width="100%" alt="第二站：断了，从断的地方接"></p>
+<p><img src="section-2.svg" width="100%" alt="第二站：断了，从断的地方接"></p>
 
-<p align="center"><img src="retry.jpg" width="100%" alt="一条线开到“打包”断了，后面的发布和发通知还是灰色"></p>
+<p align="center"><img src="retry.jpg" width="100%" alt="一条线开到“打包”断了，后面的发布还是灰色"></p>
 
 ```bash
 ./huancheng resume
@@ -34,7 +34,7 @@
 
 两条线用到同一站时，只跑一次，这就是换乘。
 
-<p><img src="section-3.png" width="100%" alt="终点站：坐上第一班"></p>
+<p><img src="section-3.svg" width="100%" alt="终点站：坐上第一班"></p>
 
 1. 把 `huancheng` 放进项目，`chmod +x huancheng`
 2. `./huancheng new`，它会照着你的项目写好第一条线

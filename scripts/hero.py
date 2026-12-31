@@ -3,6 +3,7 @@
 
   python3 hero.py --new device > hero.json    先要一份可以改的配置
   python3 hero.py hero.json hero.jpg          出图
+  python3 hero.py hero.json hero.svg          lines、transit、章节条和按钮能存成 SVG，字转成轮廓
   python3 hero.py hero.json hero.jpg --draft  先看小样，快几倍
 
 只要 Chrome、Edge 或 Chromium：
@@ -29,7 +30,8 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from render import browser, capture  # noqa: E402
+from render import browser, capture, dump  # noqa: E402
+import svg  # noqa: E402
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 SANS = "'Avenir Next','Segoe UI','PingFang SC','Microsoft YaHei UI','Noto Sans CJK SC',sans-serif"
@@ -62,7 +64,7 @@ STYLES = {
     "stamps": dict(name="名字", value="80", art="bird", color="#8c2f2a", desk="#b9bfc1", postInk="#22303c", postmark="2026\n12.31", postRing="",
                    stamps=[dict(art="sun", label="早上", value="10", color="#b9762c"), dict(art="hill", label="出门", value="20", color="#3f5f4e"), dict(art="letter", label="来信", value="30", color="#2f4d6b"),
                            dict(art="house", label="到家", value="40", color="#7a4b3a"), dict(art="moon", label="晚安", value="50", color="#2b3350"), dict(art="sea", label="周末", value="60", color="#2f6a72")], title=None),
-    "transit": dict(name="名字", paper="#f7f7f4", ink="#1c2126", width=30, unit=100, origin=[100, 100], labelSize=34, lines=[dict(color="#b5442f", path=[[0, 5], [4, 5], [6, 3], [14, 3]])],
+    "transit": dict(name="名字", paper="#f7f7f4", ink="#1c2126", width=30, unit=100, origin=[100, 100], labelSize=34, trains=130, lines=[dict(color="#b5442f", path=[[0, 5], [4, 5], [6, 3], [14, 3]])],
                     stops=[dict(at=[2, 5], label="起点"), dict(at=[8, 3], label="换乘", big=True), dict(at=[12, 3], label="终点")],
                     title=dict(x=92, y=84, size=132, weight=600, font=HELV, color="#1c2126", spacing=-.02, max=760)),
     "glass": dict(name="名字", background="#0b1230", glow=["#1f5fa8", "#5a35b8"], dials=[dict(label="项目一", value=38, note="说明", color="#6cc3ff"), dict(label="项目二", value=64, note="说明", color="#ffa06a"), dict(label="项目三", value=82, note="说明", color="#c39bff")],
@@ -224,9 +226,17 @@ def main():
     if len(args) != 2:
         sys.exit(__doc__)
     draft, src, out = "--draft" in sys.argv, Path(args[0]).resolve(), Path(args[1]).resolve()
-    if out.suffix.lower() not in (".png", ".jpg", ".jpeg"):
-        fail("输出文件要以 .jpg 或 .png 结尾")
+    if out.suffix.lower() not in (".png", ".jpg", ".jpeg", ".svg"):
+        fail("输出文件要以 .jpg、.png 或 .svg 结尾")
     c, exe = load(src), browser()
+    vector = out.suffix.lower() == ".svg"
+    if vector and (c["style"] not in ("lines", "transit", "kit") or c.get("image")):
+        fail("能存成 SVG 的只有 lines、transit、章节条和按钮，放了自己图片的 lines 也不行。改存 .jpg")
+    if vector:
+        try:
+            import fontTools  # noqa: F401
+        except ImportError:
+            fail("存 SVG 要把字转成轮廓，先装：pip install fonttools")
     out.parent.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp())
     try:
@@ -250,8 +260,14 @@ def main():
         folder = work / "final"
         folder.mkdir()
         shutil.copy(TEMPLATES / "flat.html", folder)
-        (folder / "config.js").write_text(f"window.C={json.dumps({**page, 'size': c['size']}, ensure_ascii=False)}", encoding="utf-8")
-        if not capture(exe, folder / "flat.html", out, *c["size"], clear=c["style"] == "kit"):
+        (folder / "config.js").write_text(f"window.C={json.dumps({**page, 'size': c['size'], 'svg': vector}, ensure_ascii=False)}", encoding="utf-8")
+        if vector:
+            found = re.search(r'<pre id="svg">([^<]+)', dump(exe, folder / "flat.html"))
+            try:
+                out.write_text(svg.write(json.loads(base64.b64decode(found[1])), c.get("text") or c["name"]), encoding="utf-8") if found else fail("浏览器没有画出来")
+            except svg.NoFont as e:
+                fail(f"没有找到能画“{e}”的字体")
+        elif not capture(exe, folder / "flat.html", out, *c["size"], clear=c["style"] == "kit"):
             fail("浏览器没有截出图")
         print(f"{out}  {c['size'][0]}×{c['size'][1]}  {out.stat().st_size // 1024} KB" + ("  小样" if draft else ""))
     finally:

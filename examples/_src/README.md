@@ -16,8 +16,8 @@ python3 scripts/render.py examples/_src/sounds.html examples/tide/sounds.jpg 160
 |:--|:--|:--|
 | `bar.html`、`sounds.html` | 1600 × 420 | 潮汐 |
 | `mix.html` | 1600 × 560 | 潮汐 |
-| `keys.html` | 1600 × 420 | Comma |
-| `table.html` | 1600 × 680 | Comma |
+| `keys.html` | 1600 × 460 | Comma |
+| `table.html` | 1600 × 720 | Comma |
 | `forces.html` | 1600 × 720 | Beamline |
 | `tiles.html` | 1600 × 520 | 口袋矿工 |
 | `steps.html` | 1600 × 470 | 口袋矿工 |
@@ -38,4 +38,4 @@ blender -b -P hero.py -- "$PWD/pages" "$PWD/m.png" 800 900 140 m
 
 然后截 `readme-hero.html#d`，手机版是 `#m`，英文版加 `-en`。
 
-“改之前、改之后”那张截 `before-after.html`，尺寸 1600 × 1120。茶杯那张用 `kettle.json` 生成。
+“改之前、改之后”那张截 `before-after.html`，尺寸 1600 × 1120。茶杯那张用 `steep.json` 生成。

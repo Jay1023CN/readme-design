@@ -114,7 +114,7 @@ if MODE=='still':
         for i in range(30):
             a=i*2.4; q=(i/30)**.6; h=.75+1.25*(1-q*.75)+R.uniform(-.1,.1); rr=.18+q*1.0; e=(x+rr*math.cos(a),y+rr*math.sin(a),.7+h*.75)
             tube([(x,y,.7),(x+rr*.45*math.cos(a),y+rr*.45*math.sin(a),.7+h*.6),e],.014,g2[1]); r=R.uniform(.24,.34)
-            leaf((e[0]-r*.7*math.cos(a),e[1]-r*.7*math.sin(a),e[2]+.03),a,.35-q*.7,r*2,r,g2[i%3],rd,.35,-.08,nu=14)
+            leaf((e[0]-r*.5*math.cos(a)*math.cos(.35-q*.7),e[1]-r*.5*math.sin(a)*math.cos(.35-q*.7),e[2]-r*.5*math.sin(.35-q*.7)),a,.35-q*.7,r*2,r,g2[i%3],rd,.35,-.08,nu=14)
     if on('snake'):
         x,y=at('snake',7.7),-.2; pot(x,y,.72,.95,mat('#3b4046',.7,bump=.2,scale=30))
         for i in range(12):
@@ -210,7 +210,7 @@ elif MODE=='model':
         for x in(X(0),X(N)): box((x,0,.39),(.9,3.0,.78),st,.03)
         lathe([(0,0),(.52,0),(.56,.04),(.56,.62),(.52,.68),(.2,.72),(.12,.8),(.12,.95),(.24,1.02),(.24,1.12),(.18,1.18),(0,1.2)],br,(X(5),0,b0+.13))
     light('AREA',(-9,-8,13),(0,0,1),2100,'#fff3e2',3); light('AREA',(12,-4,7),(0,0,1),300,'#dbe6ff',6); world('#dfe7f2',.62)
-    camera((11.5,-23,9.2),(.5,0,2.2),39,shift=(-.075,.06)) if V!='close' else camera((4.6,-12,7.4),(.9,-1,3.95),60)
+    camera((11.5,-23,9.2),(.5,0,2.2),39,shift=(-.075,.06)) if V!='close' else camera((4.6,-12.6,7.4),(.8,-1,3.72),46)
 elif MODE=='paper':
     # 桌面上的纸：贴图来自 paper-*.png
     def tex(f,rough=.85):
@@ -381,5 +381,5 @@ for k in('METAL','OPTIX','CUDA','HIP','ONEAPI'):  # 有显卡就用，没有就�
     P.get_devices(); G=[d for d in P.devices if d.type==k]
     if G: [setattr(d,'use',True) for d in G]; S.cycles.device='GPU'; break
 
-S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure={'still':.35,'model':.5,'device':.1,'paper':.8,'contour':.45,'knit':.45,'shelf':.35,'type':.35}[MODE]
+S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure={'still':.35,'model':.5,'device':.1,'paper':1.15,'contour':.45,'knit':.45,'shelf':.35,'type':.35}[MODE]
 S.render.resolution_x,S.render.resolution_y=RW,RH; S.render.filepath=out; bpy.ops.render.render(write_still=True)

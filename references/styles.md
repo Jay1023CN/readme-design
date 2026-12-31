@@ -80,7 +80,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 ## 线刻版画 `lines`
 
-<a href="../examples/tide/README.md"><img src="../examples/tide/hero.jpg" width="100%" alt="线刻版画样例：潮汐"></a>
+<a href="../examples/tide/README.md"><img src="../examples/tide/hero.svg" width="100%" alt="线刻版画样例：潮汐"></a>
 
 只用平行线画出一片海，被菜单栏上的图标吸起一座浪尖。
 
@@ -113,11 +113,11 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | 字段 | 作用 |
 |:--|:--|
 | `source` | 一个文本文件，用前 400 行。先去掉姓名、账号和密钥 |
-| `symbol` | 一两个字符，或一段画在 1600 × 800 里的 SVG `path` |
+| `symbol` | 一两个字符，或一段画在 1600 × 800 里的 SVG `path`。`=`、`-` 这类扁的符号会显小，用 `path` 画 |
 | `mark` | 数据里要染成主色的那个字符，比如逗号 |
 | `accent`、`paper`、`dim` | 符号、底色、数据的颜色 |
 
-**正文配图**：表格里只有出错的那一行用主色；按键画成一排键帽。源码见 [table.html](../examples/_src/table.html) 和 [keys.html](../examples/_src/keys.html)。
+**正文配图**：表格里只有出错的那一行用主色；按键用和标题一样的大字排成一行。源码见 [table.html](../examples/_src/table.html) 和 [keys.html](../examples/_src/keys.html)。
 
 ## 实体模型 `model`
 
@@ -163,7 +163,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 ## 线路图 `transit`
 
-<a href="../examples/huancheng/README.md"><img src="../examples/huancheng/hero.jpg" width="100%" alt="线路图样例：换乘"></a>
+<a href="../examples/huancheng/README.md"><img src="../examples/huancheng/hero.svg" width="100%" alt="线路图样例：换乘"></a>
 
 一张地铁图，站名就是步骤，交叉的地方就是共用的步骤。
 
@@ -174,7 +174,8 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | `lines` | 每条线一个颜色和一串格点，只能走横、竖和 45 度 |
 | `stops` | 车站：`stop` 填颜色，变成出事的站；`note` 是站上方的提示；`at` 位置，`label` 站名，`side` 站名放哪边，`big` 换乘站 |
 | `unit`、`origin` | 一格多少像素，从哪里开始数 |
-| `width`、`labelSize` | 线宽和站名字号 |
+| `width`、`labelSize` | 线宽和站名字号，头图的站名不小于 44 |
+| `trains` | 列车每秒走多少像素，只在存成 `.svg` 时会动，0 是不要列车 |
 
 `side` 可以写 `up`、`down`、`left`、`right`、`ne`、`nw`、`se`、`sw`。出图后检查站名有没有压线。左上角留给名字。
 
@@ -261,12 +262,12 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 | 字段 | 作用 |
 |:--|:--|
-| `books` | 每章一本，最多 12 本。写标题就行，也可以写 `{"title": "分组数数", "note": "3", "out": 1.1}` |
-| `out` | 抽出来多少 |
+| `books` | 每章一本，最多 12 本。写标题就行，也可以写 `{"title": "分组数数", "note": "3", "out": 1.1}`。还能加 `color`、`w`（厚，约 0.8 到 1.2）和 `h`（高，约 5.7 到 7.1），不写就高矮随机 |
+| `out` | 抽出来多少，0 到 2。超过 1.8 会挡住右边那本 |
 | `color`、`ink` | 大书的颜色和字的颜色 |
 | `shelf`、`wall` | 木架和墙的颜色 |
 
-中文标题 5 个字以内最清楚。七八本时每本够宽，字好认。
+中文标题 5 个字以内最清楚。灯光会让颜色变艳，填灰一点的。七八本时每本够宽，字好认。
 
 **正文配图**：讲到哪一章，就把那一本抽出来，用 `"shot": "close"` 拍。配置见 [close.json](../examples/sql-nights/close.json)。
 
@@ -291,13 +292,13 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 ## 章节条和下载按钮
 
-<img src="../examples/yehang/section-1.png" width="100%" alt="夜色玻璃的章节条：1 装上它">
+<img src="../examples/yehang/section-1.svg" width="100%" alt="夜色玻璃的章节条：1 装上它">
 
-<img src="../examples/huancheng/section-2.png" width="100%" alt="线路图的章节条：断了，从断的地方接">
+<img src="../examples/huancheng/section-2.svg" width="100%" alt="线路图的章节条：断了，从断的地方接">
 
-<img src="../examples/dieyin/section-1.png" width="100%" alt="套色印刷的章节条：挑三种油墨">
+<img src="../examples/dieyin/section-1.svg" width="100%" alt="套色印刷的章节条：挑三种油墨">
 
-<img src="../examples/yehang/button-mac.png" width="270" alt="下载 macOS 版">
+<img src="../examples/yehang/button-mac.svg" width="270" alt="下载 macOS 版">
 
 每种风格都有自己的配色和花纹。
 
@@ -308,7 +309,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | `step` | `[第几节, 一共几节]`，圆环和线路会跟着走 |
 | `kit` | 换颜色：`background`、`ink`、`accent`、`button` |
 
-导出成 `.png`，圆角外面才是透明的。按钮在 README 里放 270 宽。
+导出成 `.svg`，字是矢量的，放多大都清楚，圆角外面是透明的。也可以存成 `.png`。按钮在 README 里放 270 宽。
 
 ## 自己画一张
 
