@@ -48,6 +48,8 @@ curl -H "Stamp: 马上看" \
 
 放到公网之前，先设一个口令：`./yizhan passwd`。没有口令，知道地址的人都能给你寄信。
 
+设好以后，寄信时带上它：`curl -u :口令 -d "备份完成" https://你的地址/home`。
+
 ---
 
 <sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令和数字只作演示。</sub>

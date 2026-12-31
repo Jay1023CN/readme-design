@@ -13,7 +13,14 @@
 github.com/Jay1023CN/readme-design
 ```
 
-<p align="center"><img src="assets/before-after.jpg" width="100%" alt="同一个项目，左边是改之前的 README，全是文字和参数表；右边是改之后，头图、一句话、今天该浇哪盆，一眼看懂"></p>
+装好以后，打开你的项目，说：
+
+```text
+打磨一下这个仓库的 README，
+打分迭代 5 轮
+```
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/before-after-mobile.jpg"><img src="assets/before-after.jpg" width="100%" alt="同一个项目，左边是改之前的 README，全是文字和参数表；右边是改之后，头图、一句话、今天该浇哪盆，一眼看懂"></picture></p>
 
 同一个项目，[改之前](examples/jiaojiao/before.md)和[改之后](examples/jiaojiao/README.md)。
 
@@ -60,20 +67,15 @@ github.com/Jay1023CN/readme-design
 
 不用自己写。告诉 Claude Code“照‘潮汐’那张，给我的项目做头图”，它会填好配置、出图、拿给你看。每种风格能改什么，写在[风格目录](references/styles.md)里。
 
-流程图也能做成同一套：[驿站](examples/yizhan/README.md)把四步画成四枚邮票。分支多的，它用 [Archify](https://github.com/tt-a1i/archify) 排版，再换成[头图的颜色](examples/_src/flow/flow-light.svg)。
+流程图也能做成同一套：[驿站](examples/yizhan/README.md)把四步画成四枚邮票。流程有分支时，这个技能用 [Archify](https://github.com/tt-a1i/archify) 排版，再换成[头图的颜色](examples/_src/flow/flow-light.svg)。
 
-## 装上就用
+## 自己动手装
 
-装好以后，打开你的项目，说：
-
-```text
-打磨一下这个仓库的 README，打分迭代 5 轮
-```
-
-想自己动手装：
+不想让 Claude 代劳，就在终端里运行：
 
 ```bash
-mkdir -p ~/.claude/skills && cd ~/.claude/skills
+mkdir -p ~/.claude/skills
+cd ~/.claude/skills
 git clone https://github.com/Jay1023CN/readme-design
 ```
 
@@ -87,7 +89,7 @@ git clone https://github.com/Jay1023CN/readme-design
 4. **换人打分。** 没参与改稿的评审按 100 分表挑毛病，变差就退回上一版。
 5. **你来拍板。** 你说丑，分数再高也重做。
 
-看得懂 20，第一屏 20，顺序 15，装得上 15，好看 10，说人话 10，不夸大 10。
+100 分这样分：看得懂 20，第一屏 20，顺序 15，装得上 15，好看 10，说人话 10，不夸大 10。
 
 评审的提示词和完整流程在[打分迭代](references/iterate.md)里，可以直接复制。
 
@@ -95,7 +97,7 @@ git clone https://github.com/Jay1023CN/readme-design
 
 - 它会改 README、加图片，并把每一版存进 `iterations/`。它默认不提交，你说了才提交。
 - 多轮迭代会多用一些额度。只想改几句话，就说“只改文字，不打分”。
-- 三维风格要 Blender 4.2 以上，其余只要 Chrome 或 Edge。
+- 三维风格要 Blender 4.2 以上，其余只要 Chrome 或 Edge；想存成会动的 SVG，再装一个 `fonttools`。
 - 样例在 macOS 上生成。换到 Windows 或 Linux，字体会换成相近的，出图后看一眼。
 - 分数只用来在几版里挑一版，不保证涨 star。
 

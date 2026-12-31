@@ -13,7 +13,14 @@ Install this skill:
 github.com/Jay1023CN/readme-design
 ```
 
-<p align="center"><img src="assets/before-after.en.jpg" width="100%" alt="The same project twice. Left: the old README, all text and parameter tables. Right: the new one, with a hero image and one clear sentence"></p>
+Then open your project and say:
+
+```text
+Polish this repo's README.
+Score and iterate for 5 rounds.
+```
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/before-after-mobile.en.jpg"><img src="assets/before-after.en.jpg" width="100%" alt="The same project twice. Left: the old README, all text and parameter tables. Right: the new one, with a hero image and one clear sentence"></picture></p>
 
 The same project, [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
 
@@ -60,21 +67,15 @@ Every hero image comes from a small config. Here is a tea timer, using the engra
 
 You don't have to write it. Tell Claude Code "make my project a hero like the stamps one" and it fills in the config, renders it and shows you. Every option is in the [style catalogue](references/styles.md) (Chinese).
 
-Flow diagrams can match too. [驿站](examples/yizhan/README.md) shows its four steps as four stamps. Anything with branches is laid out by [Archify](https://github.com/tt-a1i/archify), then recoloured to [match the hero](examples/_src/flow/flow-light.svg).
+Flow diagrams can match too. [驿站](examples/yizhan/README.md) shows its four steps as four stamps. When a flow has branches, this skill lays it out with [Archify](https://github.com/tt-a1i/archify), then recoloured to [match the hero](examples/_src/flow/flow-light.svg).
 
-## Install and use
+## Install it yourself
 
-Once it is installed, open your project and say:
-
-```text
-Polish this repo's README.
-Score and iterate for 5 rounds.
-```
-
-Or install it yourself:
+Prefer the terminal? Run:
 
 ```bash
-mkdir -p ~/.claude/skills && cd ~/.claude/skills
+mkdir -p ~/.claude/skills
+cd ~/.claude/skills
 git clone https://github.com/Jay1023CN/readme-design
 ```
 
@@ -88,7 +89,7 @@ Start a new session and type `/readme-design`. If it shows up, you're set. To up
 4. **Let someone else score it.** A reviewer who didn't write it marks it out of 100. Worse versions are rolled back.
 5. **You decide.** If you think it's ugly, it gets redone, whatever the score.
 
-Clarity 20, first screen 20, order 15, install 15, looks 10, plain language 10, honesty 10.
+The 100 points: clarity 20, first screen 20, order 15, install 15, looks 10, plain language 10, honesty 10.
 
 The reviewer prompt and the full loop are in [scoring and iteration](references/iterate.md) (Chinese).
 
@@ -96,7 +97,7 @@ The reviewer prompt and the full loop are in [scoring and iteration](references/
 
 - It edits your README, adds images and keeps every version in `iterations/`. It won't commit unless you ask.
 - More rounds use more of your quota. For a quick fix, say "text only, no scoring".
-- The 3D styles need Blender 4.2 or later. The rest only need Chrome or Edge.
+- The 3D styles need Blender 4.2 or later. The rest only need Chrome or Edge, plus `fonttools` if you want animated SVGs.
 - The samples were made on macOS. On Windows or Linux a similar system font is used, so check the result.
 - Scores help pick a version. They don't promise stars.
 
