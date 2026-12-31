@@ -63,18 +63,18 @@ def corner():
     for i in range(n):
         z, up, ours = i * tooth, (i + 1) * tooth, i % 2 == 0
         if ours:  # 左边这块板的齿，用重点色
-            items += [face([(w, b, z), (w, d, z), (w, d, up), (w, b, up)], accent=True), face([(a, b, up), (w, b, up), (w, d, up), (a, d, up)], accent=True)]
+            items += [face([(w, b, z), (w, d, z), (w, d, up), (w, b, up)], fill="#d9a860"), face([(a, b, up), (w, b, up), (w, d, up), (a, d, up)], fill="#f3c37a")]
         else:
             items += [face([(a + gap, d, z), (side, d, z), (side, d, up), (a + gap, d, up)]), face([(a + gap, b, up), (side, b, up), (side, d, up), (a + gap, d, up)])]
     front, right = [(0, d, 0)], [(side, 0, 0)]
     for i in range(n):
         front += [(w if i % 2 == 0 else a, d, i * tooth), (w if i % 2 == 0 else a, d, (i + 1) * tooth)]
         right += [(side, b if i % 2 == 0 else d, i * tooth), (side, b if i % 2 == 0 else d, (i + 1) * tooth)]
-    items += [face(front + [(0, d, top)]), face(right + [(side, 0, top)], trace=True)]
+    items += [face(front + [(0, d, top)]), face(right + [(side, 0, top)])]
     return items, p(w, d, top * .55)
 
 
 teeth, (cx, cy) = corner()
 (out / "hero.json").write_text(json.dumps(base, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-close = {**base, "title": None, "dims": [], "size": [1600, 640], "drawing": teeth, "view": [round(cx), round(cy) - 50, .92]}
+close = {**base, "title": None, "dims": [], "trace": False, "size": [1600, 640], "drawing": teeth, "view": [round(cx), round(cy) - 50, .92]}
 (out / "close.json").write_text(json.dumps(close, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

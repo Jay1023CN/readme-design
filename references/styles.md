@@ -193,7 +193,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 |:--|:--|
 | `art`、`value`、`color` | 大票的画、面值、颜色 |
 | `stamps` | 最多六枚小票，每枚有 `art`、`label`、`value`、`color` |
-| `art` 可选 | `bird` `sun` `moon` `hill` `sea` `letter` `house` `bell` `leaf` `phone` `key` `terminal` |
+| `art` 可选 | `bird` `sun` `moon` `hill` `sea` `letter` `house` `bell` `leaf` `mail` `phone` `key` `terminal` |
 | `postmark`、`postRing` | 邮戳中间的字和外圈的字，外圈用英文 |
 
 **正文配图**：`"shot": "row"` 只排一行小票，拿来讲几个选项。配置见 [quiet.json](../examples/yizhan/quiet.json)。再加 `"flow": true`，邮票之间会用邮戳的波浪线连成流程，见 [route.json](../examples/yizhan/route.json)。
@@ -272,7 +272,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 | 字段 | 作用 |
 |:--|:--|
-| `drawing` | 一串 SVG path，按 1600 × 800 的坐标写，后面的盖住前面的。也可以写 `{"path": "…", "solid": true, "width": 2}`：`solid` 挡住后面的线，`accent` 用重点色，`dash` 虚线（只在 `.svg` 里有） |
+| `drawing` | 一串 SVG path，按 1600 × 800 的坐标写，后面的盖住前面的。也可以写 `{"path": "…", "solid": true, "width": 2}`：`solid` 挡住后面的线，`accent` 用重点色，`fill` 填颜色，`dash` 虚线（只在 `.svg` 里有） |
 | `dims` | 尺寸线：`[起点横, 起点竖, 终点横, 终点竖, "文字"]`。末尾再加一个 `true`，就是单箭头的标注：箭头在起点，字在终点 |
 | `labelSize` | 尺寸的字号，默认 54 |
 | `paper`、`ink`、`accent` | 图纸、线条、尺寸的颜色 |

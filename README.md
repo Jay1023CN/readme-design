@@ -60,7 +60,7 @@ github.com/Jay1023CN/readme-design
 
 不用自己写。告诉 Claude Code“照‘潮汐’那张，给我的项目做头图”，它会填好配置、出图、拿给你看。每种风格能改什么，写在[风格目录](references/styles.md)里。
 
-流程图也能做成同一套：[驿站](examples/yizhan/README.md)那张用 [Archify](https://github.com/tt-a1i/archify) 画，再换成邮票的颜色。
+流程图也能做成同一套：[驿站](examples/yizhan/README.md)把四步画成四枚邮票。分支多的，它用 [Archify](https://github.com/tt-a1i/archify) 排版，再换成[头图的颜色](examples/_src/flow/flow-light.svg)。
 
 ## 装上就用
 
@@ -70,10 +70,10 @@ github.com/Jay1023CN/readme-design
 打磨一下这个仓库的 README，打分迭代 5 轮
 ```
 
-想自己动手装（没有 `skills` 这个文件夹就先建一个）：
+想自己动手装：
 
 ```bash
-cd ~/.claude/skills
+mkdir -p ~/.claude/skills && cd ~/.claude/skills
 git clone https://github.com/Jay1023CN/readme-design
 ```
 

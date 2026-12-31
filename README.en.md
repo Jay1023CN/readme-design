@@ -60,7 +60,7 @@ Every hero image comes from a small config. Here is a tea timer, using the engra
 
 You don't have to write it. Tell Claude Code "make my project a hero like the stamps one" and it fills in the config, renders it and shows you. Every option is in the [style catalogue](references/styles.md) (Chinese).
 
-Flow diagrams can match too. The one in [驿站](examples/yizhan/README.md) is drawn with [Archify](https://github.com/tt-a1i/archify), then recoloured to go with the stamps.
+Flow diagrams can match too. [驿站](examples/yizhan/README.md) shows its four steps as four stamps. Anything with branches is laid out by [Archify](https://github.com/tt-a1i/archify), then recoloured to [match the hero](examples/_src/flow/flow-light.svg).
 
 ## Install and use
 
@@ -71,10 +71,10 @@ Polish this repo's README.
 Score and iterate for 5 rounds.
 ```
 
-Or install it yourself (create the `skills` folder first if you don't have one):
+Or install it yourself:
 
 ```bash
-cd ~/.claude/skills
+mkdir -p ~/.claude/skills && cd ~/.claude/skills
 git clone https://github.com/Jay1023CN/readme-design
 ```
 

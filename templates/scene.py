@@ -290,8 +290,9 @@ elif MODE=='contour':
             if len(dash)==4:
                 if d%2==0: tube(dash,.035,rd)
                 dash=[dash[-1]]; d+=1
-        for p,h in((pts[0],hs[0]),(pts[-1],hs[-1])):
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=.15,location=(p[0],p[1],h+.09)); o=bpy.context.object; o.data.materials.append(mat(C['accent'],.25,.6)); [setattr(q,'use_smooth',True) for q in o.data.polygons]
+        if d%2==0 and len(dash)>1: tube(dash,.035,rd)
+        for p,h,c in((pts[0],hs[0],'#17323e'),(pts[-1],hs[-1],C['accent'])):  # 深的是起点，重点色是现在
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=.15,location=(p[0],p[1],h+.09)); o=bpy.context.object; o.data.materials.append(mat(c,.25,.6)); [setattr(q,'use_smooth',True) for q in o.data.polygons]
     if V=='close': camera((5.2,-8.6,8.2),(5.0,.1,-.5),58)
     else: camera((0,-2.6,21),(0,0,0),42)
     light('AREA',(-11,9,8),(1,0,0),2300,'#fff0dc',2.2); world('#c9d6e4',.55)

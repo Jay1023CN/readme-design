@@ -12,12 +12,13 @@
 
 ## 齿要咬得紧
 
-<p align="center"><img src="close.svg" width="100%" alt="近看盒子的一个角：黄色的齿正插进另一块板的缺口"></p>
+<p align="center"><img src="close.svg" width="100%" alt="近看盒子的一个角：涂成黄色的齿正插进另一块板的缺口"></p>
 
 激光会烧掉一点边，拼起来就松。先切一小块试试，量出缝有多宽，再告诉它：
 
 ```bash
-./sunmao 300 220 200 --thick 3 --kerf 0.15
+./sunmao 300 220 200 \
+  --thick 3 --kerf 0.15
 ```
 
 | 材料 | 常见板厚 | 从这个 `--kerf` 开始试 |
