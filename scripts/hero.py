@@ -16,6 +16,7 @@
   {"style": "glass", "shot": "button", "text": "下载 macOS 版", "note": "Apple 芯片"}
 配置里的文件路径从配置文件所在的目录算起。每个字段的意思见 references/styles.md。
 """
+import base64
 import glob
 import json
 import os
@@ -47,7 +48,7 @@ STYLES = {
                   lines=[dict(id="9f2c1e0", text="update", mark="circle", note="啥?")], title=None),
     "model": dict(name="名字", background="#aeb7bf", bar="#2c3138", joint="#c79a4e", accent="#c01a08", nodes=[], bars=[], red=[],
                   title=dict(x=92, y=92, size=112, weight=500, font=SANS, color="#1e242b", spacing=-.03, max=900)),
-    "lines": dict(name="名字", peak=.685, ink="#10243b", paper="#f0e2cb", mid="#96b8cd", deep="#2c547c", bar=True, clock="周四 23:40", icon="", iconBox=24,
+    "lines": dict(name="名字", peak=.685, ink="#10243b", paper="#f0e2cb", mid="#96b8cd", deep="#2c547c", image="", invert=False, box=[.68, .53, .5, .8], bar=True, clock="周四 23:40", icon="", iconBox=24,
                   title=dict(x=92, y=122, size=138, weight=700, font=SONG, vertical=True)),
     "data": dict(name="名字", source="data.csv", symbol=",", symbolFont="Georgia,'Songti SC',serif", mark=",", accent="#d2301c", paper="#fcfcfa", dim="#b4b6ba",
                  title=dict(x=92, y=560, size=148, weight=500, font=HELV, color="#15161a", spacing=-.045, max=720)),
@@ -57,7 +58,7 @@ STYLES = {
                  motif=[".....1.....", "....1.1....", "...1.2.1...", "..1.222.1..", ".1.22122.1.", "..1.222.1..", "...1.2.1...", "....1.1....", ".....1....."], title=None),
     "shelf": dict(name="名字", color="#2c4a42", ink="#e6d5a8", books=["第一章", "第二章", "第三章", "第四章", "第五章", "第六章"], shelf="#6b4a34", wall="#7d8a8c",
                   bookColors=["#2f4a5c", "#c9b48c", "#4d5f4c", "#7a4a38", "#d8d0bf", "#33424a", "#a3763f", "#5b6f7a"], title=None),
-    "type": dict(name="名字", text="把常用的字都排进来", fontfile="", metal="#9ba1a8", accent="#c08a3c", nameInk="#1d2024", title=None),
+    "type": dict(name="名字", text="把常用的字都排进来", fontfile="", metal="#9ba1a8", accent="#c2a266", nameInk="#1d2024", title=None),
     "stamps": dict(name="名字", value="80", art="bird", color="#8c2f2a", desk="#b9bfc1", postInk="#22303c", postmark="2026\n12.31", postRing="",
                    stamps=[dict(art="sun", label="早上", value="10", color="#b9762c"), dict(art="hill", label="出门", value="20", color="#3f5f4e"), dict(art="letter", label="来信", value="30", color="#2f4d6b"),
                            dict(art="house", label="到家", value="40", color="#7a4b3a"), dict(art="moon", label="晚安", value="50", color="#2b3350"), dict(art="sea", label="周末", value="60", color="#2f6a72")], title=None),
@@ -128,6 +129,8 @@ def load(path):
         c["title"] = {**base, "text": c["name"], **(user.get("title") or {})}
         if style == "lines":
             c["title"].setdefault("color", c["paper"])
+            if "vertical" not in (user.get("title") or {}):  # 只有中日文适合竖排
+                c["title"]["vertical"] = bool(re.fullmatch(r"[\u3040-\u30ff\u3400-\u9fff]{2,4}", c["name"]))
     for key, value in c.items():
         for color in re.findall(r"#\w+", value) if isinstance(value, str) else []:
             if key not in ("name", "symbol", "mark", "text") and not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
@@ -148,6 +151,10 @@ def load(path):
         if bad:
             fail(f"things 里只认 can、pilea、fig、snake，或者 {{\"glb\": \"文件\"}}：{bad}")
         c["things"] = [{**t, "glb": local(t["glb"])} if isinstance(t, dict) and "glb" in t else t for t in c["things"]]
+    if style == "lines" and c["image"]:
+        file = Path(local(c["image"]))
+        kind = {".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml"}.get(file.suffix.lower()) or fail("image 只认 png、jpg、webp、svg")
+        c["image"] = f"data:image/{kind};base64," + base64.b64encode(file.read_bytes()).decode()
     if style == "type":
         c["fontfile"] = local(c["fontfile"]) if c["fontfile"] else next((f for f in FONTS if Path(f).exists()), None) or fail("没找到可用的字体，把 fontfile 写成一个字体文件")
         if len("".join(c["name"].split())) > 7:
@@ -208,7 +215,10 @@ def main():
         style = args[0] if args else ""
         if style not in STYLES:
             fail(f"要哪种风格：{'、'.join(STYLES)}")
-        new = {k: v for k, v in STYLES[style].items() if k not in ("title", "camera", "symbolFont", "iconBox", "font", "weight", "bookColors")}
+        new = {k: v for k, v in STYLES[style].items() if k not in ("title", "symbolFont", "iconBox", "font", "weight", "bookColors")}
+        if STYLES[style]["title"]:
+            new["title"] = {k: v for k, v in STYLES[style]["title"].items() if k not in ("font", "max", "vertical")}
+        new["size"] = [1600, 800]
         print(json.dumps({"style": style, **new}, ensure_ascii=False, indent=2))
         return
     if len(args) != 2:

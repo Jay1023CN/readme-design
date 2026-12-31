@@ -136,7 +136,9 @@
         11.5,
         4
       ],
-      "big": true
+      "big": true,
+      "label": "签名",
+      "side": "up"
     },
     {
       "at": [
@@ -177,7 +179,9 @@
         10.25,
         6.75
       ],
-      "big": true
+      "big": true,
+      "label": "缓存",
+      "side": "right"
     },
     {
       "at": [

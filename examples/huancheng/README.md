@@ -24,7 +24,7 @@
 
 <p><img src="section-2.png" width="100%" alt="第二站：断了，从断的地方接"></p>
 
-<p align="center"><img src="retry.jpg" width="100%" alt="一条线开到打包之前停下，前面是红色，后面还是灰色"></p>
+<p align="center"><img src="retry.jpg" width="100%" alt="一条线开到“打包”断了，后面的发布和发通知还是灰色"></p>
 
 ```bash
 ./huancheng resume

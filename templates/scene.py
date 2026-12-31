@@ -283,7 +283,7 @@ elif MODE=='contour':
         pts.append(tuple(P0[-1]))
         for _ in range(60): pts=[pts[0]]+[tuple((pts[i-1][m]+2*pts[i][m]+pts[i+1][m])/4 for m in(0,1)) for i in range(1,len(pts)-1)]+[pts[-1]]
         lv=lambda p:-sum(f(*p)>t for t in TH)*dz+.075
-        hs=[lv(p) for p in pts]; hs=[max(hs[max(0,i-2):i+3]) for i in range(len(hs))]
+        hs=[lv(p) for p in pts]; hs=[max(hs[max(0,i-9):i+10]) for i in range(len(hs))]; hs=[sum(hs[max(0,i-7):i+8])/len(hs[max(0,i-7):i+8]) for i in range(len(hs))]
         rd=mat(C['accent'],.55); d=0; dash=[]
         for i,p in enumerate(pts):
             dash.append((*p,hs[i]))
@@ -347,12 +347,12 @@ elif MODE=='shelf':
         w,h=b['w'],b['h']; tl=b.get('tilt',0); 
         if tl: x+=.12
         book(i,b,x,w,h,4.4,tl,b.get('out',0)+R.uniform(0,.1)); x+=w*math.cos(math.radians(tl))+.035+(h*math.sin(math.radians(tl)) if tl else 0)
-    if V=='close': camera((-1,-15,4.5),(1.1,0,3.9),60)
+    if V=='close': camera((-9.5,-15.5,8.6),(-1.3,-.4,3.0),40)
     else: camera((-1.6,-24,5.0),(0,0,4.02),48)
     light('AREA',(-10,-11,13),(0,0,3),2100,'#ffe9cf',3); light('AREA',(12,-10,7),(2,0,3),600,'#cfdcee',7); world('#b9c6d4',.5)
 elif MODE=='type':
     # 活字：一盘小字里嵌着几个大字
-    fo=bpy.data.fonts.load(C['fontfile']); nm=[c for c in C['name'] if not c.isspace()]; fill=[c for c in C['text'] if not c.isspace()] or nm; big=3; n=len(nm); GW,GH=26,15
+    fo=bpy.data.fonts.load(C['fontfile']); nm=[c for c in C['name'] if not c.isspace()]; fill=[c for c in C['text'] if not c.isspace()] or nm; n=len(nm); big=3 if n<5 else 2; GW,GH=26,15
     metal=mat(C['metal'],.42,0,.85,bump=.25,scale=9); ink=mat('#23262b',.5,0,.4); hot=mat(C['accent'],.34,0,.9,bump=.2,scale=9); hotf=mat(C['nameInk'],.45,.1,.0)
     plane((-40,-40,-.35),(40,-40,-.35),(40,40,-.35),(-40,40,-.35),mat('#1b1d20',1))
     x0=-(n*big)//2; y0=-1; used={(x0+k*big+i,y0+j) for k in range(n) for i in range(big) for j in range(big)}; cache={}
@@ -362,7 +362,7 @@ elif MODE=='type':
             bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; o.scale=(s_*.97,s_*.97,2); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(m); k=o.modifiers.new('b','BEVEL'); k.width=.03*s_**.5; k.segments=3; bpy.ops.object.modifier_apply(modifier='b'); cache[key]=o.data; bpy.data.objects.remove(o)
         o=bpy.data.objects.new('b',cache[key]); S.collection.objects.link(o); o.location=(x+s_/2,y+s_/2,z-1)
         if (ch,s_) not in cache:
-            t=bpy.data.curves.new('t','FONT'); t.font=fo; t.body=ch; t.size=s_*.84; t.extrude=.045*s_**.6; t.bevel_depth=.008*s_; t.bevel_resolution=2; cache[(ch,s_)]=t; q=bpy.data.objects.new('t',t); S.collection.objects.link(q); bpy.context.view_layer.update(); bb=[Vector(c) for c in q.bound_box]; cache[(ch,s_,'c')]=((bb[0].x+bb[6].x)/2,(bb[0].y+bb[6].y)/2); t.materials.append(mf); bpy.data.objects.remove(q)
+            t=bpy.data.curves.new('t','FONT'); t.font=fo; t.body=ch; t.size=s_*.84; t.extrude=.045*s_**.6; t.bevel_depth=.008*s_; t.bevel_resolution=2; cache[(ch,s_)]=t; q=bpy.data.objects.new('t',t); S.collection.objects.link(q); bpy.context.view_layer.update(); bb=[Vector(c) for c in q.bound_box]; cache[(ch,s_,'c')]=((bb[0].x+bb[6].x)/2,(bb[0].y+bb[6].y)/2 if ord(ch)>0x2e80 else s_*.22); t.materials.append(mf); bpy.data.objects.remove(q)
         cx,cy=cache[(ch,s_,'c')]; q=bpy.data.objects.new('t',cache[(ch,s_)]); S.collection.objects.link(q); q.location=(x+s_/2-cx,y+s_/2-cy,z+.045*s_**.6)
     i=0
     for y in range(GH//2,-GH//2-1,-1):

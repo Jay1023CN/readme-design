@@ -14,7 +14,7 @@ t = Truss.arch(
 t.load("B5", fy=-120)    # kN
 r = t.solve()
 
-r.worst      # T4–T5，受压 167.1 kN
+r.worst      # T5–T6，受压 167.1 kN
 r.draw("bridge.svg")
 ```
 
@@ -28,7 +28,7 @@ r.draw("bridge.svg")
 
 | 杆件 | 内力 | |
 |:--|--:|:--|
-| T4–T5、T5–T6 | −167.1 kN | 受压 |
+| T5–T6、T4–T5 | −167.1 kN | 受压 |
 | B4–B5、B5–B6 | +138.9 kN | 受拉 |
 | T4–B5、B5–T6 | +55.5 kN | 受拉 |
 

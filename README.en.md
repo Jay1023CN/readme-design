@@ -6,43 +6,53 @@
 
 [简体中文](README.md) · English
 
+One sentence to [install](#install-and-use).
+
+<p align="center"><img src="assets/before-after.en.jpg" width="100%" alt="The same project twice. Left: the old README, all text and parameter tables. Right: the new one, with a hero image and one clear sentence"></p>
+
+The same project, [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
+
 ## Fourteen styles, fourteen complete READMEs
 
 <p align="center">
-<a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="Sunlit still life"></a>
-<a href="examples/huozi/README.md"><img src="assets/page-huozi.jpg" width="49%" alt="Brass movable type"></a>
-<a href="examples/yehang/README.md"><img src="assets/page-yehang.jpg" width="49%" alt="Night glass"></a>
-<a href="examples/depths/README.md"><img src="assets/page-depths.jpg" width="49%" alt="Paper-cut terrain"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="Handheld console"></a>
-<a href="examples/stitch/README.md"><img src="assets/page-stitch.jpg" width="49%" alt="Knitted yarn"></a>
-<a href="examples/sql-nights/README.md"><img src="assets/page-sql-nights.jpg" width="49%" alt="Bookshelf"></a>
-<a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="Line engraving"></a>
-<a href="examples/yizhan/README.md"><img src="assets/page-yizhan.jpg" width="49%" alt="Postage stamps"></a>
-<a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Physical model"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Red-pen markup"></a>
-<a href="examples/dieyin/README.md"><img src="assets/page-dieyin.jpg" width="49%" alt="Risograph print"></a>
-<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Data as poster"></a>
-<a href="examples/huancheng/README.md"><img src="assets/page-huancheng.jpg" width="49%" alt="Transit map"></a>
+<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="49%" alt="Sunlit still life"></a>
+<a href="examples/huozi/README.md"><img src="examples/huozi/hero.jpg" width="49%" alt="Brass movable type"></a>
+<a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="49%" alt="Night glass"></a>
+<a href="examples/depths/README.md"><img src="examples/depths/hero.jpg" width="49%" alt="Paper-cut terrain"></a>
+<a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="49%" alt="Handheld console"></a>
+<a href="examples/stitch/README.md"><img src="examples/stitch/hero.jpg" width="49%" alt="Knitted yarn"></a>
+<a href="examples/sql-nights/README.md"><img src="examples/sql-nights/hero.jpg" width="49%" alt="Bookshelf"></a>
+<a href="examples/tide/README.md"><img src="examples/tide/hero.jpg" width="49%" alt="Line engraving"></a>
+<a href="examples/yizhan/README.md"><img src="examples/yizhan/hero.jpg" width="49%" alt="Postage stamps"></a>
+<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="49%" alt="Physical model"></a>
+<a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="49%" alt="Red-pen markup"></a>
+<a href="examples/dieyin/README.md"><img src="examples/dieyin/hero.jpg" width="49%" alt="Risograph print"></a>
+<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="49%" alt="Data as poster"></a>
+<a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.jpg" width="49%" alt="Transit map"></a>
 </p>
 
-Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses.
-
-To see the difference, compare one project [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
+Each one opens a full README, with art, layout and voice designed as one set. The projects are made up. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses.
 
 ## See one you like? Make it yours
 
-None of these are one-off pictures. Each hero image comes from a small config. Change the name, colours and content:
+Every hero image comes from a small config. Here is a tea timer, using the engraving style and a silhouette of a cup:
+
+<p align="center"><img src="assets/reuse.jpg" width="100%" alt="A steaming teacup engraved in rows of cream lines on dark brown, with the name kettle"></p>
 
 ```json
 {
   "style": "lines",
-  "name": "Rainfall",
-  "ink": "#2a1f33",
-  "paper": "#f3e3dc"
+  "name": "kettle",
+  "image": "cup.svg",
+  "ink": "#2b2622",
+  "paper": "#f0e6d2",
+  "bar": false
 }
 ```
 
 You don't have to write it. Tell Claude Code "make my project a hero like the stamps one" and it fills in the config, renders it and shows you. Every option is in the [style catalogue](references/styles.md) (Chinese).
+
+Six styles only need a browser. The eight 3D ones also need Blender.
 
 ## Install and use
 
@@ -60,10 +70,11 @@ Polish this repo's README.
 Score and iterate for 5 rounds.
 ```
 
-Or install it yourself:
+Or install it yourself (create the `skills` folder first if you don't have one):
 
 ```bash
-git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-design
+cd ~/.claude/skills
+git clone https://github.com/Jay1023CN/readme-design
 ```
 
 Start a new session and type `/readme-design`. If it shows up, you're set. To update, run `git pull` in that folder.
@@ -86,7 +97,7 @@ The reviewer prompt and the full loop are in [scoring and iteration](references/
 
 - It edits your README, adds images and keeps every version in `iterations/`. It won't commit unless you ask.
 - More rounds use more of your quota. For a quick fix, say "text only, no scoring".
-- Eight of the fourteen styles are 3D and need Blender 4.2 or later. The other six only need Chrome or Edge.
+- The 3D styles need Blender 4.2 or later. The rest only need Chrome or Edge.
 - The samples were made on macOS. On Windows or Linux a similar system font is used, so check the result.
 - Scores help pick a version. They don't promise stars.
 

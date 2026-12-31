@@ -12,6 +12,8 @@
 <img src="garden.jpg" width="32%" alt="花园：玫红、草绿、墨蓝">
 <img src="night.jpg" width="32%" alt="夜场：洋红、青绿、靛蓝"></p>
 
+<p align="center"><img src="seven.jpg" width="100%" alt="黄、红、蓝三种墨，加上叠出来的四种，一共七个色块"></p>
+
 三种墨单独印、两两叠、三种一起叠，正好七种。换掉一种，七种跟着变。
 
 <p><img src="section-2.png" width="100%" alt="印之前先看"></p>

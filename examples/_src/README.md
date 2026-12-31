@@ -38,4 +38,4 @@ blender -b -P hero.py -- "$PWD/pages" "$PWD/m.png" 800 900 140 m
 
 然后截 `readme-hero.html#d`，手机版是 `#m`，英文版加 `-en`。
 
-首页的样例图截 `tile.html#名字`，尺寸 1248 × 1080。
+“改之前、改之后”那张截 `before-after.html`，尺寸 1600 × 1120。茶杯那张用 `kettle.json` 生成。

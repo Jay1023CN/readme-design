@@ -26,7 +26,7 @@ python3 night.py 1
 
 ## 翻开第三夜
 
-<p align="center"><img src="close.jpg" width="100%" alt="近看书架，第三本“分组数数”被抽出来一点"></p>
+<p align="center"><img src="close.jpg" width="100%" alt="从侧面看书架，第三本“分组数数”被抽了出来"></p>
 
 ```sql
 SELECT author, COUNT(*) AS sold

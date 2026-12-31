@@ -7,7 +7,7 @@ python3 <技能目录>/scripts/hero.py --new still > hero.json
 python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 ```
 
-第一条打印这种风格的全部字段。只留要改的，其余会用默认值。去掉 `--draft` 出正式图。
+第一条打印这种风格的常用字段。只留要改的，其余会用默认值。去掉 `--draft` 出正式图。
 
 **所有风格都有的字段**
 
@@ -89,11 +89,16 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | 字段 | 作用 |
 |:--|:--|
 | `peak` | 浪尖的左右位置，0 到 1，不要压到名字 |
+| `image` | 放自己的图，整张刻成线，代替浪尖。剪影、图标、黑底照片最好，越亮的地方线越粗 |
+| `invert` | 图是白底时填 `true` |
+| `box` | 图放在哪：`[中心左右, 中心高低, 最宽, 最高]`，都是 0 到 1 |
 | `ink`、`paper` | 底色，和线条最亮处的颜色 |
 | `mid`、`deep` | 线条往下过渡的两个颜色 |
 | `bar` | 不是桌面软件就填 `false`，去掉顶上的菜单栏 |
-| `icon` | 你的图标，填一段 SVG `path` 的 `d`；画布不是 24 时再填 `iconBox` |
+| `icon` | 画在菜单栏里的小图标，`bar` 关掉就没有了。填一段 SVG `path` 的 `d`；画布不是 24 时再填 `iconBox` |
 | `clock` | 菜单栏右边的时间 |
+
+名字是两到四个汉字时自动竖排，其他横排。要自己定，写 `"title": {"vertical": false}`。
 
 **正文配图**：每个选项画一种线条纹样，叠起来就是组合。源码见 [sounds.html](../examples/_src/sounds.html) 和 [mix.html](../examples/_src/mix.html)。
 
@@ -167,7 +172,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | 字段 | 作用 |
 |:--|:--|
 | `lines` | 每条线一个颜色和一串格点，只能走横、竖和 45 度 |
-| `stops` | 车站：`at` 位置，`label` 站名，`side` 站名放哪边，`big` 换乘站 |
+| `stops` | 车站：`stop` 填颜色，变成出事的站；`note` 是站上方的提示；`at` 位置，`label` 站名，`side` 站名放哪边，`big` 换乘站 |
 | `unit`、`origin` | 一格多少像素，从哪里开始数 |
 | `width`、`labelSize` | 线宽和站名字号 |
 
@@ -208,7 +213,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 名字的颜色在 `title.color`，跟三种油墨里最深的一种走。
 
-**正文配图**：同一个图形换三套油墨，三张一排。配置见 [morning.json](../examples/dieyin/morning.json)。
+**正文配图**：同一个图形换三套油墨，三张一排；`"shot": "swatch"` 列出叠成的七种颜色。配置见 [morning.json](../examples/dieyin/morning.json)。
 
 ## 剪纸地形 `contour`
 
@@ -275,12 +280,12 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 | 字段 | 作用 |
 |:--|:--|
-| `name` | 最多 7 个字，两三个最好 |
+| `name` | 最多 7 个字或字母，两三个最好。5 个起会自动缩小一号 |
 | `text` | 小字的内容，用和项目有关的一段话 |
 | `fontfile` | 字体文件，留空就用系统宋体 |
 | `metal`、`accent`、`nameInk` | 铅字、大字底座、大字字面的颜色 |
 
-字体要允许用在图片里。
+字体要允许用在图片里。`accent` 是金属色，出来会比填的更艳，挑灰一点的。
 
 **正文配图**：`"shot": "close"` 拍近景。配置见 [close.json](../examples/huozi/close.json)。
 
@@ -318,6 +323,7 @@ python3 <技能目录>/scripts/render.py hero.html hero.png 1600 800
 - 每种风格换一种标题字。圆体温和，宋体安静，粗衬线有脾气，细黑体精确。
 - 中英文混排时调到一样粗，同一字重在两种字体里往往不一样。
 - 连用的标点用半角，“？！”用全角会空出一大截。
+- 细线至少 3px，不然在手机上会糊成一片。
 - 不用渐变球、光斑和图库素材凑数。
 
 ## 换台电脑，字会不会变

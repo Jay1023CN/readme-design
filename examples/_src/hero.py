@@ -64,5 +64,5 @@ for k in('METAL','OPTIX','CUDA','HIP','ONEAPI'):  # 有显卡就用，没有就�
     P.get_devices(); G=[d for d in P.devices if d.type==k]
     if G: [setattr(d,'use',True) for d in G]; S.cycles.device='GPU'; break
 
-S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.8
+S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.92
 S.render.resolution_x,S.render.resolution_y=RW,RH; S.render.filepath=out; bpy.ops.render.render(write_still=True)
