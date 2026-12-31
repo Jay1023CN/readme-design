@@ -195,7 +195,7 @@ elif MODE=='model':
             ch=[B[0]]+P[1:N]+[B[N]]
             for i,(a,b) in enumerate(zip(ch,ch[1:])):
                 if i==5 and y<0:
-                    m=(a+b)/2; tube([a,a*.8+b*.2+Vector((0,-.05,.2)),m+Vector((0,-.12,.46)),a*.2+b*.8+Vector((0,-.05,.2)),b],.08,rd)
+                    m=(a+b)/2; tube([a,a*.8+b*.2+Vector((0,-.03,.1)),m+Vector((0,-.06,.2)),a*.2+b*.8+Vector((0,-.03,.1)),b],.062,rd)
                 else: tube([a,b],.062,wh)
             for i in range(1,N): tube([P[i],B[i]],.026,wh)
             for i in range(1,N-1):
@@ -349,7 +349,7 @@ elif MODE=='shelf':
         book(i,b,x,w,h,4.4,tl,b.get('out',0)+R.uniform(0,.1)); x+=w*math.cos(math.radians(tl))+.035+(h*math.sin(math.radians(tl)) if tl else 0)
     if V=='close': camera((-9.5,-15.5,8.6),(-1.3,-.4,3.0),40)
     else: camera((-1.6,-24,5.0),(0,0,4.02),48)
-    light('AREA',(-10,-11,13),(0,0,3),2100,'#ffe9cf',3); light('AREA',(12,-10,7),(2,0,3),600,'#cfdcee',7); world('#b9c6d4',.5)
+    light('AREA',(-10,-11,13),(0,0,3),2700,'#ffe9cf',3); light('AREA',(12,-10,7),(2,0,3),900,'#dfe4ea',7); world('#c4ccd4',.62)
 elif MODE=='type':
     # 活字：一盘小字里嵌着几个大字
     fo=bpy.data.fonts.load(C['fontfile']); nm=[c for c in C['name'] if not c.isspace()]; fill=[c for c in C['text'] if not c.isspace()] or nm; n=len(nm); big=3 if n<5 else 2; GW,GH=26,15

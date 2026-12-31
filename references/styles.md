@@ -214,8 +214,10 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | `label`、`label2` | 盘心上下两半的颜色 |
 | `disc` | `[圆心横, 圆心竖, 半径]` |
 | `arm` | `false` 不画唱臂 |
+| `names`、`list` | 右边的曲目表：一串 `["名字", "时长"]`，和 `tracks` 一一对应；`list` 是文字的横坐标 |
+| `now`、`playing` | 正在放第几首（从 0 数），和那一圈的颜色 |
 
-**正文配图**：把 `disc` 的半径放大到 900、圆心移到画面下面，就是近景。配置见 [end.json](../examples/manzhuan/end.json)。
+**正文配图**：把唱片移到左下角，右边列出每一段的名字和长短。配置见 [end.json](../examples/manzhuan/end.json)。
 
 ## 星图 `stars`
 
@@ -231,11 +233,12 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | `links` | 哪两颗连线，写星的编号，从 0 开始 |
 | `sky`、`star`、`accent`、`grid` | 天空、星、连线、经纬线的颜色 |
 | `dust` | 背景星点的数量 |
+| `focus` | 点亮第几颗星（从 0 数），没和它连着的都变暗 |
 | `view` | `[看哪里横, 看哪里竖, 放大几倍]` |
 
 六到十颗最好看，名字只写最重要的四五颗。连线要真有关系，线别从名字上穿过。左上角留给名字。
 
-**正文配图**：用 `view` 放大一块。配置见 [close.json](../examples/lianxing/close.json)。
+**正文配图**：用 `view` 放大一块，再用 `focus` 点亮要讲的那颗。配置见 [close.json](../examples/lianxing/close.json)。
 
 ## 远山 `hills`
 

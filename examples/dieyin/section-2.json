@@ -1,5 +1,9 @@
 {
   "style": "riso",
   "shot": "section",
-  "text": "印之前先看"
+  "text": "印之前先看",
+  "kit": {
+    "accent": "#6f9fd0",
+    "accent2": "#f2b63c"
+  }
 }
