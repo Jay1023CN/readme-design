@@ -27,17 +27,16 @@ python3 scripts/render.py examples/_src/sounds.html examples/tide/sounds.jpg 160
 
 ## 首页的图
 
-1. 把每份样例 README 截成 1248 宽，放到 `t-名字/desktop-light.png`。
-2. 截出上半截 1248 × 1560，存成 `pages/名字.png`。
-3. 渲染，再在浏览器里叠字：
+头图是 `readme-hero.html`，把两份 README 的手机截图并排放。先截图，再导出：
 
 ```bash
-blender -b -P hero.py -- "$PWD/pages" "$PWD/d.png" 1600 800 140 d
-blender -b -P hero.py -- "$PWD/pages" "$PWD/m.png" 800 900 140 m
+cd examples/_src
+python3 ../../scripts/render.py ../jiaojiao/before.md n-b 400 3200
+python3 ../../scripts/render.py ../jiaojiao/README.md n-a 400 3200
 ```
 
-然后截 `readme-hero.html#d`，手机版是 `#m`，英文版加 `-en`。
+英文版截 `before.en.md` 到 `n-be`，`README.en.md` 到 `n-ae`。然后用浏览器截 `readme-hero.html#d`，1600 × 900；手机版是 `#m`，800 × 1220；英文版加 `-en`。
 
-“改之前、改之后”那张截 `before-after.html`，尺寸 1600 × 1120。茶杯那张用 `steep.json` 生成。
+茶杯那张用 `steep.json` 生成。
 
 “榫卯”的盒子由 `box.py` 算出坐标：`python3 box.py ../sunmao`。

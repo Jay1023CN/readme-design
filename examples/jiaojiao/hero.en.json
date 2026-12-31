@@ -1,0 +1,11 @@
+{
+  "style": "still",
+  "name": "Drip",
+  "wall": "#b7c0c2",
+  "things": [
+    "can",
+    "pilea",
+    "fig",
+    "snake"
+  ]
+}

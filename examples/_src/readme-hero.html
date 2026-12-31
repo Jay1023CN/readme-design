@@ -1,11 +1,14 @@
-<!doctype html><meta charset="utf-8"><style>
-body{margin:0;overflow:hidden;color:#fff}
-.d{position:relative;width:1600px;height:800px;background:url(d.png) 0/cover}.m{position:relative;width:800px;height:900px;background:url(m.png) 0/cover}
-b{position:absolute;margin:0;white-space:nowrap;font-family:'Avenir Next','PingFang SC'}
-.d b{top:92px;font-size:92px;line-height:1.32;font-weight:500}.m b{top:44px;font-size:92px;line-height:1.28;font-weight:500}
-b i{font:inherit;font-weight:600;letter-spacing:-.01em}
-.d.en b{font-size:84px;line-height:1.16;font-weight:600;letter-spacing:-.02em}.m.en b{font-size:80px;line-height:1.16;font-weight:600;letter-spacing:-.02em}
-</style><body><script>
-const [k,en]=(location.hash.slice(1)||'d').split('-');
-document.body.innerHTML=`<div class="${k} ${en||''}"><b data-x="${k=='d'?88:52}">${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 <i>README</i><br>改好看'}</b></div>`
-document.head.append(Object.assign(document.createElement("script"),{src:"type.js"}))</script>
+<!doctype html><meta charset="utf-8"><!-- 首页头图：同一个项目改之前和改之后。#d 电脑 #m 手机，加 -en 是英文版 -->
+<style>body{margin:0;overflow:hidden;position:relative;background:#55616c;font:500 40px/1 'PingFang SC','Noto Sans CJK SC',sans-serif;color:#fff}
+.w{position:absolute;overflow:hidden;background:#fff}.w img{display:block;width:128%}
+p{position:absolute;margin:0}
+.d{width:1600px;height:900px}.d .b{left:90px;top:138px;width:560px;height:760px;background:#e9ebed}.d .b img{opacity:.62}
+.d .a{left:730px;top:138px;width:780px;height:860px;box-shadow:0 30px 70px -10px #0008,0 2px 6px #0004}
+.d .pb{left:90px;top:66px;opacity:.7}.d .pa{left:730px;top:66px}
+.m{width:800px;height:1220px}.m .b{left:48px;top:116px;width:704px;height:300px;background:#e9ebed}.m .b img{opacity:.62}
+.m .a{left:48px;top:536px;width:704px;height:760px;box-shadow:0 30px 70px -10px #0008,0 2px 6px #0004}
+.m .pb{left:48px;top:48px;opacity:.7}.m .pa{left:48px;top:468px}</style>
+<p class="pb"></p><p class="pa"></p><div class="w b"><img></div><div class="w a"><img></div>
+<script>const h=location.hash.slice(1)||'d',en=h.endsWith('-en');document.body.className=h[0];
+const i=document.querySelectorAll('img');i[0].src=(en?'n-be':'n-b')+'/mobile-light.png';i[1].src=(en?'n-ae':'n-a')+'/mobile-light.png';
+document.querySelector('.pb').textContent=en?'Before':'改之前';document.querySelector('.pa').textContent=en?'After':'改之后'</script>
