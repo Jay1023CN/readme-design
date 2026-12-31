@@ -1,25 +1,48 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.en.jpg"><img src="assets/hero.en.jpg" width="100%" alt="Make your README beautiful: an old README rolls away to reveal the redesigned one"></picture></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.en.jpg"><img src="assets/hero.en.jpg" width="100%" alt="Make your README beautiful: a desk covered with printed READMEs, each in a different style"></picture></p>
 
 # readme-design
 
-**A Claude Code skill that makes your README clear and good-looking. Every version gets scored, and only the improvements stay.**
+**A Claude Code skill that makes your README clear and good-looking. Pick a style to build on. Every version gets scored, and only the improvements stay.**
 
 [简体中文](README.md) · English
 
-## Six styles, six complete READMEs
+## Fourteen styles, fourteen complete READMEs
 
 <p align="center">
 <a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="Sunlit still life"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="Handheld world"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Red-pen markup"></a>
+<a href="examples/huozi/README.md"><img src="assets/page-huozi.jpg" width="49%" alt="Brass movable type"></a>
+<a href="examples/yehang/README.md"><img src="assets/page-yehang.jpg" width="49%" alt="Night glass"></a>
+<a href="examples/depths/README.md"><img src="assets/page-depths.jpg" width="49%" alt="Paper-cut terrain"></a>
+<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="Handheld console"></a>
+<a href="examples/stitch/README.md"><img src="assets/page-stitch.jpg" width="49%" alt="Knitted yarn"></a>
+<a href="examples/sql-nights/README.md"><img src="assets/page-sql-nights.jpg" width="49%" alt="Bookshelf"></a>
 <a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="Line engraving"></a>
-<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Data as poster"></a>
+<a href="examples/yizhan/README.md"><img src="assets/page-yizhan.jpg" width="49%" alt="Postage stamps"></a>
 <a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Physical model"></a>
+<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Red-pen markup"></a>
+<a href="examples/dieyin/README.md"><img src="assets/page-dieyin.jpg" width="49%" alt="Risograph print"></a>
+<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Data as poster"></a>
+<a href="examples/huancheng/README.md"><img src="assets/page-huancheng.jpg" width="49%" alt="Transit map"></a>
 </p>
 
-Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses. Techniques are in the [style catalogue](references/styles.md).
+Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses.
 
 To see the difference, compare one project [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
+
+## See one you like? Make it yours
+
+None of these are one-off pictures. Each hero image comes from a small config. Change the name, colours and content:
+
+```json
+{
+  "style": "lines",
+  "name": "Rainfall",
+  "ink": "#2a1f33",
+  "paper": "#f3e3dc"
+}
+```
+
+You don't have to write it. Tell Claude Code "make my project a hero like the stamps one" and it fills in the config, renders it and shows you. Every option is in the [style catalogue](references/styles.md) (Chinese).
 
 ## Install and use
 
@@ -63,12 +86,14 @@ The reviewer prompt and the full loop are in [scoring and iteration](references/
 
 - It edits your README, adds images and keeps every version in `iterations/`. It won't commit unless you ask.
 - More rounds use more of your quota. For a quick fix, say "text only, no scoring".
-- Three of the styles are 3D and need Blender. The other three only need a browser.
+- Eight of the fourteen styles are 3D and need Blender 4.2 or later. The other six only need Chrome or Edge.
+- The samples were made on macOS. On Windows or Linux a similar system font is used, so check the result.
 - Scores help pick a version. They don't promise stars.
 
-Two scripts also work on their own. `check.py` finds broken links, missing images, missing alt text and oversized files. `render.py` takes desktop, phone, light and dark screenshots in one go; it needs a logged-in `gh` plus Chrome or Edge.
+Three scripts also work on their own. `hero.py` turns a config into a hero image, section bar or button. `check.py` finds broken links, missing images, missing alt text and oversized files. `render.py` takes desktop, phone, light and dark screenshots in one go; it needs a logged-in `gh` plus Chrome or Edge.
 
 ```bash
+python3 ~/.claude/skills/readme-design/scripts/hero.py hero.json hero.jpg
 python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
 python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
 ```

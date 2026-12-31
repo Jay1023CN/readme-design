@@ -1,4 +1,4 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="Beamline：一座白色桁架桥模型，中间压着砝码，拱顶一根红色杆件被压弯"></p>
+<p align="center"><img src="hero.jpg" width="100%" alt="Beamline：一座深色细杆搭成的拱桥模型，中间压着黄铜砝码，拱顶一根红色杆件被压弯"></p>
 
 # Beamline
 

@@ -1,37 +1,41 @@
 # 图片源码
 
-不用 Blender 的：`grumble`、`moods`、`pass`、`comma`、`table`、`keys`、`tide`、`bar`、`sounds`、`mix`、`tiles`、`forces`。高度见各文件开头。
+头图、纸条、近景都由配置生成，不在这里。在仓库根目录运行：
 
 ```bash
-python3 ../../scripts/render.py tide.html tide.png 1600 800
+python3 scripts/hero.py examples/tide/hero.json examples/tide/hero.jpg
 ```
 
-要 Blender 的：先渲染，再用同样的命令导出 `plants`、`console`、`truss`、`today`、`steps` 五个 `.html`，文字是在那一步叠上去的。
+这里放的是手画的正文配图，改完用同一个脚本导出：
 
 ```bash
-r() { blender -b -P scenes.py -- "$PWD/$1" $2 $3 64 $4; }
-r plants-raw.png 1600 800 plants
-r today-raw.png 1600 560 plants:today
-r fig.png 520 640 plants:fig
-r pilea.png 520 640 plants:pilea
-r snake.png 520 640 plants:snake
-r console-raw.png 1600 800 console
-r s1.png 960 600 console:s1
-r s2.png 960 600 console:s2
-r s3.png 960 600 console:s3
-r truss-raw.png 1600 800 truss
-r close.png 1600 640 truss:c
+python3 scripts/render.py examples/_src/sounds.html examples/tide/sounds.jpg 1600 420
 ```
 
-首页头图：先把新旧两份 README 截成 1788 宽的长图，放到 `a/desktop-light.png`（新）和 `b/desktop-light.png`（旧，源文件是 `../jiaojiao/before.md`）。
+| 文件 | 尺寸 | 用在 |
+|:--|:--|:--|
+| `bar.html`、`sounds.html` | 1600 × 420 | 潮汐 |
+| `mix.html` | 1600 × 560 | 潮汐 |
+| `keys.html` | 1600 × 420 | Comma |
+| `table.html` | 1600 × 680 | Comma |
+| `forces.html` | 1600 × 720 | Beamline |
+| `tiles.html` | 1600 × 520 | 口袋矿工 |
+| `steps.html` | 1600 × 470 | 口袋矿工 |
+| `screen.html` | 1600 × 960 | 口袋矿工的像素画，地址后加 `#1`、`#2`、`#3` 是三个阶段 |
+
+`steps.html` 要先把三个阶段截成 `px1.png`、`px2.png`、`px3.png`，和它放在一起。
+
+## 首页的图
+
+1. 把每份样例 README 截成 1248 宽，放到 `t-名字/desktop-light.png`。
+2. 截出上半截 1248 × 1560，存成 `pages/名字.png`。
+3. 渲染，再在浏览器里叠字：
 
 ```bash
-blender -b -P hero.py -- "$PWD/d.png" 1600 800 160 desktop
-blender -b -P hero.py -- "$PWD/m.png" 800 900 160 mobile
+blender -b -P hero.py -- "$PWD/pages" "$PWD/d.png" 1600 800 140 d
+blender -b -P hero.py -- "$PWD/pages" "$PWD/m.png" 800 900 140 m
 ```
 
-再在浏览器里打开 `readme-hero.html#d`（手机版 `#m`，英文加 `-en`）截图。
+然后截 `readme-hero.html#d`，手机版是 `#m`，英文版加 `-en`。
 
-首页的样例长图：把每份 README 截成 1248 宽，放到 `t-名字/desktop-light.png`，再截 `tile.html#名字`，尺寸 1248 × 1360。
-
-在 macOS、Blender 5.2 上用过。文字用系统字体，其他系统上会变样。
+首页的样例图截 `tile.html#名字`，尺寸 1248 × 1080。

@@ -1,0 +1,16 @@
+{
+  "style": "still",
+  "things": [
+    "snake"
+  ],
+  "camera": [
+    7.7,
+    2.0,
+    138
+  ],
+  "size": [
+    520,
+    640
+  ],
+  "title": null
+}

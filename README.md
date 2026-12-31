@@ -1,25 +1,48 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.jpg"><img src="assets/hero.jpg" width="100%" alt="把 README 改好看：一张旧 README 被卷起，露出底下重新设计过的那张"></picture></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.jpg"><img src="assets/hero.jpg" width="100%" alt="把 README 改好看：一桌打印出来的 README，每张风格都不一样：活字、邮票、剪纸湖底、线刻的海、毛线"></picture></p>
 
 # readme-design
 
-**一个 Claude Code 技能：把你的 README 改得好看、好懂，每改一版都打分，只留下变好的。**
+**一个 Claude Code 技能：把你的 README 改得好看、好懂。挑一种风格照着做，每改一版都打分，只留下变好的。**
 
 简体中文 · [English](README.en.md)
 
-## 六种风格，六份完整的 README
+## 十四种风格，十四份完整的 README
 
 <p align="center">
 <a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="浇浇：阳光静物"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="口袋矿工：掌机世界"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Grumble：红笔批改"></a>
+<a href="examples/huozi/README.md"><img src="assets/page-huozi.jpg" width="49%" alt="活字：黄铜活字"></a>
+<a href="examples/yehang/README.md"><img src="assets/page-yehang.jpg" width="49%" alt="夜航：夜色玻璃"></a>
+<a href="examples/depths/README.md"><img src="assets/page-depths.jpg" width="49%" alt="深浅：剪纸地形"></a>
+<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="口袋矿工：掌机"></a>
+<a href="examples/stitch/README.md"><img src="assets/page-stitch.jpg" width="49%" alt="Stitch：毛线编织"></a>
+<a href="examples/sql-nights/README.md"><img src="assets/page-sql-nights.jpg" width="49%" alt="七夜：书架"></a>
 <a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="潮汐：线刻版画"></a>
-<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Comma：数据排成的海报"></a>
+<a href="examples/yizhan/README.md"><img src="assets/page-yizhan.jpg" width="49%" alt="驿站：邮票"></a>
 <a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Beamline：实体模型"></a>
+<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Grumble：红笔批改"></a>
+<a href="examples/dieyin/README.md"><img src="assets/page-dieyin.jpg" width="49%" alt="叠印：套色印刷"></a>
+<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Comma：数据海报"></a>
+<a href="examples/huancheng/README.md"><img src="assets/page-huancheng.jpg" width="49%" alt="换乘：地铁线路图"></a>
 </p>
 
-点开任意一张，从头读到尾。项目是虚构的，头图、配图、文字、语气是一整套。每种风格的做法写在[风格目录](references/styles.md)里。
+点开任意一张，从头读到尾。项目是虚构的，头图、配图、文字、语气是一整套。
 
 想看差距，对照同一个项目的[改之前](examples/jiaojiao/before.md)和[改之后](examples/jiaojiao/README.md)。
+
+## 看中哪张，就照着做一张
+
+样例都不是一次性的图。每张头图背后是一份配置，换掉名字、颜色和内容，就是你的：
+
+```json
+{
+  "style": "lines",
+  "name": "Rainfall",
+  "ink": "#2a1f33",
+  "paper": "#f3e3dc"
+}
+```
+
+不用自己写。装好以后告诉 Claude Code“照‘潮汐’那张，给我的项目做头图”，它会填好配置、出图、拿给你看。每种风格能改什么，写在[风格目录](references/styles.md)里。
 
 ## 装上就用
 
@@ -62,12 +85,14 @@ git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-des
 
 - 它会改 README、加图片，并把每一版存进 `iterations/`。它默认不提交，你说了才提交。
 - 多轮迭代会多用一些额度。只想改几句话，就说“只改文字，不打分”。
-- 其中三种三维风格要装 Blender，另外三种只要有浏览器。
+- 十四种里有八种是三维的，要装 Blender 4.2 以上；另外六种只要有 Chrome 或 Edge。
+- 样例在 macOS 上生成。换到 Windows 或 Linux，字体会换成相近的，出图后看一眼。
 - 分数只用来在几版里挑一版，不保证涨 star。
 
-两个能单独用的脚本。`check.py` 查坏链接、缺图、缺 alt 和图片体积；`render.py` 一次截出电脑、手机、浅色、深色四张图，需要登录过的 `gh` 和 Chrome 或 Edge。
+三个能单独用的脚本。`hero.py` 按配置出头图、配图、章节条和按钮；`check.py` 查坏链接、缺图、缺 alt 和图片体积；`render.py` 一次截出电脑、手机、浅色、深色四张图，需要登录过的 `gh` 和 Chrome 或 Edge。
 
 ```bash
+python3 ~/.claude/skills/readme-design/scripts/hero.py hero.json hero.jpg
 python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
 python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
 ```

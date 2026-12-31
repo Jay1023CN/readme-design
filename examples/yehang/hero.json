@@ -1,0 +1,24 @@
+{
+  "style": "glass",
+  "name": "夜航",
+  "dials": [
+    {
+      "label": "东京",
+      "value": 38,
+      "note": "内存 6.1 GB",
+      "color": "#6cc3ff"
+    },
+    {
+      "label": "柏林",
+      "value": 64,
+      "note": "内存 11 GB",
+      "color": "#ffa06a"
+    },
+    {
+      "label": "家里的",
+      "value": 17,
+      "note": "内存 2.4 GB",
+      "color": "#c39bff"
+    }
+  ]
+}

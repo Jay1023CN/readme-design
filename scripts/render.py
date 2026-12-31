@@ -41,11 +41,11 @@ def browser():
     sys.exit("没找到 Chrome、Edge 或 Chromium")
 
 
-def capture(exe, page, png, width, height):
+def capture(exe, page, png, width, height, clear=False):
     png.unlink() if png.exists() else None
     tmp = tempfile.mkdtemp()
     try:
-        subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--force-prefers-reduced-motion", f"--user-data-dir={tmp}", f"--window-size={width},{height}", "--virtual-time-budget=8000", f"--screenshot={png}", page.as_uri()], capture_output=True, timeout=90)
+        subprocess.run([exe, "--headless", "--disable-gpu", "--hide-scrollbars", *(["--default-background-color=00000000"] if clear else []), "--allow-file-access-from-files", "--force-prefers-reduced-motion", f"--user-data-dir={tmp}", f"--window-size={width},{height}", "--virtual-time-budget=8000", f"--screenshot={png}", page.as_uri()], capture_output=True, timeout=90)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return png.exists()

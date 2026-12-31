@@ -1,0 +1,33 @@
+{
+  "style": "glass",
+  "shot": "panel",
+  "size": [
+    1600,
+    600
+  ],
+  "title": null,
+  "dials": [
+    {
+      "label": "处理器",
+      "value": 38,
+      "color": "#6cc3ff"
+    },
+    {
+      "label": "内存",
+      "value": 76,
+      "color": "#6cc3ff"
+    },
+    {
+      "label": "硬盘",
+      "value": 91,
+      "color": "#ff7a6b"
+    },
+    {
+      "label": "网络",
+      "value": 24,
+      "show": "42",
+      "unit": "ms",
+      "color": "#6cc3ff"
+    }
+  ]
+}

@@ -1,12 +1,11 @@
 <!doctype html><meta charset="utf-8"><style>
-body{margin:0;overflow:hidden;color:#fff;font-family:'PingFang SC'}
+body{margin:0;overflow:hidden;color:#fff}
 .d{position:relative;width:1600px;height:800px;background:url(d.png) 0/cover}.m{position:relative;width:800px;height:900px;background:url(m.png) 0/cover}
-b,p{position:absolute;margin:0;white-space:nowrap}b{letter-spacing:-2px}p{color:#dbe4ff}
-b{letter-spacing:0;font-family:'Avenir Next','Hiragino Sans GB'}b i{font:inherit;font-weight:700;font-size:.96em;letter-spacing:-.01em}
-.d b{top:74px;font-size:116px;line-height:1.24;font-weight:600}.d p{bottom:80px;font:500 46px/1.5 'Avenir Next','PingFang SC'}
-.m b{top:34px;font-size:102px;line-height:1.2;font-weight:600}.m p{top:172px;font:500 37px/1.45 'Avenir Next','PingFang SC'}
-.d.en b{font:700 106px/1.1 'Avenir Next';letter-spacing:-.02em}.m.en b{font:700 80px/1.1 'Avenir Next';letter-spacing:-.02em}.m.en p{top:204px;font-size:36px}
+b{position:absolute;margin:0;white-space:nowrap;font-family:'Avenir Next','PingFang SC'}
+.d b{top:92px;font-size:92px;line-height:1.32;font-weight:500}.m b{top:44px;font-size:92px;line-height:1.28;font-weight:500}
+b i{font:inherit;font-weight:600;letter-spacing:-.01em}
+.d.en b{font-size:84px;line-height:1.16;font-weight:600;letter-spacing:-.02em}.m.en b{font-size:80px;line-height:1.16;font-weight:600;letter-spacing:-.02em}
 </style><body><script>
 const [k,en]=(location.hash.slice(1)||'d').split('-');
-document.body.innerHTML=`<div class="${k} ${en||''}"><b data-x="${k=='d'?84:52}">${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 <i>README</i><br>改好看'}</b><p data-x="${k=='d'?84:en?52:452}">${en?(k=='d'?'A Claude Code skill<br>that scores every draft':'A Claude Code skill that scores every draft'):'Claude Code 技能<br>改一版，打一次分'}</p></div>`
+document.body.innerHTML=`<div class="${k} ${en||''}"><b data-x="${k=='d'?88:52}">${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 <i>README</i><br>改好看'}</b></div>`
 document.head.append(Object.assign(document.createElement("script"),{src:"type.js"}))</script>

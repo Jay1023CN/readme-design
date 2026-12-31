@@ -1,0 +1,45 @@
+{
+  "style": "stamps",
+  "name": "驿站",
+  "value": "80",
+  "art": "bird",
+  "postRing": "YIZHAN POST",
+  "stamps": [
+    {
+      "art": "sun",
+      "label": "备份完成",
+      "value": "10",
+      "color": "#b9762c"
+    },
+    {
+      "art": "hill",
+      "label": "构建通过",
+      "value": "20",
+      "color": "#3f5f4e"
+    },
+    {
+      "art": "letter",
+      "label": "有人留言",
+      "value": "30",
+      "color": "#2f4d6b"
+    },
+    {
+      "art": "house",
+      "label": "快递到了",
+      "value": "40",
+      "color": "#7a4b3a"
+    },
+    {
+      "art": "moon",
+      "label": "夜里勿扰",
+      "value": "50",
+      "color": "#2b3350"
+    },
+    {
+      "art": "bell",
+      "label": "磁盘快满",
+      "value": "60",
+      "color": "#2f6a72"
+    }
+  ]
+}

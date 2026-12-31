@@ -1,0 +1,37 @@
+{
+  "style": "paper",
+  "name": "Grumble",
+  "score": 38,
+  "lines": [
+    {
+      "id": "9f2c1e0",
+      "text": "update",
+      "mark": "circle",
+      "note": "啥?"
+    },
+    {
+      "id": "41ab7d3",
+      "text": "fix bug",
+      "mark": "underline",
+      "note": "哪个 bug??"
+    },
+    {
+      "id": "c07e55a",
+      "text": "asdf",
+      "mark": "cross",
+      "note": "键盘还好吗"
+    },
+    {
+      "id": "e8d9142",
+      "text": "update again",
+      "mark": "strike",
+      "note": "又来?!"
+    },
+    {
+      "id": "77b0c1f",
+      "text": "修复登录页在 Safari 下白屏",
+      "mark": "tick",
+      "note": ""
+    }
+  ]
+}

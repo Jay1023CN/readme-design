@@ -1,0 +1,16 @@
+{
+  "style": "still",
+  "things": [
+    "fig"
+  ],
+  "camera": [
+    5.35,
+    2.95,
+    104
+  ],
+  "size": [
+    520,
+    640
+  ],
+  "title": null
+}
