@@ -1,10 +1,12 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="浇浇：阳光照进窗，墙边摆着三盆植物和一只水壶"></p>
+<p align="center"><img src="hero.jpg" width="100%" alt="浇浇：阳光穿过窗格，墙边摆着一只黄铜水壶和三盆植物"></p>
 
 # 浇浇
 
 **每天早上只告诉你一件事：今天该浇哪盆。**
 
-<p align="center"><img src="today.jpg" width="100%" alt="今天浇橡皮树，大约 600 毫升，土已经干了 9 天"></p>
+<p align="center"><img src="today.jpg" width="100%" alt="今天浇橡皮树：陶盆里的橡皮树，旁边放着水壶"></p>
+
+大约 600 毫升，浇到盆底渗水为止。
 
 iPhone 和 Android 都有，在应用商店搜“浇浇”。
 

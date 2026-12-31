@@ -1,0 +1,33 @@
+{
+  "style": "paper",
+  "shot": "notes",
+  "size": [
+    1600,
+    520
+  ],
+  "notes": [
+    {
+      "title": "grumpy",
+      "tag": "暴躁",
+      "text": [
+        "更新了",
+        "个啥?!"
+      ]
+    },
+    {
+      "title": "polite",
+      "tag": "客气",
+      "text": [
+        "能再具体",
+        "一点吗~"
+      ]
+    },
+    {
+      "title": "silent",
+      "tag": "闭嘴",
+      "text": [
+        "……"
+      ]
+    }
+  ]
+}

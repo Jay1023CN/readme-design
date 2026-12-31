@@ -1,46 +1,44 @@
 # 图片源码
 
-不用 Blender 的：`grumble`、`moods`、`pass`、`comma`、`table`、`keys`、`tide`、`bar`、`sounds`、`mix`、`tiles`、`forces`。高度见各文件开头。
+头图、纸条、近景都由配置生成，不在这里。在仓库根目录运行：
 
 ```bash
-python3 ../../scripts/render.py tide.html tide.png 1600 800
+python3 scripts/hero.py examples/tide/hero.json examples/tide/hero.svg
 ```
 
-要 Blender 的：先渲染，再用同样的命令导出 `plants`、`console`、`truss`、`today`、`steps` 五个 `.html`，文字是在那一步叠上去的。
+这里放的是手画的正文配图，改完用同一个脚本导出：
 
 ```bash
-r() { blender -b -P scenes.py -- "$PWD/$1" $2 $3 64 $4; }
-r plants-raw.png 1600 800 plants
-r today-raw.png 1600 560 plants:today
-r fig.png 520 640 plants:fig
-r pilea.png 520 640 plants:pilea
-r snake.png 520 640 plants:snake
-r console-raw.png 1600 800 console
-r s1.png 960 600 console:s1
-r s2.png 960 600 console:s2
-r s3.png 960 600 console:s3
-r truss-raw.png 1600 800 truss
-r close.png 1600 640 truss:c
+python3 scripts/render.py examples/_src/sounds.html examples/tide/sounds.jpg 1600 420
 ```
 
-当前首页头图使用 `readme-cover.html`，以「浇浇」的前后两版为素材。改完排版后，可重新截图并用 Pillow（需提前安装）导出 JPEG：
+| 文件 | 尺寸 | 用在 |
+|:--|:--|:--|
+| `bar.html`、`sounds.html` | 1600 × 420 | 潮汐 |
+| `mix.html` | 1600 × 560 | 潮汐 |
+| `keys.html` | 1600 × 460 | Comma |
+| `table.html` | 1600 × 720 | Comma |
+| `forces.html` | 1600 × 720 | Beamline |
+| `tiles.html` | 1600 × 520 | 口袋矿工 |
+| `steps.html` | 1600 × 470 | 口袋矿工 |
+| `screen.html` | 1600 × 960 | 口袋矿工的像素画，地址后加 `#1`、`#2`、`#3` 是三个阶段 |
+
+`steps.html` 要先把三个阶段截成 `px1.png`、`px2.png`、`px3.png`，和它放在一起。
+
+## 首页的图
+
+桌面头图由 [readme-cover.html](readme-cover.html) 生成。在浏览器打开后按 1440 × 620 截图，导出为 `assets/readme-cover.jpg`。英文版打开 `readme-cover.html#en`，导出为 `assets/readme-cover.en.jpg`。
+
+手机头图是 `readme-hero.html`，把两份 README 的手机截图并排放。先截图，再导出：
 
 ```bash
-python3 ../../scripts/render.py readme-cover.html readme-cover.png 1440 620
-python3 -c 'from PIL import Image; Image.open("readme-cover.png").convert("RGB").save("../../assets/readme-cover.jpg", quality=91, optimize=True, subsampling=0)'
+cd examples/_src
+python3 ../../scripts/render.py ../jiaojiao/before.md n-b 400 3200
+python3 ../../scripts/render.py ../jiaojiao/README.md n-a 400 3200
 ```
 
-现在的首页样例直接使用每份 README 的 `hero.jpg`。下面是旧版卷纸头图和样例长图的制作方法。
+英文版截 `before.en.md` 到 `n-be`，`README.en.md` 到 `n-ae`。然后用浏览器截 `readme-hero.html#m`（英文版 `#m-en`），800 × 1220。
 
-旧版首页头图：先把新旧两份 README 截成 1788 宽的长图，放到 `a/desktop-light.png`（新）和 `b/desktop-light.png`（旧，源文件是 `../jiaojiao/before.md`）。
+茶杯那张用 `steep.json` 生成。
 
-```bash
-blender -b -P hero.py -- "$PWD/d.png" 1600 800 160 desktop
-blender -b -P hero.py -- "$PWD/m.png" 800 900 160 mobile
-```
-
-再在浏览器里打开 `readme-hero.html#d`（手机版 `#m`，英文加 `-en`）截图。
-
-旧版样例长图：把每份 README 截成 1248 宽，放到 `t-名字/desktop-light.png`，再截 `tile.html#名字`，尺寸 1248 × 1360。
-
-在 macOS、Blender 5.2 上用过。文字用系统字体，其他系统上会变样。
+“榫卯”的盒子由 `box.py` 算出坐标：`python3 box.py ../sunmao`。

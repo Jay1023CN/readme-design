@@ -1,0 +1,24 @@
+{
+  "style": "glass",
+  "name": "Nightwatch",
+  "dials": [
+    {
+      "label": "Tokyo",
+      "value": 38,
+      "note": "6.1 GB used",
+      "color": "#6cc3ff"
+    },
+    {
+      "label": "Berlin",
+      "value": 64,
+      "note": "11 GB used",
+      "color": "#ffa06a"
+    },
+    {
+      "label": "Home",
+      "value": 17,
+      "note": "2.4 GB used",
+      "color": "#8fdcc4"
+    }
+  ]
+}

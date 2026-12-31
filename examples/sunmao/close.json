@@ -1,0 +1,94 @@
+{
+ "style": "blueprint",
+ "name": "榫卯",
+ "drawing": [
+  {
+   "path": "M-308 -302L113 -59L48 -22L-372 -265Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M461 -214L525 -177L217 1L152 -36Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M177 458L113 495L113 399L177 362Z",
+   "solid": true,
+   "width": 5,
+   "fill": "#d9a860"
+  },
+  {
+   "path": "M113 325L177 362L113 399L48 362Z",
+   "solid": true,
+   "width": 5,
+   "fill": "#f3c37a"
+  },
+  {
+   "path": "M88 385L152 422L152 326L88 289Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M152 252L217 289L152 326L88 289Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M177 266L113 303L113 207L177 170Z",
+   "solid": true,
+   "width": 5,
+   "fill": "#d9a860"
+  },
+  {
+   "path": "M113 133L177 170L113 207L48 170Z",
+   "solid": true,
+   "width": 5,
+   "fill": "#f3c37a"
+  },
+  {
+   "path": "M88 193L152 230L152 134L88 97Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M152 60L217 97L152 134L88 97Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M177 74L113 111L113 15L177 -22Z",
+   "solid": true,
+   "width": 5,
+   "fill": "#d9a860"
+  },
+  {
+   "path": "M113 -59L177 -22L113 15L48 -22Z",
+   "solid": true,
+   "width": 5,
+   "fill": "#f3c37a"
+  },
+  {
+   "path": "M-372 215L113 495L113 399L48 362L48 266L113 303L113 207L48 170L48 74L113 111L113 15L-372 -265Z",
+   "solid": true,
+   "width": 5
+  },
+  {
+   "path": "M525 303L217 481L217 385L152 422L152 326L217 289L217 193L152 230L152 134L217 97L217 1L525 -177Z",
+   "solid": true,
+   "width": 5
+  }
+ ],
+ "dims": [],
+ "title": null,
+ "trace": false,
+ "size": [
+  1600,
+  640
+ ],
+ "view": [
+  113,
+  181,
+  0.92
+ ]
+}

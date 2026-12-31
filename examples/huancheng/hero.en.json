@@ -1,0 +1,211 @@
+{
+ "style": "transit",
+ "name": "Relay",
+ "unit": 80,
+ "origin": [
+  0,
+  0
+ ],
+ "width": 26,
+ "labelSize": 44,
+ "lines": [
+  {
+   "color": "#c79a3a",
+   "path": [
+    [
+     -1,
+     9.2
+    ],
+    [
+     7.8,
+     9.2
+    ],
+    [
+     15.5,
+     1.5
+    ],
+    [
+     15.5,
+     -1
+    ]
+   ]
+  },
+  {
+   "color": "#5d8a7a",
+   "path": [
+    [
+     21,
+     6.5
+    ],
+    [
+     14,
+     6.5
+    ],
+    [
+     11.5,
+     4
+    ]
+   ]
+  },
+  {
+   "color": "#2f5d7c",
+   "path": [
+    [
+     10,
+     -1
+    ],
+    [
+     10,
+     6.5
+    ],
+    [
+     12.3,
+     8.8
+    ],
+    [
+     21,
+     8.8
+    ]
+   ]
+  },
+  {
+   "color": "#b5442f",
+   "path": [
+    [
+     -1,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     15.6,
+     4
+    ],
+    [
+     17.4,
+     2.2
+    ],
+    [
+     21,
+     2.2
+    ]
+   ]
+  }
+ ],
+ "stops": [
+  {
+   "at": [
+    1.4,
+    7
+   ],
+   "label": "Checkout",
+   "side": "up"
+  },
+  {
+   "at": [
+    3.6,
+    7
+   ],
+   "label": "Install"
+  },
+  {
+   "at": [
+    7.4,
+    4
+   ],
+   "label": "Lint",
+   "side": "up"
+  },
+  {
+   "at": [
+    10,
+    4
+   ],
+   "label": "Test",
+   "big": true,
+   "side": "nw"
+  },
+  {
+   "at": [
+    11.5,
+    4
+   ],
+   "big": true,
+   "label": "Sign",
+   "side": "up"
+  },
+  {
+   "at": [
+    13,
+    4
+   ],
+   "label": "Build",
+   "big": true,
+   "side": "se"
+  },
+  {
+   "at": [
+    18.4,
+    2.2
+   ],
+   "label": "Release",
+   "side": "up",
+   "big": true
+  },
+  {
+   "at": [
+    10,
+    1.5
+   ],
+   "label": "Spelling",
+   "side": "right"
+  },
+  {
+   "at": [
+    5.4,
+    9.2
+   ],
+   "label": "Update deps",
+   "side": "up"
+  },
+  {
+   "at": [
+    10.25,
+    6.75
+   ],
+   "big": true,
+   "label": "Cache",
+   "side": "right"
+  },
+  {
+   "at": [
+    17,
+    6.5
+   ],
+   "label": "Notify",
+   "side": "up"
+  },
+  {
+   "at": [
+    15,
+    8.8
+   ],
+   "label": "Changelog",
+   "side": "up"
+  },
+  {
+   "at": [
+    18.4,
+    8.8
+   ],
+   "label": "Archive",
+   "side": "up"
+  }
+ ]
+}

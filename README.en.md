@@ -1,66 +1,54 @@
 # readme-design
 
-**Redesign your GitHub README with Claude Code.** Use imagery from your project, make the first screen and setup easier to follow, and score each draft before keeping it.
+**Redesign your GitHub README with Claude Code.** Use imagery from your project, make the first screen and setup easier to follow, and score drafts to see which version works best.
 
 [Install](#install-and-use) · [Examples](#design-examples) · [Workflow](#workflow) · [简体中文](README.md)
 
-<a href="#design-examples"><img src="assets/readme-cover.jpg" width="100%" alt="Before and after for Jiaojiao, a fictional plant-watering app. A feature list becomes a sunlit plant illustration and a one-line promise."></a>
+<picture>
+<source media="(max-width: 600px)" srcset="assets/hero-mobile.en.jpg">
+<img src="assets/readme-cover.en.jpg" width="100%" alt="Before and after for Drip, a fictional watering app. A feature list becomes an illustration and one line about which plant to water today.">
+</picture>
 
-[Read the before](examples/jiaojiao/before.md) → [Read the after](examples/jiaojiao/README.md)
+[Read the before](examples/jiaojiao/before.en.md) → [Read the after](examples/jiaojiao/README.en.md)
 
 ## Install and use
 
-Install the skill in your personal Claude Code skills directory:
-
-```bash
-git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-design
-```
-
-You can also tell Claude Code “Install the skill from github.com/Jay1023CN/readme-design.” Start a new session in your project, type `/readme-design`, and give it a task:
+Tell Claude Code:
 
 ```text
-Polish this repository’s README. Score and iterate for five rounds.
+Install this skill:
+github.com/Jay1023CN/readme-design
 ```
 
-To update the skill, run `git pull` in its installation directory.
+Then open your project and say “Make this repo’s README beautiful.” You can also invoke the skill with `/readme-design`.
+
+[Manual installation, updates, and standalone checks](references/manual.en.md)
 
 ## Design examples
 
-Open an image to read the full README. Each fictional project has its own cover, illustrations, and voice. The examples and skill instructions are in Chinese. The skill writes in your project’s language.
+Open an image to read the full README. These are fictional projects.
+
+<a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.en.svg" width="100%" alt="A transit map whose stations are build steps, with trains running along the lines"></a>
 
 <p align="center">
-<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="48%" alt="Jiaojiao · Sunlit still life"></a>
-<a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="48%" alt="Pocket Mine · Handheld world"></a>
+<a href="examples/yehang/README.md"><img src="examples/yehang/hero.en.jpg" width="48%" alt="A frosted glass panel at night with three glowing dials"></a>
+<a href="examples/stitch/README.md"><img src="examples/stitch/hero.jpg" width="48%" alt="The name Stitch knitted in cream wool on navy, with patterned borders"></a>
 </p>
 
-<p align="center">
-<a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="48%" alt="Grumble · Red-pen markup"></a>
-<a href="examples/tide/README.md"><img src="examples/tide/hero.jpg" width="48%" alt="Tide · Line engraving"></a>
-</p>
-
-<p align="center">
-<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="48%" alt="Comma · Data poster"></a>
-<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="48%" alt="Beamline · Physical model"></a>
-</p>
-
-See the [style catalogue](references/styles.md) for palettes, typography, and production notes in Chinese. The still life, handheld world, and physical model require Blender. The other three can be made in a browser.
+**[See all eighteen styles](examples/README.en.md)**. Say “make my hero like the transit map” to use your own name, colors, and content. The [style catalogue](references/styles.md) covers palettes, type, and production. Most examples and the skill instructions are in Chinese. The skill writes in your project’s language.
 
 ## Workflow
 
-1. **Read the project and plan the first screen.** Find what visitors need to know and where they need to click. Choose a cover from the project’s own material and approve it before laying out the page.
-2. **Make small changes and check the render.** Change one or two things each round. Review light and dark layouts at desktop and phone widths.
-3. **Review independently and choose a version.** A reviewer who did not write the draft scores it out of 100. Regressions are reverted, and you choose the final version. The reviewer prompt and score weights are in [Scoring and iteration](references/iterate.md), in Chinese.
+1. **Read the project and plan the first screen.** Find what visitors need to know and choose a cover from the project’s own material. Approve the cover before laying out the page.
+2. **Make small changes and check the render.** For a deeper edit, ask to “score and iterate for five rounds.” Each round changes one or two things and checks light and dark layouts at desktop and phone widths.
+3. **Review independently and choose a version.** A reviewer who did not write the draft scores it out of 100. Regressions are reverted, and you choose the final version. The [scoring sheet and reviewer prompt](references/iterate.md) are available in Chinese.
 
-Extra rounds use more of your quota, and drafts are saved to `iterations/`. For a quick edit, ask for “text only, no scoring.” The skill commits changes only when asked. Scores help you compare drafts.
+## Good to know
 
-## Standalone checks
-
-`check.py` checks links, images, alt text, and image sizes. `render.py` captures light and dark screenshots at desktop and phone widths. It requires an authenticated `gh` and Chrome, Chromium, or Edge.
-
-```bash
-python3 ~/.claude/skills/readme-design/scripts/check.py README.en.md --online
-python3 ~/.claude/skills/readme-design/scripts/render.py README.en.md shots
-```
+- The skill edits the README and adds images. It commits changes only when asked.
+- Ten styles only need Chrome or Edge. The other eight need [Blender](https://www.blender.org/download/), which is free.
+- Scoring rounds use more of your quota. For a quick edit, ask for “text only, no scoring.”
+- The samples were made on macOS. Windows and Linux are untested, and fonts may differ.
 
 ---
 

@@ -1,0 +1,35 @@
+{
+  "style": "stamps",
+  "shot": "row",
+  "name": "驿站",
+  "size": [
+    1600,
+    520
+  ],
+  "stamps": [
+    {
+      "art": "sea",
+      "label": "普通",
+      "value": "低",
+      "color": "#2f6a72"
+    },
+    {
+      "art": "sun",
+      "label": "留意",
+      "value": "中",
+      "color": "#b9762c"
+    },
+    {
+      "art": "bell",
+      "label": "马上看",
+      "value": "高",
+      "color": "#8c2f2a"
+    },
+    {
+      "art": "moon",
+      "label": "夜里不响",
+      "value": "静",
+      "color": "#2b3350"
+    }
+  ]
+}

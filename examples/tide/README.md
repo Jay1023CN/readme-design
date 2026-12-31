@@ -1,4 +1,4 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="潮汐：线条画成的海面，被菜单栏上的图标吸起一座浪尖"></p>
+<p align="center"><img src="hero.svg" width="100%" alt="潮汐：线条画成的海面，被菜单栏上的图标吸起一座浪尖"></p>
 
 # 潮汐
 

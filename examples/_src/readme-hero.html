@@ -1,12 +1,14 @@
-<!doctype html><meta charset="utf-8"><style>
-body{margin:0;overflow:hidden;color:#fff;font-family:'PingFang SC'}
-.d{position:relative;width:1600px;height:800px;background:url(d.png) 0/cover}.m{position:relative;width:800px;height:900px;background:url(m.png) 0/cover}
-b,p{position:absolute;margin:0;white-space:nowrap}b{letter-spacing:-2px}p{color:#dbe4ff}
-b{letter-spacing:0;font-family:'Avenir Next','Hiragino Sans GB'}b i{font:inherit;font-weight:700;font-size:.96em;letter-spacing:-.01em}
-.d b{top:74px;font-size:116px;line-height:1.24;font-weight:600}.d p{bottom:80px;font:500 46px/1.5 'Avenir Next','PingFang SC'}
-.m b{top:34px;font-size:102px;line-height:1.2;font-weight:600}.m p{top:172px;font:500 37px/1.45 'Avenir Next','PingFang SC'}
-.d.en b{font:700 106px/1.1 'Avenir Next';letter-spacing:-.02em}.m.en b{font:700 80px/1.1 'Avenir Next';letter-spacing:-.02em}.m.en p{top:204px;font-size:36px}
-</style><body><script>
-const [k,en]=(location.hash.slice(1)||'d').split('-');
-document.body.innerHTML=`<div class="${k} ${en||''}"><b data-x="${k=='d'?84:52}">${en?(k=='d'?'Make your<br>README<br>beautiful':'Make your<br>README beautiful'):'把 <i>README</i><br>改好看'}</b><p data-x="${k=='d'?84:en?52:452}">${en?(k=='d'?'A Claude Code skill<br>that scores every draft':'A Claude Code skill that scores every draft'):'Claude Code 技能<br>改一版，打一次分'}</p></div>`
-document.head.append(Object.assign(document.createElement("script"),{src:"type.js"}))</script>
+<!doctype html><meta charset="utf-8"><!-- 首页头图：同一个项目改之前和改之后。#d 电脑 #m 手机，加 -en 是英文版 -->
+<style>body{margin:0;overflow:hidden;position:relative;background:#55616c;font:500 40px/1 'PingFang SC','Noto Sans CJK SC',sans-serif;color:#fff}
+.w{position:absolute;overflow:hidden;background:#fff}.w img{display:block;width:128%}
+p{position:absolute;margin:0}
+.d{width:1600px;height:900px}.d .b{left:90px;top:138px;width:560px;height:760px;background:#e9ebed}.d .b img{opacity:.62}
+.d .a{left:730px;top:138px;width:780px;height:860px;box-shadow:0 30px 70px -10px #0008,0 2px 6px #0004}
+.d .pb{left:90px;top:66px;opacity:.7}.d .pa{left:730px;top:66px}
+.m{width:800px;height:1220px}.m .b{left:48px;top:116px;width:704px;height:300px;background:#e9ebed}.m .b img{opacity:.62}
+.m .a{left:48px;top:536px;width:704px;height:760px;box-shadow:0 30px 70px -10px #0008,0 2px 6px #0004}
+.m .pb{left:48px;top:48px;opacity:.7}.m .pa{left:48px;top:468px}</style>
+<p class="pb"></p><p class="pa"></p><div class="w b"><img></div><div class="w a"><img></div>
+<script>const h=location.hash.slice(1)||'d',en=h.endsWith('-en');document.body.className=h[0];
+const i=document.querySelectorAll('img');i[0].src=(en?'n-be':'n-b')+'/mobile-light.png';i[1].src=(en?'n-ae':'n-a')+'/mobile-light.png';
+document.querySelector('.pb').textContent=en?'Before':'改之前';document.querySelector('.pa').textContent=en?'After':'改之后'</script>

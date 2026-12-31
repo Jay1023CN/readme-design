@@ -1,0 +1,12 @@
+{
+  "style": "lines",
+  "name": "steep",
+  "image": "cup.svg",
+  "ink": "#2b2622",
+  "paper": "#f0e6d2",
+  "bar": false,
+  "size": [
+    1600,
+    640
+  ]
+}

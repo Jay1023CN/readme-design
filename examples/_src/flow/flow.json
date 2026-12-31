@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "output": "out-yz.html",
+    "title": "一封信怎么到手机",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "quality_profile": "standard",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "home",
+      "label": "你的电脑"
+    },
+    {
+      "id": "post",
+      "label": "驿站"
+    },
+    {
+      "id": "phone",
+      "label": "你的手机"
+    }
+  ],
+  "mainPath": [
+    "script",
+    "check",
+    "stamp",
+    "ring"
+  ],
+  "nodes": [
+    {
+      "id": "script",
+      "lane": "home",
+      "col": 0,
+      "type": "frontend",
+      "label": "脚本"
+    },
+    {
+      "id": "check",
+      "lane": "post",
+      "col": 0,
+      "type": "security",
+      "label": "对口令"
+    },
+    {
+      "id": "stamp",
+      "lane": "post",
+      "col": 1,
+      "type": "backend",
+      "label": "看邮票"
+    },
+    {
+      "id": "wait",
+      "lane": "post",
+      "col": 2,
+      "type": "database",
+      "label": "留到早上"
+    },
+    {
+      "id": "ring",
+      "lane": "phone",
+      "col": 1,
+      "type": "external",
+      "label": "收到信"
+    }
+  ],
+  "edges": [
+    {
+      "from": "script",
+      "to": "check",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "stamp"
+    },
+    {
+      "from": "stamp",
+      "to": "ring",
+      "label": "马上送",
+      "variant": "emphasis"
+    },
+    {
+      "from": "stamp",
+      "to": "wait",
+      "label": "夜里不响",
+      "variant": "dashed"
+    },
+    {
+      "from": "wait",
+      "to": "ring",
+      "variant": "dashed"
+    }
+  ],
+  "cards": []
+}

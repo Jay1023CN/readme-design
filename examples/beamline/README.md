@@ -1,4 +1,4 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="Beamline：一座白色桁架桥模型，中间压着砝码，拱顶一根红色杆件被压弯"></p>
+<p align="center"><img src="hero.jpg" width="100%" alt="Beamline：一座深色细杆搭成的拱桥模型，中间压着黄铜砝码，拱顶一根红色杆件被压弯"></p>
 
 # Beamline
 
@@ -14,7 +14,7 @@ t = Truss.arch(
 t.load("B5", fy=-120)    # kN
 r = t.solve()
 
-r.worst      # T4–T5，受压 167.1 kN
+r.worst      # T5–T6，受压 167.1 kN
 r.draw("bridge.svg")
 ```
 
@@ -28,7 +28,7 @@ r.draw("bridge.svg")
 
 | 杆件 | 内力 | |
 |:--|--:|:--|
-| T4–T5、T5–T6 | −167.1 kN | 受压 |
+| T5–T6、T4–T5 | −167.1 kN | 受压 |
 | B4–B5、B5–B6 | +138.9 kN | 受拉 |
 | T4–B5、B5–T6 | +55.5 kN | 受拉 |
 
@@ -37,6 +37,8 @@ r.draw("bridge.svg")
 ## 先说好哪里不能信它
 
 <p align="center"><img src="close.jpg" width="100%" alt="近看拱顶那根被压弯的红色杆件"></p>
+
+压杆会不会像图里这样突然弯掉，它算不出来。
 
 - **算得了**：静定和超静定平面桁架、支座沉降、温度变化。
 - **算不了**：压杆失稳、节点刚度、疲劳、动力响应。

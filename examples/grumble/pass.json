@@ -1,0 +1,18 @@
+{
+  "style": "paper",
+  "shot": "detail",
+  "size": [
+    1600,
+    520
+  ],
+  "detail": {
+    "id": "77b0c1f",
+    "title": "修复登录页在 Safari 下白屏",
+    "text": [
+      "旧版不认 :has()，",
+      "换成类名判断"
+    ],
+    "score": 98,
+    "note": "像话!"
+  }
+}

@@ -4,63 +4,51 @@
 
 [安装](#安装与使用) · [设计样例](#设计样例) · [工作流程](#工作流程) · [English](README.en.md)
 
-<a href="#设计样例"><img src="assets/readme-cover.jpg" width="100%" alt="虚构项目浇浇的 README 改版对照：左边是功能清单，右边用一张植物插画和一句话告诉读者今天该浇哪盆"></a>
+<picture>
+<source media="(max-width: 600px)" srcset="assets/hero-mobile.jpg">
+<img src="assets/readme-cover.jpg" width="100%" alt="虚构项目浇浇的 README 改版对照。左边是功能清单，右边用植物插画和一句话告诉读者今天该浇哪盆。">
+</picture>
 
 [阅读改版前](examples/jiaojiao/before.md) → [阅读改版后](examples/jiaojiao/README.md)
 
 ## 安装与使用
 
-在终端安装到 Claude Code 的个人技能目录：
-
-```bash
-git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-design
-```
-
-也可以对 Claude Code 说「安装这个技能：github.com/Jay1023CN/readme-design」。安装后，在目标项目开一个新会话，输入 `/readme-design`，再给出任务：
+先对 Claude Code 说：
 
 ```text
-打磨一下这个仓库的 README，打分迭代 5 轮。
+安装这个技能：
+github.com/Jay1023CN/readme-design
 ```
 
-更新技能时，在安装目录运行 `git pull`。
+然后在目标项目里说「把这个仓库的 README 改好看」。也可以输入 `/readme-design` 来调用技能。
+
+[手动安装、更新和单独使用检查脚本](references/manual.md)
 
 ## 设计样例
 
-点开图片读完整的 README。六个项目都是虚构的，每个示例都有一套头图、配图和文案。
+点开图片读完整的 README。示例项目均为虚构。
+
+<a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.svg" width="100%" alt="换乘：一张地铁线路图，站名是拉代码、测试、打包、发布，列车在线上开"></a>
 
 <p align="center">
-<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="48%" alt="浇浇 · 阳光静物"></a>
-<a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="48%" alt="口袋矿工 · 掌机世界"></a>
+<a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="48%" alt="夜航：深蓝夜色里一块磨砂玻璃，上面三个发光表盘"></a>
+<a href="examples/huozi/README.md"><img src="examples/huozi/hero.jpg" width="48%" alt="活字：一盘铅字里嵌着两枚黄铜字"></a>
 </p>
 
-<p align="center">
-<a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="48%" alt="Grumble · 红笔批改"></a>
-<a href="examples/tide/README.md"><img src="examples/tide/hero.jpg" width="48%" alt="潮汐 · 线刻版画"></a>
-</p>
-
-<p align="center">
-<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="48%" alt="Comma · 数据海报"></a>
-<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="48%" alt="Beamline · 实体模型"></a>
-</p>
-
-每种风格的配色、字体和制作方法见[风格目录](references/styles.md)。静物、掌机和实体模型需要 Blender，其余三种可以用浏览器制作。
+**[看全部十八种风格](examples/README.md)**。看中了就说「照地铁图那张，给我的项目做头图」，技能会用你的项目名、颜色和内容生成。配色、字体和制作方法见[风格目录](references/styles.md)。
 
 ## 工作流程
 
-1. **读项目，定首屏。** 找到读者最需要知道的事和最该点的入口，从项目自己的素材里选头图，确认后再做整页。
-2. **小步改稿，看实际渲染。** 每轮改一两处，用电脑和手机宽度检查浅色及深色版。
-3. **独立评分，由你定稿。** 没参与改稿的评审按 100 分表评分。退步就回退，最终选哪一版由你决定。评审提示词和权重见[打分迭代](references/iterate.md)。
+1. **读项目，定首屏。** 找到读者最需要知道的事，从项目素材里选头图，确认后再写整页。
+2. **小步改稿，看实际渲染。** 想精修就说「打分迭代 5 轮」。每轮改一两处，在桌面和手机宽度下检查浅色和深色版。
+3. **独立评分，由你定稿。** 没参与改稿的评审按 100 分表评分，退步就回退。[评分表和评审提示词](references/iterate.md)可以直接复用。
 
-多轮迭代会消耗更多额度，每版稿件会存进 `iterations/`。想快速改几句，可以说「只改文字，不打分」。技能只在你要求时提交改动。评分用于比较稿件。
+## 使用须知
 
-## 单独使用检查脚本
-
-`check.py` 检查链接、图片、替代文本和图片体积。 `render.py` 导出电脑和手机的浅色、深色截图，需要已登录的 `gh` 和 Chrome、Chromium 或 Edge。
-
-```bash
-python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
-python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
-```
+- 技能会编辑 README、添加图片。在你要求时才提交。
+- 十种风格只要 Chrome 或 Edge，另八种需要免费的 [Blender](https://www.blender.org/download/)。
+- 打分迭代会多用额度。只想改文案，可以说「只改文字，不打分」。
+- 样例在 macOS 上制作。Windows 和 Linux 尚未验证，字体会有差异。
 
 ---
 

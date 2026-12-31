@@ -1,0 +1,36 @@
+{
+  "style": "stamps",
+  "shot": "row",
+  "flow": true,
+  "name": "驿站",
+  "size": [
+    1600,
+    560
+  ],
+  "stamps": [
+    {
+      "art": "terminal",
+      "label": "寄出",
+      "value": "1",
+      "color": "#2f4d6b"
+    },
+    {
+      "art": "key",
+      "label": "对口令",
+      "value": "2",
+      "color": "#b9762c"
+    },
+    {
+      "art": "mail",
+      "label": "看邮票",
+      "value": "3",
+      "color": "#8c2f2a"
+    },
+    {
+      "art": "phone",
+      "label": "收到",
+      "value": "4",
+      "color": "#3f5f4e"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-<p align="center"><img src="hero.jpg" width="100%" alt="Grumble：一页提交记录，被红笔批得很惨，得了 38 分"></p>
+<p align="center"><img src="hero.jpg" width="100%" alt="Grumble：桌上一页提交记录，被红笔批得很惨，得了 38 分"></p>
 
 # Grumble
 
@@ -13,6 +13,8 @@ $ git commit -m "update"
 ```
 
 ## 请它进门
+
+从 Releases 下载 `grumble`，放进你的仓库，运行一次：
 
 ```bash
 ./grumble install
