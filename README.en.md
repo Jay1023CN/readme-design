@@ -1,78 +1,67 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.en.jpg"><img src="assets/hero.en.jpg" width="100%" alt="Make your README beautiful: an old README rolls away to reveal the redesigned one"></picture></p>
-
 # readme-design
 
-**A Claude Code skill that makes your README clear and good-looking. Every version gets scored, and only the improvements stay.**
+**Redesign your GitHub README with Claude Code.** Use imagery from your project, make the first screen and setup easier to follow, and score each draft before keeping it.
 
-[简体中文](README.md) · English
+[Install](#install-and-use) · [Examples](#design-examples) · [Workflow](#workflow) · [简体中文](README.md)
 
-## Six styles, six complete READMEs
+<a href="#design-examples"><img src="assets/readme-cover.jpg" width="100%" alt="Before and after for Jiaojiao, a fictional plant-watering app. A feature list becomes a sunlit plant illustration and a one-line promise."></a>
 
-<p align="center">
-<a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="Sunlit still life"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="Handheld world"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Red-pen markup"></a>
-<a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="Line engraving"></a>
-<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Data as poster"></a>
-<a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Physical model"></a>
-</p>
-
-Open any of them and read top to bottom. The projects are made up; the art, layout and voice are designed as one set. The samples and the skill's own instructions are in Chinese, but it writes in whatever language your project uses. Techniques are in the [style catalogue](references/styles.md).
-
-To see the difference, compare one project [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
+[Read the before](examples/jiaojiao/before.md) → [Read the after](examples/jiaojiao/README.md)
 
 ## Install and use
 
-Tell Claude Code:
-
-```text
-Install this skill:
-github.com/Jay1023CN/readme-design
-```
-
-Then open your project and say:
-
-```text
-Polish this repo's README.
-Score and iterate for 5 rounds.
-```
-
-Or install it yourself:
+Install the skill in your personal Claude Code skills directory:
 
 ```bash
 git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-design
 ```
 
-Start a new session and type `/readme-design`. If it shows up, you're set. To update, run `git pull` in that folder.
+You can also tell Claude Code “Install the skill from github.com/Jay1023CN/readme-design.” Start a new session in your project, type `/readme-design`, and give it a task:
 
-## How it works
+```text
+Polish this repository’s README. Score and iterate for five rounds.
+```
 
-1. **Look at the project first.** Does it run, what does it look like, who is reading?
-2. **Start with the hero image.** It comes from something in your project, and you approve it before anything else is built.
-3. **Change one or two things per round.** Judge the rendered page at desktop and phone widths, not the source.
-4. **Let someone else score it.** A reviewer who didn't write it marks it out of 100. Worse versions are rolled back.
-5. **You decide.** If you think it's ugly, it gets redone, whatever the score.
+To update the skill, run `git pull` in its installation directory.
 
-| Clarity | First screen | Structure | Install | Craft | Language | Facts |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 20 | 20 | 15 | 15 | 10 | 10 | 10 |
+## Design examples
 
-The reviewer prompt and the full loop are in [scoring and iteration](references/iterate.md) (Chinese).
+Open an image to read the full README. Each fictional project has its own cover, illustrations, and voice. The examples and skill instructions are in Chinese. The skill writes in your project’s language.
 
-## Good to know
+<p align="center">
+<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="48%" alt="Jiaojiao · Sunlit still life"></a>
+<a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="48%" alt="Pocket Mine · Handheld world"></a>
+</p>
 
-- It edits your README, adds images and keeps every version in `iterations/`. It won't commit unless you ask.
-- More rounds use more of your quota. For a quick fix, say "text only, no scoring".
-- Three of the styles are 3D and need Blender. The other three only need a browser.
-- Scores help pick a version. They don't promise stars.
+<p align="center">
+<a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="48%" alt="Grumble · Red-pen markup"></a>
+<a href="examples/tide/README.md"><img src="examples/tide/hero.jpg" width="48%" alt="Tide · Line engraving"></a>
+</p>
 
-Two scripts also work on their own. `check.py` finds broken links, missing images, missing alt text and oversized files. `render.py` takes desktop, phone, light and dark screenshots in one go; it needs a logged-in `gh` plus Chrome or Edge.
+<p align="center">
+<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="48%" alt="Comma · Data poster"></a>
+<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="48%" alt="Beamline · Physical model"></a>
+</p>
+
+See the [style catalogue](references/styles.md) for palettes, typography, and production notes in Chinese. The still life, handheld world, and physical model require Blender. The other three can be made in a browser.
+
+## Workflow
+
+1. **Read the project and plan the first screen.** Find what visitors need to know and where they need to click. Choose a cover from the project’s own material and approve it before laying out the page.
+2. **Make small changes and check the render.** Change one or two things each round. Review light and dark layouts at desktop and phone widths.
+3. **Review independently and choose a version.** A reviewer who did not write the draft scores it out of 100. Regressions are reverted, and you choose the final version. The reviewer prompt and score weights are in [Scoring and iteration](references/iterate.md), in Chinese.
+
+Extra rounds use more of your quota, and drafts are saved to `iterations/`. For a quick edit, ask for “text only, no scoring.” The skill commits changes only when asked. Scores help you compare drafts.
+
+## Standalone checks
+
+`check.py` checks links, images, alt text, and image sizes. `render.py` captures light and dark screenshots at desktop and phone widths. It requires an authenticated `gh` and Chrome, Chromium, or Edge.
 
 ```bash
-python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
-python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
+python3 ~/.claude/skills/readme-design/scripts/check.py README.en.md --online
+python3 ~/.claude/skills/readme-design/scripts/render.py README.en.md shots
 ```
 
 ---
 
-<sub>[MIT](LICENSE) · Made something with it? Share it in [Issues](https://github.com/Jay1023CN/readme-design/issues)</sub>
+[MIT](LICENSE) · [Share your redesign in Issues](https://github.com/Jay1023CN/readme-design/issues) · [简体中文](README.md)

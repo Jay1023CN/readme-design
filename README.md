@@ -1,71 +1,61 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.jpg"><img src="assets/hero.jpg" width="100%" alt="把 README 改好看：一张旧 README 被卷起，露出底下重新设计过的那张"></picture></p>
-
 # readme-design
 
-**一个 Claude Code 技能：把你的 README 改得好看、好懂，每改一版都打分，只留下变好的。**
+**用 Claude Code 打磨 GitHub README。** 从项目里找画面，梳理首屏和安装路径，再用独立评分挑出值得留下的版本。
 
-简体中文 · [English](README.en.md)
+[安装](#安装与使用) · [设计样例](#设计样例) · [工作流程](#工作流程) · [English](README.en.md)
 
-## 六种风格，六份完整的 README
+<a href="#设计样例"><img src="assets/readme-cover.jpg" width="100%" alt="虚构项目浇浇的 README 改版对照：左边是功能清单，右边用一张植物插画和一句话告诉读者今天该浇哪盆"></a>
 
-<p align="center">
-<a href="examples/jiaojiao/README.md"><img src="assets/page-jiaojiao.jpg" width="49%" alt="浇浇：阳光静物"></a>
-<a href="examples/pocket-mine/README.md"><img src="assets/page-pocket-mine.jpg" width="49%" alt="口袋矿工：掌机世界"></a>
-<a href="examples/grumble/README.md"><img src="assets/page-grumble.jpg" width="49%" alt="Grumble：红笔批改"></a>
-<a href="examples/tide/README.md"><img src="assets/page-tide.jpg" width="49%" alt="潮汐：线刻版画"></a>
-<a href="examples/comma/README.md"><img src="assets/page-comma.jpg" width="49%" alt="Comma：数据排成的海报"></a>
-<a href="examples/beamline/README.md"><img src="assets/page-beamline.jpg" width="49%" alt="Beamline：实体模型"></a>
-</p>
+[阅读改版前](examples/jiaojiao/before.md) → [阅读改版后](examples/jiaojiao/README.md)
 
-点开任意一张，从头读到尾。项目是虚构的，头图、配图、文字、语气是一整套。每种风格的做法写在[风格目录](references/styles.md)里。
+## 安装与使用
 
-想看差距，对照同一个项目的[改之前](examples/jiaojiao/before.md)和[改之后](examples/jiaojiao/README.md)。
-
-## 装上就用
-
-对 Claude Code 说这句话就能装上：
-
-```text
-安装这个技能：
-github.com/Jay1023CN/readme-design
-```
-
-然后打开你的项目，说：
-
-```text
-打磨一下这个仓库的 README，打分迭代 5 轮
-```
-
-想自己动手装：
+在终端安装到 Claude Code 的个人技能目录：
 
 ```bash
 git clone https://github.com/Jay1023CN/readme-design ~/.claude/skills/readme-design
 ```
 
-新开一个会话，输入 `/readme-design`，能看到它就装好了。更新时在那个目录里 `git pull`。
+也可以对 Claude Code 说「安装这个技能：github.com/Jay1023CN/readme-design」。安装后，在目标项目开一个新会话，输入 `/readme-design`，再给出任务：
 
-## 它怎么改
+```text
+打磨一下这个仓库的 README，打分迭代 5 轮。
+```
 
-1. **先看项目。** 能不能跑、界面长什么样、谁会来看。
-2. **先出头图。** 从项目自己的东西里找画面，你点头了再往下做。
-3. **一轮只改一两处。** 看电脑和手机宽度的真实渲染，不只看源码。
-4. **换人打分。** 没参与改稿的评审按 100 分表挑毛病，变差就退回上一版。
-5. **你来拍板。** 你说丑，分数再高也重做。
+更新技能时，在安装目录运行 `git pull`。
 
-| 自明 | 首屏 | 结构 | 安装 | 质感 | 语言 | 事实 |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 20 | 20 | 15 | 15 | 10 | 10 | 10 |
+## 设计样例
 
-评审的提示词和完整流程在[打分迭代](references/iterate.md)里，可以直接复制。
+点开图片读完整的 README。六个项目都是虚构的，每个示例都有一套头图、配图和文案。
 
-## 用之前知道一下
+<p align="center">
+<a href="examples/jiaojiao/README.md"><img src="examples/jiaojiao/hero.jpg" width="48%" alt="浇浇 · 阳光静物"></a>
+<a href="examples/pocket-mine/README.md"><img src="examples/pocket-mine/hero.jpg" width="48%" alt="口袋矿工 · 掌机世界"></a>
+</p>
 
-- 它会改 README、加图片，并把每一版存进 `iterations/`。它默认不提交，你说了才提交。
-- 多轮迭代会多用一些额度。只想改几句话，就说“只改文字，不打分”。
-- 其中三种三维风格要装 Blender，另外三种只要有浏览器。
-- 分数只用来在几版里挑一版，不保证涨 star。
+<p align="center">
+<a href="examples/grumble/README.md"><img src="examples/grumble/hero.jpg" width="48%" alt="Grumble · 红笔批改"></a>
+<a href="examples/tide/README.md"><img src="examples/tide/hero.jpg" width="48%" alt="潮汐 · 线刻版画"></a>
+</p>
 
-两个能单独用的脚本。`check.py` 查坏链接、缺图、缺 alt 和图片体积；`render.py` 一次截出电脑、手机、浅色、深色四张图，需要登录过的 `gh` 和 Chrome 或 Edge。
+<p align="center">
+<a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="48%" alt="Comma · 数据海报"></a>
+<a href="examples/beamline/README.md"><img src="examples/beamline/hero.jpg" width="48%" alt="Beamline · 实体模型"></a>
+</p>
+
+每种风格的配色、字体和制作方法见[风格目录](references/styles.md)。静物、掌机和实体模型需要 Blender，其余三种可以用浏览器制作。
+
+## 工作流程
+
+1. **读项目，定首屏。** 找到读者最需要知道的事和最该点的入口，从项目自己的素材里选头图，确认后再做整页。
+2. **小步改稿，看实际渲染。** 每轮改一两处，用电脑和手机宽度检查浅色及深色版。
+3. **独立评分，由你定稿。** 没参与改稿的评审按 100 分表评分。退步就回退，最终选哪一版由你决定。评审提示词和权重见[打分迭代](references/iterate.md)。
+
+多轮迭代会消耗更多额度，每版稿件会存进 `iterations/`。想快速改几句，可以说「只改文字，不打分」。技能只在你要求时提交改动。评分用于比较稿件。
+
+## 单独使用检查脚本
+
+`check.py` 检查链接、图片、替代文本和图片体积。 `render.py` 导出电脑和手机的浅色、深色截图，需要已登录的 `gh` 和 Chrome、Chromium 或 Edge。
 
 ```bash
 python3 ~/.claude/skills/readme-design/scripts/check.py README.md --online
@@ -74,4 +64,4 @@ python3 ~/.claude/skills/readme-design/scripts/render.py README.md shots
 
 ---
 
-<sub>[MIT](LICENSE) · 欢迎把你改完的 README 发到 [Issues](https://github.com/Jay1023CN/readme-design/issues)</sub>
+[MIT](LICENSE) · [在 Issues 分享你的改版](https://github.com/Jay1023CN/readme-design/issues) · [English](README.en.md)

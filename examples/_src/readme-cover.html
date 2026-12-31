@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>readme-design cover</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #222039;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  background: #4c39ba;
+}
+.comparison {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+  align-items: end;
+  width: 1440px;
+  height: 620px;
+  padding: 44px 84px 0;
+  overflow: hidden;
+  background-color: #4c39ba;
+  background-image: radial-gradient(#9e8cff 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+figure { margin: 0; }
+figcaption {
+  display: table;
+  margin-bottom: 18px;
+  padding: 6px 20px 8px;
+  background: #f2edff;
+  font: 700 44px/1.1 ui-monospace, monospace;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+figure:last-child figcaption { background: #e7fb92; }
+.sheet {
+  height: 495px;
+  overflow: hidden;
+  background: #f8f6ff;
+  border: 2px solid #262048;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 9px 10px 0 #332582;
+}
+.path {
+  display: block;
+  padding: 13px 26px;
+  border-bottom: 2px solid #262048;
+  font: 600 22px/1.4 ui-monospace, monospace;
+}
+.old-content { padding: 21px 30px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 51px; line-height: 1.2; }
+.old-content h1, .old-content h2 { border-bottom: 2px solid #d8d1e7; }
+.old-content p { margin: 12px 0 15px; font-size: 20px; }
+.old-content h2 { font-size: 27px; }
+.old-content ul { margin: 11px 0 0; padding-left: 1.5em; font-size: 20px; }
+.revised { background: #f9f5dc; }
+.revised img { display: block; width: 100%; }
+.revised-copy { padding: 14px 26px; }
+.revised-copy p { font-size: 25px; font-weight: 700; }
+.arrow {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 77px;
+  height: 77px;
+  border: 2px solid #262048;
+  border-radius: 50%;
+  box-shadow: 4px 5px 0 #332582;
+  background: #e7fb92;
+  font: 700 55px/1 system-ui, sans-serif;
+}
+</style>
+
+<main class="comparison">
+  <figure>
+    <figcaption>Before</figcaption>
+    <article class="sheet" lang="zh-CN">
+      <code class="path">README.md</code>
+      <div class="old-content">
+        <h1>jiaojiao</h1>
+        <p>植物浇水提醒应用</p>
+        <h2>简介</h2>
+        <p>本项目是一款功能强大、简单易用的植物浇水管理应用，旨在帮助用户科学地养护植物。</p>
+        <h2>功能特性</h2>
+        <ul>
+          <li>支持添加植物</li>
+          <li>支持自定义浇水周期</li>
+          <li>支持浇水提醒</li>
+        </ul>
+      </div>
+    </article>
+  </figure>
+  <span class="arrow" aria-hidden="true">→</span>
+  <figure>
+    <figcaption>After</figcaption>
+    <article class="sheet revised" lang="zh-CN">
+      <code class="path">README.md</code>
+      <img src="../jiaojiao/hero.jpg" alt="阳光照进窗，墙边摆着三盆植物和一只水壶">
+      <div class="revised-copy">
+        <h1>浇浇</h1>
+        <p>每天早上只告诉你一件事：今天该浇哪盆。</p>
+      </div>
+    </article>
+  </figure>
+</main>
+</html>
