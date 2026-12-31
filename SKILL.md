@@ -160,7 +160,9 @@ python3 <技能目录>/scripts/recolor.py flow-light.svg flow-light.svg colors.j
 - 只画代码里真有的连接，看不准就去读代码。
 - 三步以内的事用编号列表，不画图。
 
-现成的一份：[flow.json](examples/yizhan/flow.json)、[flow-colors.json](examples/yizhan/flow-colors.json)，效果看[驿站](examples/yizhan/README.md)。
+现成的一份：[flow.json](examples/_src/flow/flow.json)、[flow-colors.json](examples/_src/flow/flow-colors.json)，画出来是[这样](examples/_src/flow/flow-light.svg)。
+
+只有三四步、不分叉的流程，用头图同一种风格画更好看：`stamps` 加 `"flow": true`（见[驿站](examples/yizhan/README.md)），或 `transit` 画一条线。
 
 ## 第 5 步：放进 GitHub
 

@@ -62,19 +62,19 @@ STYLES = {
     "shelf": dict(name="名字", color="#2c4a42", ink="#e6d5a8", books=["第一章", "第二章", "第三章", "第四章", "第五章", "第六章"], shelf="#6b4a34", wall="#7d8a8c",
                   bookColors=["#2f4a5c", "#c9b48c", "#4d5f4c", "#7a4a38", "#d8d0bf", "#33424a", "#a3763f", "#5b6f7a"], title=None),
     "type": dict(name="名字", text="把常用的字都排进来", fontfile="", metal="#9ba1a8", accent="#c2a266", nameInk="#1d2024", title=None),
-    "stamps": dict(name="名字", value="80", art="bird", color="#8c2f2a", desk="#b9bfc1", postInk="#22303c", postmark="2026\n12.31", postRing="",
+    "stamps": dict(name="名字", flow=False, value="80", art="bird", color="#8c2f2a", desk="#b9bfc1", postInk="#22303c", postmark="2026\n12.31", postRing="",
                    stamps=[dict(art="sun", label="早上", value="10", color="#b9762c"), dict(art="hill", label="出门", value="20", color="#3f5f4e"), dict(art="letter", label="来信", value="30", color="#2f4d6b"),
                            dict(art="house", label="到家", value="40", color="#7a4b3a"), dict(art="moon", label="晚安", value="50", color="#2b3350"), dict(art="sea", label="周末", value="60", color="#2f6a72")], title=None),
-    "transit": dict(name="名字", paper="#f7f7f4", ink="#1c2126", width=30, unit=100, origin=[100, 100], labelSize=34, trains=130, lines=[dict(color="#b5442f", path=[[0, 5], [4, 5], [6, 3], [14, 3]])],
+    "transit": dict(name="名字", paper="#f7f7f4", ink="#1c2126", width=30, unit=100, origin=[100, 100], labelSize=44, trains=130, lines=[dict(color="#b5442f", path=[[0, 5], [4, 5], [6, 3], [14, 3]])],
                     stops=[dict(at=[2, 5], label="起点"), dict(at=[8, 3], label="换乘", big=True), dict(at=[12, 3], label="终点")],
                     title=dict(x=92, y=84, size=132, weight=600, font=HELV, color="#1c2126", spacing=-.02, max=760)),
     "glass": dict(name="名字", background="#0b1230", glow=["#1f6fa8", "#3b45a8"], dials=[dict(label="项目一", value=38, note="说明", color="#6cc3ff"), dict(label="项目二", value=64, note="说明", color="#ffa06a"), dict(label="项目三", value=82, note="说明", color="#c39bff")],
                   title=dict(x=92, y=72, size=132, weight=600, font=SANS, color="#ffffff", spacing=-.02, max=1400)),
     "record": dict(name="名字", disc=[1040, 400, 330], tracks=[4, 3, 6, 5, 2, 4], side="A 面", arm=True, background="#d9aaa0", ink="#3b1f27", label="#d9572f", label2="#efd9b8", seed=7,
                    title=dict(x=92, y=84, size=160, weight=600, font=HELV, color="#3b1f27", spacing=-.01, max=560)),
-    "hills": dict(name="名字", sky=["#7f9bb0", "#f4d9c3"], sun=[1130, 300, 78], sunColor="#fbeedd", far="#a7afbd", near="#22324a", layers=6, trees=True, seed=3,
+    "hills": dict(name="名字", sky=["#7f9bb0", "#f4d9c3"], sun=[1130, 300, 78], sunColor="#fbeedd", far="#a7afbd", near="#22324a", layers=6, trees=True, seed=3, birds=[704, 216], clouds=[[800, 160, 170], [1376, 240, 120]],
                   title=dict(x=92, y=84, size=148, weight=500, font=SONG, color="#ffffff", spacing=.04, max=700)),
-    "blueprint": dict(name="名字", paper="#2b5275", ink="#e9f0f3", accent="#f3c37a", drawing=[{"path": "M1010 250H1290V550H1010Z"}, {"path": "M1150 320a80 80 0 1 0 .1 0Z"}], dims=[[1010, 610, 1290, 610, "280"]], trace=True, view=[800, 400, 1], labelSize=44,
+    "blueprint": dict(name="名字", paper="#2b5275", ink="#e9f0f3", accent="#f3c37a", drawing=[{"path": "M1010 250H1290V550H1010Z"}, {"path": "M1150 320a80 80 0 1 0 .1 0Z"}], dims=[[1010, 610, 1290, 610, "280"]], trace=True, view=[800, 400, 1], labelSize=54,
                       title=dict(x=92, y=84, size=140, weight=500, font=HELV, color="#e9f0f3", spacing=.02, max=620)),
     "stars": dict(name="名字", sky="#231a30", star="#f6ead6", grid="#8d7fa6", accent="#e8a48c", pole=[1180, -120], dust=1500, view=[800, 400, 1], labelSize=40, seed=5,
                   stars=[dict(at=[720, 560], size=8), dict(at=[900, 380], size=13, label="甲"), dict(at=[1130, 300], size=8), dict(at=[1290, 470], size=11, label="乙"), dict(at=[1080, 600], size=10, label="丙")], links=[[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]],
@@ -141,6 +141,9 @@ def load(path):
         c["title"] = None
     else:
         c["title"] = {**base, "text": c["name"], **(user.get("title") or {})}
+        lead = {"record": "ink", "blueprint": "ink", "transit": "ink", "stars": "star"}.get(style)
+        if lead in user and "color" not in (user.get("title") or {}):  # 换了字色，名字跟着换
+            c["title"]["color"] = c[lead]
         if style == "lines":
             c["title"].setdefault("color", c["paper"])
             if "vertical" not in (user.get("title") or {}):  # 只有中日文适合竖排

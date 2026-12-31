@@ -172,7 +172,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | 字段 | 作用 |
 |:--|:--|
 | `lines` | 每条线一个颜色和一串格点，只能走横、竖和 45 度 |
-| `stops` | 车站：`stop` 填颜色，变成出事的站；`note` 是站上方的提示；`at` 位置，`label` 站名，`side` 站名放哪边，`big` 换乘站 |
+| `stops` | 车站：`stop` 填颜色，变成出事的站；`note` 是站上方的提示；`at` 位置，`label` 站名，`side` 站名放哪边，`big` 换乘站，圈更大、字更粗 |
 | `unit`、`origin` | 一格多少像素，从哪里开始数 |
 | `width`、`labelSize` | 线宽和站名字号，头图的站名不小于 44 |
 | `trains` | 列车每秒走多少像素，只在存成 `.svg` 时会动，0 是不要列车 |
@@ -193,10 +193,10 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 |:--|:--|
 | `art`、`value`、`color` | 大票的画、面值、颜色 |
 | `stamps` | 最多六枚小票，每枚有 `art`、`label`、`value`、`color` |
-| `art` 可选 | `bird` `sun` `moon` `hill` `sea` `letter` `house` `bell` `leaf` |
+| `art` 可选 | `bird` `sun` `moon` `hill` `sea` `letter` `house` `bell` `leaf` `phone` `key` `terminal` |
 | `postmark`、`postRing` | 邮戳中间的字和外圈的字，外圈用英文 |
 
-**正文配图**：`"shot": "row"` 只排一行小票，拿来讲几个选项。配置见 [quiet.json](../examples/yizhan/quiet.json)。
+**正文配图**：`"shot": "row"` 只排一行小票，拿来讲几个选项。配置见 [quiet.json](../examples/yizhan/quiet.json)。再加 `"flow": true`，邮票之间会用邮戳的波浪线连成流程，见 [route.json](../examples/yizhan/route.json)。
 
 ## 唱片 `record`
 
@@ -210,7 +210,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 |:--|:--|
 | `tracks` | 从外圈到里圈，每段的长短，单位随意。三到八段最好看 |
 | `side` | 盘心下半的小字 |
-| `background`、`ink` | 底色和字的颜色 |
+| `background`、`ink` | 底色和字的颜色，名字也跟着变 |
 | `label`、`label2` | 盘心上下两半的颜色 |
 | `disc` | `[圆心横, 圆心竖, 半径]` |
 | `arm` | `false` 不画唱臂 |
@@ -252,6 +252,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 | `far`、`near` | 最远和最近那层山的颜色，中间自动过渡 |
 | `layers` | 几层山，四到七层 |
 | `trees` | `false` 不要松树 |
+| `birds`、`clouds` | 鸟群位置 `[横, 竖]`，写 `null` 就没有；云是一串 `[横, 竖, 长]` |
 | `seed` | 换个数字，换一片山 |
 
 `far` 要和天空底部接近，才有空气感；`near` 用最深的颜色。
@@ -264,15 +265,16 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 
 一张工程图纸，浅色线条画出你的东西，旁边标着尺寸。
 
-**适合**硬件、三维打印、建筑、生成器，或任何有线条图标的项目。只要浏览器，存成 `.svg` 时有一段亮线沿着轮廓走。样例的配置：[sunmao/hero.json](../examples/sunmao/hero.json)
+**适合**硬件、三维打印、建筑、生成器，或任何有线条图标的项目。只要浏览器，存成 `.svg` 时有一段亮线沿着其中一条轮廓走。样例的配置：[sunmao/hero.json](../examples/sunmao/hero.json)
 
 | 字段 | 作用 |
 |:--|:--|
 | `drawing` | 一串 SVG path，按 1600 × 800 的坐标写，后面的盖住前面的。也可以写 `{"path": "…", "solid": true, "width": 2}`：`solid` 挡住后面的线，`accent` 用重点色，`dash` 虚线（只在 `.svg` 里有） |
-| `dims` | 尺寸线：`[起点横, 起点竖, 终点横, 终点竖, "文字"]` |
+| `dims` | 尺寸线：`[起点横, 起点竖, 终点横, 终点竖, "文字"]`。末尾再加一个 `true`，就是单箭头的标注：箭头在起点，字在终点 |
+| `labelSize` | 尺寸的字号，默认 54 |
 | `paper`、`ink`、`accent` | 图纸、线条、尺寸的颜色 |
 | `view` | `[看哪里横, 看哪里竖, 放大几倍]` |
-| `trace` | `false` 不要那段会走的亮线 |
+| `trace` | `false` 不要那段会走的亮线。亮线默认走 `drawing` 的最后一项，想让它走别的，就在那一项里写 `"trace": true` |
 
 已经有图标时，把图标 `.svg` 里的 `d="…"` 抄进来，用 `view` 放大。画得越少越清楚，尺寸最多标三处，数字要是真的。
 

@@ -3,7 +3,7 @@
 头图、纸条、近景都由配置生成，不在这里。在仓库根目录运行：
 
 ```bash
-python3 scripts/hero.py examples/tide/hero.json examples/tide/hero.jpg
+python3 scripts/hero.py examples/tide/hero.json examples/tide/hero.svg
 ```
 
 这里放的是手画的正文配图，改完用同一个脚本导出：

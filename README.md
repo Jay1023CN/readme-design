@@ -19,7 +19,7 @@ github.com/Jay1023CN/readme-design
 
 ## 十八种风格，十八份完整的 README
 
-**有浏览器就能做。** 前六张是会动的 SVG。
+**有浏览器就能做。** 前六张是会动的 SVG，存成 SVG 要先 `pip install fonttools`。
 
 <p align="center">
 <a href="examples/wangui/README.md"><img src="examples/wangui/hero.svg" width="49%" alt="晚归：远山"></a> <a href="examples/manzhuan/README.md"><img src="examples/manzhuan/hero.svg" width="49%" alt="慢转：唱片"></a>

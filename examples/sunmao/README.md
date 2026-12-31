@@ -12,7 +12,7 @@
 
 ## 齿要咬得紧
 
-<p align="center"><img src="close.svg" width="100%" alt="近看两块板的边：一块凸出来的地方，另一块正好凹进去"></p>
+<p align="center"><img src="close.svg" width="100%" alt="近看盒子的一个角：黄色的齿正插进另一块板的缺口"></p>
 
 激光会烧掉一点边，拼起来就松。先切一小块试试，量出缝有多宽，再告诉它：
 

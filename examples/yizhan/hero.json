@@ -31,13 +31,13 @@
     },
     {
       "art": "moon",
-      "label": "夜里勿扰",
+      "label": "夜里不响",
       "value": "50",
       "color": "#2b3350"
     },
     {
       "art": "bell",
-      "label": "磁盘快满",
+      "label": "硬盘快满",
       "value": "60",
       "color": "#2f6a72"
     }

@@ -49,6 +49,32 @@ line = lambda a, b, text: [round(n) for n in (*iso(*a), *iso(*b))] + [text]
 dims = [line((0, D + 105, 0), (W, D + 105, 0), str(W)), line((-45, D + 105, 0), (-45, D + 105, H), str(H)), line((W + 105, D, 0), (W + 105, 0, 0), str(D))]
 base = dict(style="blueprint", name="榫卯", drawing=drawing, dims=dims)
 out = Path(sys.argv[1])
-fx, fy = iso(W / 2 + 40, D + 60, H - 30)
-for name, extra in (("hero", {}), ("close", dict(title=None, dims=[], size=[1600, 640], view=[round(fx) + 60, round(fy), 2.2]))):
-    (out / f"{name}.json").write_text(json.dumps({**base, **extra}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def corner():
+    """近看一个角：右边那块板插进去一半"""
+    w, d, t, tooth, n, gap = 560, 430, 74, 96, 5, 46
+    p = lambda x, y, z: ((x - y) * math.cos(math.pi / 6), (x + y) / 2 - z)
+    path = lambda *q: "M" + "L".join("%.0f %.0f" % p(*c) for c in q) + "Z"
+    face = lambda q, **k: dict(path=path(*q), solid=True, width=5, **k)
+    top, items = n * tooth, []
+    a, b, side = w - t, d - t, w + gap
+    items += [face([(0, b, top), (a, b, top), (a, d, top), (0, d, top)]), face([(a + gap, 0, top), (side, 0, top), (side, b, top), (a + gap, b, top)])]
+    for i in range(n):
+        z, up, ours = i * tooth, (i + 1) * tooth, i % 2 == 0
+        if ours:  # 左边这块板的齿，用重点色
+            items += [face([(w, b, z), (w, d, z), (w, d, up), (w, b, up)], accent=True), face([(a, b, up), (w, b, up), (w, d, up), (a, d, up)], accent=True)]
+        else:
+            items += [face([(a + gap, d, z), (side, d, z), (side, d, up), (a + gap, d, up)]), face([(a + gap, b, up), (side, b, up), (side, d, up), (a + gap, d, up)])]
+    front, right = [(0, d, 0)], [(side, 0, 0)]
+    for i in range(n):
+        front += [(w if i % 2 == 0 else a, d, i * tooth), (w if i % 2 == 0 else a, d, (i + 1) * tooth)]
+        right += [(side, b if i % 2 == 0 else d, i * tooth), (side, b if i % 2 == 0 else d, (i + 1) * tooth)]
+    items += [face(front + [(0, d, top)]), face(right + [(side, 0, top)], trace=True)]
+    return items, p(w, d, top * .55)
+
+
+teeth, (cx, cy) = corner()
+(out / "hero.json").write_text(json.dumps(base, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+close = {**base, "title": None, "dims": [], "size": [1600, 640], "drawing": teeth, "view": [round(cx), round(cy) - 50, .92]}
+(out / "close.json").write_text(json.dumps(close, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

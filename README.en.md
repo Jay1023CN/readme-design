@@ -19,7 +19,7 @@ The same project, [before](examples/jiaojiao/before.md) and [after](examples/jia
 
 ## Eighteen styles, eighteen complete READMEs
 
-**All you need is a browser.** The first six are animated SVGs.
+**All you need is a browser.** The first six are animated SVGs; saving SVG also needs `pip install fonttools`.
 
 <p align="center">
 <a href="examples/wangui/README.md"><img src="examples/wangui/hero.svg" width="49%" alt="Layered hills"></a> <a href="examples/manzhuan/README.md"><img src="examples/manzhuan/hero.svg" width="49%" alt="Vinyl record"></a>

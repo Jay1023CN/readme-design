@@ -20,7 +20,9 @@ curl -d "备份完成" https://你的地址/home
 
 ## 信怎么走
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="flow-dark.svg"><img src="flow-light.svg" width="620" alt="脚本寄信到驿站，先对口令，再看邮票：平时马上送到手机，贴了夜里不响的留到早上 8 点"></picture></p>
+<p align="center"><img src="route.jpg" width="100%" alt="四枚邮票用邮戳的波浪线连起来：寄出、对口令、看邮票、收到"></p>
+
+口令对不上，信就退回去。对上了，再看贴的是哪张邮票，决定马上送还是等到早上。
 
 信只经过你自己的机器。手机收到以后，服务器上的那份就删掉。
 
@@ -48,4 +50,4 @@ curl -H "Stamp: 马上看" \
 
 ---
 
-<sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令和数字只作演示。流程图用 [Archify](https://github.com/tt-a1i/archify) 画，再换成邮票的颜色。</sub>
+<sub>[readme-design](../../README.md) 的样例。项目是虚构的，命令和数字只作演示。</sub>
