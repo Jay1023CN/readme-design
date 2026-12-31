@@ -1,6 +1,6 @@
 ---
 name: readme-design
-description: 把 GitHub README 做得好看、好懂：自带十六种头图风格，填一份配置就能给任何项目出图；改稿时独立评分，逐版累计。用户说“写个 README”“美化 README”“打磨/迭代/打分 README”“做个头图/横幅”“照这个风格做一张”“首页太花/太素”“手机上看着不对”时使用。
+description: 把 GitHub README 做得好看、好懂：自带十八种头图风格，填一份配置就能给任何项目出图；改稿时独立评分，逐版累计。用户说“写个 README”“美化 README”“打磨/迭代/打分 README”“做个头图/横幅”“照这个风格做一张”“首页太花/太素”“手机上看着不对”时使用。
 ---
 
 # README 设计
@@ -72,13 +72,15 @@ description: 把 GitHub README 做得好看、好懂：自带十六种头图风�
 | `stamps` | 一版邮票 | 通知、邮件、收藏 | 最多六件事，每件选一幅画 |
 | `record` | 转着的黑胶唱片 | 音乐、播客、有长短先后的东西 | 每段的长短 |
 | `stars` | 夜空里连成的星座 | 笔记、知识库、关系图 | 几样东西，和谁连着谁 |
+| `hills` | 一层层远山和太阳 | 天气、出行、阅读；拿不准时选它 | 不用，可换天色 |
+| `blueprint` | 工程图纸，线条和尺寸 | 硬件、三维打印、生成器 | 线条图标或几段 SVG path |
 | `riso` | 三种油墨叠印的几何形 | 设计、配色、创意工具 | 三个颜色 |
 | `contour` | 一层层剪纸，像水底或山谷 | 地图、户外、深浅高低 | 不用，可加一条路线 |
 | `knit` | 名字是织出来的毛衣 | 拼接、合并、温暖的小工具 | 不用，可换花纹 |
 | `shelf` | 一排书，书脊就是目录 | 教程、文档、资料合集 | 各章的标题 |
 | `type` | 一盘铅字里嵌着黄铜名字 | 字体、排版、写作 | 一段真实的文字 |
 
-`lines`、`data`、`glass`、`transit`、`stamps`、`record`、`stars`、`riso` 只要浏览器，其余要 Blender。没装 Blender 时先问用户愿不愿意装，不擅自下载。
+`lines`、`data`、`glass`、`transit`、`stamps`、`record`、`stars`、`hills`、`blueprint`、`riso` 只要浏览器，其余要 Blender。没装 Blender 时先问用户愿不愿意装，不擅自下载。
 
 用户指着某张样例说“照这个做”，就打开那份样例的 `hero.json`，留下风格，换掉名字、颜色和内容。
 
@@ -92,7 +94,7 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft # 看小样
 python3 <技能目录>/scripts/hero.py hero.json hero.jpg         # 出正式图
 ```
 
-`lines`、`transit`、`record`、`stars`、章节条和按钮还能存成 `.svg`（`lines` 放了自己的图时只能存 `.jpg`）：
+`lines`、`transit`、`record`、`stars`、`hills`、`blueprint`、章节条和按钮还能存成 `.svg`（`lines` 放了自己的图时只能存 `.jpg`）：
 
 ```bash
 python3 <技能目录>/scripts/hero.py hero.json hero.svg

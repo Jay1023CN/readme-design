@@ -17,13 +17,14 @@ github.com/Jay1023CN/readme-design
 
 The same project, [before](examples/jiaojiao/before.md) and [after](examples/jiaojiao/README.md).
 
-## Sixteen styles, sixteen complete READMEs
+## Eighteen styles, eighteen complete READMEs
 
-**All you need is a browser.** The first four are animated SVGs.
+**All you need is a browser.** The first six are animated SVGs.
 
 <p align="center">
-<a href="examples/tide/README.md"><img src="examples/tide/hero.svg" width="49%" alt="Line engraving"></a> <a href="examples/manzhuan/README.md"><img src="examples/manzhuan/hero.svg" width="49%" alt="Vinyl record"></a>
-<a href="examples/lianxing/README.md"><img src="examples/lianxing/hero.svg" width="49%" alt="Star chart"></a> <a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.svg" width="49%" alt="Transit map"></a>
+<a href="examples/wangui/README.md"><img src="examples/wangui/hero.svg" width="49%" alt="Layered hills"></a> <a href="examples/manzhuan/README.md"><img src="examples/manzhuan/hero.svg" width="49%" alt="Vinyl record"></a>
+<a href="examples/tide/README.md"><img src="examples/tide/hero.svg" width="49%" alt="Line engraving"></a> <a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.svg" width="49%" alt="Transit map"></a>
+<a href="examples/sunmao/README.md"><img src="examples/sunmao/hero.svg" width="49%" alt="Blueprint"></a> <a href="examples/lianxing/README.md"><img src="examples/lianxing/hero.svg" width="49%" alt="Star chart"></a>
 <a href="examples/yizhan/README.md"><img src="examples/yizhan/hero.jpg" width="49%" alt="Postage stamps"></a> <a href="examples/yehang/README.md"><img src="examples/yehang/hero.jpg" width="49%" alt="Night glass"></a>
 <a href="examples/dieyin/README.md"><img src="examples/dieyin/hero.jpg" width="49%" alt="Risograph print"></a> <a href="examples/comma/README.md"><img src="examples/comma/hero.jpg" width="49%" alt="Data as poster"></a>
 </p>

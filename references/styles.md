@@ -1,6 +1,6 @@
 # 风格目录
 
-十六种头图，每种都能换成你的项目。画面由 `hero.py` 按一份配置生成，点图能看到完整的样例。
+十八种头图，每种都能换成你的项目。画面由 `hero.py` 按一份配置生成，点图能看到完整的样例。
 
 ```bash
 python3 <技能目录>/scripts/hero.py --new still > hero.json
@@ -236,6 +236,47 @@ python3 <技能目录>/scripts/hero.py hero.json hero.jpg --draft
 六到十颗最好看，名字只写最重要的四五颗。连线要真有关系，线别从名字上穿过。左上角留给名字。
 
 **正文配图**：用 `view` 放大一块。配置见 [close.json](../examples/lianxing/close.json)。
+
+## 远山 `hills`
+
+<a href="../examples/wangui/README.md"><img src="../examples/wangui/hero.svg" width="100%" alt="远山样例：晚归"></a>
+
+一层层淡下去的山，一个太阳。换几个颜色，就是清晨、正午或深夜。
+
+**适合**天气、出行、阅读、日记，拿不准时也可以选它。只要浏览器，存成 `.svg` 时云会飘、鸟会飞。样例的配置：[wangui/hero.json](../examples/wangui/hero.json)
+
+| 字段 | 作用 |
+|:--|:--|
+| `sky` | 天空从上到下的两个颜色 |
+| `sun`、`sunColor` | `[横, 竖, 半径]` 和颜色，画成月亮也行 |
+| `far`、`near` | 最远和最近那层山的颜色，中间自动过渡 |
+| `layers` | 几层山，四到七层 |
+| `trees` | `false` 不要松树 |
+| `seed` | 换个数字，换一片山 |
+
+`far` 要和天空底部接近，才有空气感；`near` 用最深的颜色。
+
+**正文配图**：同一片山换三种天色，并排放。配置见 [noon.json](../examples/wangui/noon.json)、[dusk.json](../examples/wangui/dusk.json)、[night.json](../examples/wangui/night.json)。
+
+## 蓝图 `blueprint`
+
+<a href="../examples/sunmao/README.md"><img src="../examples/sunmao/hero.svg" width="100%" alt="蓝图样例：榫卯"></a>
+
+一张工程图纸，浅色线条画出你的东西，旁边标着尺寸。
+
+**适合**硬件、三维打印、建筑、生成器，或任何有线条图标的项目。只要浏览器，存成 `.svg` 时有一段亮线沿着轮廓走。样例的配置：[sunmao/hero.json](../examples/sunmao/hero.json)
+
+| 字段 | 作用 |
+|:--|:--|
+| `drawing` | 一串 SVG path，按 1600 × 800 的坐标写，后面的盖住前面的。也可以写 `{"path": "…", "solid": true, "width": 2}`：`solid` 挡住后面的线，`accent` 用重点色，`dash` 虚线（只在 `.svg` 里有） |
+| `dims` | 尺寸线：`[起点横, 起点竖, 终点横, 终点竖, "文字"]` |
+| `paper`、`ink`、`accent` | 图纸、线条、尺寸的颜色 |
+| `view` | `[看哪里横, 看哪里竖, 放大几倍]` |
+| `trace` | `false` 不要那段会走的亮线 |
+
+已经有图标时，把图标 `.svg` 里的 `d="…"` 抄进来，用 `view` 放大。画得越少越清楚，尺寸最多标三处，数字要是真的。
+
+**正文配图**：用 `view` 放大一个细节。配置见 [close.json](../examples/sunmao/close.json)，盒子是 [box.py](../examples/_src/box.py) 算出来的。
 
 ## 套色印刷 `riso`
 

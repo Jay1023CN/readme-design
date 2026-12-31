@@ -1,0 +1,22 @@
+{
+  "style": "hills",
+  "size": [
+    520,
+    640
+  ],
+  "title": null,
+  "layers": 5,
+  "seed": 11,
+  "sky": [
+    "#6d6f9b",
+    "#f2a679"
+  ],
+  "sun": [
+    260,
+    290,
+    54
+  ],
+  "sunColor": "#ffe3bd",
+  "far": "#b98a94",
+  "near": "#352a48"
+}
