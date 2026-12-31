@@ -1,59 +1,55 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.en.jpg"><img src="assets/hero.en.jpg" width="100%" alt="Two READMEs for the same plant-watering app. Before: a page of headings and bullet lists. After: sunlit potted plants and one line, which plant to water today"></picture></p>
-
 # readme-design
 
-**A Claude Code skill that turns your README into one people actually read.**
+**Redesign your GitHub README with Claude Code.** Use imagery from your project, make the first screen and setup easier to follow, and score drafts to see which version works best.
 
-[简体中文](README.md) · English
+[Install](#install-and-use) · [Examples](#design-examples) · [Workflow](#workflow) · [简体中文](README.md)
 
-First, tell Claude Code:
+<picture>
+<source media="(max-width: 600px)" srcset="assets/hero-mobile.en.jpg">
+<img src="assets/readme-cover.en.jpg" width="100%" alt="Before and after for Drip, a fictional watering app. A feature list becomes an illustration and one line about which plant to water today.">
+</picture>
+
+[Read the before](examples/jiaojiao/before.en.md) → [Read the after](examples/jiaojiao/README.en.md)
+
+## Install and use
+
+Tell Claude Code:
 
 ```text
 Install this skill:
 github.com/Jay1023CN/readme-design
 ```
 
-Then open your project and say:
+Then open your project and say “Make this repo’s README beautiful.” You can also invoke the skill with `/readme-design`.
 
-```text
-Make this repo's README beautiful
-```
+[Manual installation, updates, and standalone checks](references/manual.en.md)
 
-Read both versions in full: [before](examples/jiaojiao/before.en.md) and [after](examples/jiaojiao/README.en.md).
+## Design examples
 
-## Pick a look you like
+Open an image to read the full README. These are fictional projects.
 
 <a href="examples/huancheng/README.md"><img src="examples/huancheng/hero.en.svg" width="100%" alt="A transit map whose stations are build steps, with trains running along the lines"></a>
 
-Lots of steps? Draw them as a transit map. The trains move.
+<p align="center">
+<a href="examples/yehang/README.md"><img src="examples/yehang/hero.en.jpg" width="48%" alt="A frosted glass panel at night with three glowing dials"></a>
+<a href="examples/stitch/README.md"><img src="examples/stitch/hero.jpg" width="48%" alt="The name Stitch knitted in cream wool on navy, with patterned borders"></a>
+</p>
 
-<a href="examples/yehang/README.md"><img src="examples/yehang/hero.en.jpg" width="100%" alt="A frosted glass panel at night with three glowing dials"></a>
+**[See all eighteen styles](examples/README.en.md)**. Say “make my hero like the transit map” to use your own name, colors, and content. The [style catalogue](references/styles.md) covers palettes, type, and production. Most examples and the skill instructions are in Chinese. The skill writes in your project’s language.
 
-All about numbers? Make them dials glowing in the dark.
+## Workflow
 
-<a href="examples/stitch/README.md"><img src="examples/stitch/hero.jpg" width="100%" alt="The name Stitch knitted in cream wool on navy, with patterned borders"></a>
-
-Something small and friendly? Knit the name into a sweater.
-
-**[See all eighteen](examples/README.en.md)**, each with a complete README. Found one? Say “make my hero like the transit map”, and it swaps in your name, colours and content.
-
-Most samples, and the skill's own instructions, are in Chinese. It writes in whatever language your project uses.
-
-## It takes more than one draft
-
-It studies your project, makes the hero image, and waits for your OK before writing the rest.
-
-To push further, say “score and iterate for 5 rounds”. Each round changes one or two things, then a reviewer who didn't write it gives a score. Better versions stay, worse ones are rolled back. If you say it's ugly, it gets redone, whatever the score.
-
-The [scoring sheet and reviewer prompt](references/iterate.md) are open for you to reuse (Chinese).
+1. **Read the project and plan the first screen.** Find what visitors need to know and choose a cover from the project’s own material. Approve the cover before laying out the page.
+2. **Make small changes and check the render.** For a deeper edit, ask to “score and iterate for five rounds.” Each round changes one or two things and checks light and dark layouts at desktop and phone widths.
+3. **Review independently and choose a version.** A reviewer who did not write the draft scores it out of 100. Regressions are reverted, and you choose the final version. The [scoring sheet and reviewer prompt](references/iterate.md) are available in Chinese.
 
 ## Good to know
 
-- **It won't commit on its own.** It edits the README and adds images. Committing waits for your word.
-- **Ten styles only need Chrome or Edge.** The other eight need [Blender](https://www.blender.org/download/), which is free.
-- **Scoring rounds use more of your quota.** For a quick fix, say “text only, no scoring”.
-- **The samples were made on macOS.** Windows and Linux are untested, and fonts will differ.
+- The skill edits the README and adds images. It commits changes only when asked.
+- Ten styles only need Chrome or Edge. The other eight need [Blender](https://www.blender.org/download/), which is free.
+- Scoring rounds use more of your quota. For a quick edit, ask for “text only, no scoring.”
+- The samples were made on macOS. Windows and Linux are untested, and fonts may differ.
 
 ---
 
-<sub>[Manual install and scripts](references/manual.en.md) · [MIT](LICENSE) · Share your finished README in [Issues](https://github.com/Jay1023CN/readme-design/issues)</sub>
+[MIT](LICENSE) · [Share your redesign in Issues](https://github.com/Jay1023CN/readme-design/issues) · [简体中文](README.md)

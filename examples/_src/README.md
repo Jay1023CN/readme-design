@@ -27,7 +27,9 @@ python3 scripts/render.py examples/_src/sounds.html examples/tide/sounds.jpg 160
 
 ## 首页的图
 
-头图是 `readme-hero.html`，把两份 README 的手机截图并排放。先截图，再导出：
+桌面头图由 [readme-cover.html](readme-cover.html) 生成。在浏览器打开后按 1440 × 620 截图，导出为 `assets/readme-cover.jpg`。英文版打开 `readme-cover.html#en`，导出为 `assets/readme-cover.en.jpg`。
+
+手机头图是 `readme-hero.html`，把两份 README 的手机截图并排放。先截图，再导出：
 
 ```bash
 cd examples/_src
@@ -35,7 +37,7 @@ python3 ../../scripts/render.py ../jiaojiao/before.md n-b 400 3200
 python3 ../../scripts/render.py ../jiaojiao/README.md n-a 400 3200
 ```
 
-英文版截 `before.en.md` 到 `n-be`，`README.en.md` 到 `n-ae`。然后用浏览器截 `readme-hero.html#d`，1600 × 900；手机版是 `#m`，800 × 1220；英文版加 `-en`。
+英文版截 `before.en.md` 到 `n-be`，`README.en.md` 到 `n-ae`。然后用浏览器截 `readme-hero.html#m`（英文版 `#m-en`），800 × 1220。
 
 茶杯那张用 `steep.json` 生成。
 
