@@ -43,8 +43,27 @@ python3 $S/hero.py hero.json hero.jpg
 ## 检查和截图
 
 ```bash
-python3 $S/check.py README.md --online
-python3 $S/render.py README.md shots
+python3 $S/check.py README.md
+python3 $S/render.py README.md shots --offline
 ```
 
-`check.py` 查坏链接、缺图、缺 alt 和图片体积。`render.py` 截出电脑、手机、浅色、深色四张图；它要登录过的 `gh`，会把 README 发给 GitHub 转成网页。
+`check.py` 查本地链接、缺图、缺 alt 和图片体积。外链确定可以对外访问时，再加 `--online`。`render.py` 截出电脑、手机、浅色、深色四张图。默认使用 GitHub Markdown API，需要已登录的 `gh`，会把 README 文字发送给 GitHub。只在内容已公开或获准外传时使用默认模式。
+
+### 离线预览
+
+首次安装可选依赖（只用于离线 Markdown 预览，不影响其他出图或检查脚本）：
+
+```bash
+python3 -m pip install markdown-it-py nh3
+python3 $S/render.py README.md shots --offline
+```
+
+离线模式保留常见 Markdown、表格、删除线、`picture` 和仓库内本地图片（无 Git 仓库时限 README 所在目录及子目录）；不调用 GitHub API 或请求远程图片与字体，不执行 README 中的脚本，外链徽章可能留空。其布局近似 GitHub，不表示和正式页面像素一致。HTML 头图仍沿用原来的浏览器渲染路径。
+
+如果自动找不到浏览器，可以指定已有的 Chrome、Edge 或 Chromium：
+
+```bash
+README_DESIGN_BROWSER="/path/to/chrome" python3 $S/render.py README.md shots --offline
+```
+
+Windows PowerShell 使用 `$env:README_DESIGN_BROWSER = "C:\Program Files\Google\Chrome\Application\chrome.exe"`（改成你的实际路径）。

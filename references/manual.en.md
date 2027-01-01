@@ -43,8 +43,27 @@ For animated `.svg` files, run `pip install fonttools` first. The 3D styles need
 ## Check and preview
 
 ```bash
-python3 $S/check.py README.md --online
-python3 $S/render.py README.md shots
+python3 $S/check.py README.md
+python3 $S/render.py README.md shots --offline
 ```
 
-`check.py` finds broken links, missing images, missing alt text and oversized files. `render.py` takes desktop, phone, light and dark screenshots. It needs a logged-in `gh` and sends your README to GitHub to be rendered.
+`check.py` checks local links, missing images, alt text and image sizes. Add `--online` only if the linked URLs may be requested externally. `render.py` takes desktop, phone, light and dark screenshots. Its default mode sends the README text to GitHub's Markdown API using an authenticated `gh`; use that mode only for public content or when external transmission is authorized.
+
+### Offline preview
+
+Install the optional dependencies once (other image generation and checking commands do not need them):
+
+```bash
+python3 -m pip install markdown-it-py nh3
+python3 $S/render.py README.md shots --offline
+```
+
+Offline mode supports common Markdown, tables, strikethrough, `picture` and local images inside the Git checkout (or the README directory tree when no Git checkout exists). It does not call the GitHub API, request remote images or fonts, or run scripts embedded in the README; remote badges may appear blank. Its layout approximates GitHub rather than matching the live page pixel for pixel. HTML hero files still use the original browser rendering path.
+
+If browser discovery fails, point to an existing Chrome, Edge or Chromium executable:
+
+```bash
+README_DESIGN_BROWSER="/path/to/chrome" python3 $S/render.py README.md shots --offline
+```
+
+On Windows PowerShell, set `$env:README_DESIGN_BROWSER = "C:\Program Files\Google\Chrome\Application\chrome.exe"` (adjust the path).

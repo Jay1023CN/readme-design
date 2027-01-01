@@ -180,12 +180,14 @@ python3 <技能目录>/scripts/recolor.py flow-light.svg flow-light.svg colors.j
 
 ## 第 6 步：检查和交付
 
+内容还未公开、属于私有仓库或不确定是否能外传时，先使用本地预览（首次需安装免费的 Python 依赖 `markdown-it-py` 和 `nh3`，未装时先说明并征得同意，或用编辑器自带预览）：
+
 ```bash
-python3 <技能目录>/scripts/render.py README.md 截图目录
-python3 <技能目录>/scripts/check.py README.md --online
+python3 <技能目录>/scripts/render.py README.md 截图目录 --offline
+python3 <技能目录>/scripts/check.py README.md
 ```
 
-第一条截出电脑、手机、浅色、深色四张图，**逐张看**，不能只看源码。它要登录过的 `gh`，会把 README 的文字发给 GitHub 转成网页；内容还不能外传时先别用，改用编辑器自带的 Markdown 预览，把窗口缩到手机宽再看一遍。第二条查坏链接、缺图、缺 alt 和图片体积。
+第一条截出电脑、手机、浅色、深色四张图，**逐张看**，不能只看源码。离线模式不把 README 发送给 GitHub、不请求远程图片，保留常见 Markdown 和本地图片，但与 GitHub 实际样式仍有差异。只有 README 内容已经公开或用户允许发送给 GitHub，才去掉 `--offline`；在线模式需已登录的 `gh`。只有外链也适合对外访问时才给检查器加 `--online`。第二条检查本地文件、锚点、alt 和图片体积。
 
 看图时问自己：
 

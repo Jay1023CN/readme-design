@@ -47,6 +47,7 @@ github.com/Jay1023CN/readme-design
 
 - 技能会编辑 README、添加图片。在你要求时才提交。
 - 十种风格只要 Chrome 或 Edge，另八种需要免费的 [Blender](https://www.blender.org/download/)。
+- 私有或未公开的 README 可以用 [离线预览](references/manual.md#离线预览)，不把文字发送给 GitHub。
 - 打分迭代会多用额度。只想改文案，可以说「只改文字，不打分」。
 - 样例在 macOS 上制作。Windows 和 Linux 尚未验证，字体会有差异。
 

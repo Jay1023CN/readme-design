@@ -32,8 +32,8 @@ def strip_code(text):
     return re.sub(r"`[^`\n]*`", "", text)
 
 
-def srcset_urls(value):
-    """Extract candidate URLs without splitting commas inside URLs (e.g. data:)."""
+def srcset_candidates(value):
+    """Extract URLs and descriptors without splitting commas inside URLs."""
     pos = 0
     while pos < len(value):
         while pos < len(value) and value[pos] in " \t\r\n\f,":
@@ -45,10 +45,11 @@ def srcset_urls(value):
         if not url:
             break
         if url.endswith(","):
-            yield url.rstrip(",")
+            yield url.rstrip(","), ""
             continue
-        yield url
         # Descriptors end at the next separator; keep commas in parentheses.
+        descriptor_start = pos
+        descriptor_end = len(value)
         depth = 0
         while pos < len(value):
             c = value[pos]
@@ -58,7 +59,15 @@ def srcset_urls(value):
             elif c == ")" and depth:
                 depth -= 1
             elif c == "," and not depth:
+                descriptor_end = pos - 1
                 break
+        yield url, value[descriptor_start:descriptor_end].strip()
+
+
+def srcset_urls(value):
+    """Extract candidate URLs for the lightweight link checker."""
+    for url, _ in srcset_candidates(value):
+        yield url
 
 
 def reference_targets(text):

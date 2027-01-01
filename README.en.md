@@ -47,6 +47,7 @@ Open an image to read the full README. These are fictional projects.
 
 - The skill edits the README and adds images. It commits changes only when asked.
 - Ten styles only need Chrome or Edge. The other eight need [Blender](https://www.blender.org/download/), which is free.
+- Preview a private or unpublished README [offline](references/manual.en.md#offline-preview), without sending its text to GitHub.
 - Scoring rounds use more of your quota. For a quick edit, ask for “text only, no scoring.”
 - The samples were made on macOS. Windows and Linux are untested, and fonts may differ.
 
