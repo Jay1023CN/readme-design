@@ -32,6 +32,64 @@ def strip_code(text):
     return re.sub(r"`[^`\n]*`", "", text)
 
 
+def srcset_urls(value):
+    """Extract candidate URLs without splitting commas inside URLs (e.g. data:)."""
+    pos = 0
+    while pos < len(value):
+        while pos < len(value) and value[pos] in " \t\r\n\f,":
+            pos += 1
+        start = pos
+        while pos < len(value) and value[pos] not in " \t\r\n\f":
+            pos += 1
+        url = value[start:pos]
+        if not url:
+            break
+        if url.endswith(","):
+            yield url.rstrip(",")
+            continue
+        yield url
+        # Descriptors end at the next separator; keep commas in parentheses.
+        depth = 0
+        while pos < len(value):
+            c = value[pos]
+            pos += 1
+            if c == "(":
+                depth += 1
+            elif c == ")" and depth:
+                depth -= 1
+            elif c == "," and not depth:
+                break
+
+
+def reference_targets(text):
+    """Resolve commonly used one-line Markdown reference definitions.
+
+    Only check labels used by full, collapsed or shortcut references; unknown
+    labels and unused definitions are not rendered links. Like the existing
+    inline checks, this is a lightweight heuristic, not a full Markdown parser.
+    """
+    definitions = {}
+    definition = re.compile(
+        r"^ {0,3}\[([^\]\n]+)\]:[ \t]*(?:<([^>\n]*)>|([^\s<>]+))"
+        r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*$""", re.M
+    )
+
+    def label_key(label):
+        return " ".join(label.split()).casefold()
+
+    def register(match):
+        definitions.setdefault(label_key(match[1]), match[2] if match[2] is not None else match[3])
+        return ""
+
+    remaining = definition.sub(register, text)
+    pattern = re.compile(r"(?<!\\)(!?)\[([^\]\n]*)\](?:\[([^\]\n]*)\])?(?![\[(])")
+    for match in pattern.finditer(remaining):
+        image, alt, label = match.groups()
+        target = definitions.get(label_key(label if label else alt))
+        if target:
+            yield bool(image), alt, target
+
+
 def slug(title):
     title = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", title)
     title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
@@ -73,10 +131,20 @@ def check(path, use_net):
             errors.append(f"图片没有 alt：{tag[:80]}")
     errors += [f"图片没有 alt：{u}" for u in re.findall(r"!\[\s*\]\(([^)\s]+)", text)]
     pics = re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"', text) + re.findall(r"!\[[^\]]*\]\(([^)\s]+)", text)
-    pics += [part.split()[0] for s in re.findall(r'srcset="([^"]+)"', text) for part in s.split(", ")]
+    pics += [url for value in re.findall(r'srcset="([^"]+)"', text) for url in srcset_urls(value)]
     links = re.findall(r"\]\(([^)\s]+)", text) + re.findall(r'href="([^"]+)"', text)
-    for target in sorted(set(pics + links)):
-        target = html.unescape(target)
+    for image, alt, target in reference_targets(text):
+        if image:
+            pics.append(target)
+            if not alt.strip():
+                errors.append(f"图片没有 alt：{target}")
+        else:
+            links.append(target)
+    # Normalize both sets before membership checks so HTML entities don't
+    # cause an existing local image to disappear from the size calculation.
+    pics = {html.unescape(target) for target in pics}
+    links = {html.unescape(target) for target in links}
+    for target in sorted(pics | links):
         if re.match(r"https?://", target):
             urls.add(target)
             continue
